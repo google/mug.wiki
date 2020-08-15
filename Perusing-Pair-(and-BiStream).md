@@ -37,13 +37,13 @@ So what exactly is wrong about Pair? I'd like to think of two aspects.
 
 ### Meaningless names
 
-People have different tastes. One may opt for the `first`/`second` terminology, or `_1`/`_2`, or `left`/`right`, `car`/`cdr`, `foo`/`bar`, `a`/`b`, `yin`/`yang`, `head`/`tail`, `night/day`, `gandolf/saruman`.
+People have different tastes. One may opt for the first/second terminology, or _1/_2, or left/right, car/cdr, foo/bar, a/b, yin/yang, head/tail, night/day, gandolf/saruman.
 
 Whatever names you choose, they have one thing in common: they don't mean anything.
 
-And that is why the above Pair usage code are horrible. `second.first.first` is likely the second best thing since `goto` was invented.
+And that is why the above Pair usage code are horrible. "second.first.first" is likely the second best thing since `goto` was invented.
 
-If you can come up with a logical meaning for these `second.first.first` thingies, and you want yourself weeks later to understand the code, try to call them what they are, for example: `value.name.first_name`.
+If you can come up with a logical meaning for these "second.first.first" thingies, and you want yourself weeks later to understand the code, try to call them what they are, for example: `value.name.first_name`.
 
 Granted, Java didn't make it easy to create proper classes with proper field names. But I think programmers are also partially responsible because often times you don't really need `hashCode()`/`equals()`/`getters`/`setters`, if you are just trying to have a place to define fields and document their semantics/invariants etc. There is nothing wrong with the following simple class:
 ```java
