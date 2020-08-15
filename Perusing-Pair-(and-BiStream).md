@@ -66,7 +66,7 @@ class Name {
 
 That YAGNI optimistism only goes so far for locally-used, private/inner classes where you know you won't need to store the object as a hash map key or a `Set`. It won't work if you justifiably need `equals()`/`hashCode()` (or in C++, many might need the `operator==`, `operator<` etc.)
 
-For the other uncooperative use case, code generators like [AutoValue](https://github.com/google/auto/tree/master/value) give a way out so we can create proper value classes almost as easy as we had wished:
+For the other uncooperative use cases, code generators like [AutoValue](https://github.com/google/auto/tree/master/value) give a way out so we can create proper value classes almost as easy as we had wished:
 ```java
 @AutoValue
 class Name {
