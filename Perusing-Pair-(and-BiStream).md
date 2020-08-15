@@ -117,9 +117,9 @@ And yes, `Map<String, String>` may be okay in the internal implementation detail
 
 ##### Is `BiStream<Integer, Integer>` bad?
 
-Unlike Map, BiStream does not define a relationship between the two types. So unless seeing the two types gives the readers an immediate clue of the relationship (like in `BiStream<UserId, User>`), `BiStream<Integer, Integer>` would be bad.
+Unlike Map, BiStream doesn't define a relationship between the two types. So unless seeing the two types gives the readers an immediate clue of the relationship (like in `BiStream<UserId, User>`), `BiStream<Integer, Integer>` would be bad.
 
-But, BiStream typically forms a chain of operations, where at each time the BiStream's type changes. the `BiStream<Integer, Integer>` type may only be invisible intermediary types, like this:
+But, BiStream typically forms a chain of operations, where at each line the BiStream's type changes. the `BiStream<Integer, Integer>` type may only be invisible intermediary types, like this:
 
 ```java
 BiStream.zip(indexesFrom(0), visits)  // BiStream<Integer, Integer>
@@ -142,16 +142,16 @@ Going back to the root of the problem, people need Pair because they have method
 
 As argued above, some of these cases are not _really_ two-valued binary use cases, because what **happens to be** two things today may evolve to 3 or 4 things tomorrow. What the programmer _really_ needs is a higher-level abstraction. For example, you'll want to return a Marriage object, not a `Pair<Person, Person>` object, because in the future Marriage may evolve to also need other information such as, say, Asset? Jurisdiction? Diamond? Anniversay? ExpirationDate? :)
 
-There exists cases are truly two-valued, binary. Some real world examples I can think of:
+True tw-valued binary use cases do exist though. Some real world examples I can think of:
 * Split a flag string in the form of "--mode=dry_run" into the flag name/value pair.
 * Calculate the quotient and remainder of a division.
 * Find a list element and its current index in the list.
 
-So what do I recommend when you need to do something similar?
+So here's my suggestion if you think you really do need to return two values:
 
 If you are dealing with a collection or a stream of these pairs, use `BiStream` or `BiCollection`.
 
-Or else, consider to use the lambda approach (like in JDK 12's [Collectors.teeing()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/stream/Collectors.html#teeing(java.util.stream.Collector,java.util.stream.Collector,java.util.function.BiFunction) API):
+Or else, consider to use the lambda approach (like in JDK 12's [Collectors.teeing() API](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/stream/Collectors.html#teeing(java.util.stream.Collector,java.util.stream.Collector,java.util.function.BiFunction)):
 
 ```java
 /** Splits string by delimiter */
