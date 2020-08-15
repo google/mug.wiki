@@ -99,7 +99,8 @@ parseUserNameAndDomain("foo@gmail.com")
 
 The type `Pair<String, String>` is both under-specified and over-specified:
 * It underspecifies the relationship between the two strings. The readers have no idea if they are id/name, title/content, ssn/creditcard.
-* It overspecifies the implementation detais. If for example it represents title/content of a book, I need a Book type, not a type that hides its identity but taunts me with a riddle: "Hey, I have two strings in me, guess what I am?".
+* It overspecifies the implementation detais. If for example it represents title/content of a book, I need a Book type, not a type that hides its identity but taunts me with a riddle: 
+    > Hey, I have two strings in me, guess what I am?".
 
 There are some confusions around this topic though.
 
@@ -142,7 +143,7 @@ Going back to the root of the problem, people need Pair because they have method
 
 As argued above, some of these cases are not _really_ two-valued binary use cases, because what **happens to be** two things today may evolve to 3 or 4 things tomorrow. What the programmer _really_ needs is a higher-level abstraction. For example, you'll want to return a Marriage object, not a `Pair<Person, Person>` object, because in the future Marriage may evolve to also need other information such as, say, Asset? Jurisdiction? Diamond? Anniversay? ExpirationDate? :)
 
-True tw-valued binary use cases do exist though. Some real world examples I can think of:
+True two-valued binary use cases do exist though. Some real world examples I can think of:
 * Split a flag string in the form of "--mode=dry_run" into the flag name/value pair.
 * Calculate the quotient and remainder of a division.
 * Find a list element and its current index in the list.
