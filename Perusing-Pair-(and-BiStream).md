@@ -99,7 +99,7 @@ parseUserNameAndDomain("foo@gmail.com")
 
 The type `Pair<String, String>` is both under-specified and over-specified:
 * It underspecifies the relationship between the two strings. The readers have no idea if they are id/name, title/content, ssn/creditcard.
-* It overspecifies the implementation detais. If for example it represents title/content of a book, I need a Book type, not a type that hides its identity but taunts me with a riddle: "Hey, I have two strings in me, guess what am I?".
+* It overspecifies the implementation detais. If for example it represents title/content of a book, I need a Book type, not a type that hides its identity but taunts me with a riddle: "Hey, I have two strings in me, guess what I am?".
 
 There are some confusions around this topic though.
 
@@ -113,7 +113,7 @@ That said, it can still be bad if you are over-using primitives to represent log
 
 In a Map, the relationship between the two types is defined. They are keys and the values associated with the key.
 
-And yes, `Map<String, String>` may be okay in the internal implementation detail when it's used once or twice, with the context clearly in scope. But if it ever gets used across packages, or referenced multiple times, not knowing which String means what can be a readability problem. You'd be better off with `Map<UserId, UserId>` if they are some kind of user id mapping.
+And yes, `Map<String, String>` may be okay in the internal implementation detail when it's used once or twice, with the context clearly in scope. But if it ever gets used across packages, or referenced multiple times, not knowing which String means what can be a readability problem. You'd be better off with `Map<UserId, UserId>` if they are some kind of user id mapping, or wrap the Map inside a higher-level abstraction class.
 
 ##### Is `BiStream<Integer, Integer>` bad?
 
