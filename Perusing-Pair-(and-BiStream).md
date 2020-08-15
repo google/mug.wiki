@@ -174,7 +174,7 @@ Flag flag = split(..., Flag::new);
 locate(id, (index, element) -> ...);
 ```
 
-Even when the caller has no appropriate type to use, they can use Pair or `Map.Entry` if they so choose:
+Even when the caller has no appropriate type to use, they can use Pair or `Map.Entry` easily:
 ```java
 Map.Entry<Integer, V> found = locate(id, Map::entry);
 Pair<String, String> nameValue = split(..., Pair::new);
@@ -183,7 +183,7 @@ Pair<String, String> nameValue = split(..., Pair::new);
 As a bonus, all two-valued methods with such signature can be method referenced and used together with BiStream. For example, one can split a stream of strings using:
 ```java
   ImmutableListMultimap<String, String> keyValues = readLines().stream()
-      .collect(toBiStream(Substring.first('='):splitThenTrim))
+      .collect(toBiStream(Substring.first('=')::splitThenTrim))
       .collect(ImmutableListMultimap::toImmutableListMultimap);
 ```
 
