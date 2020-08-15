@@ -41,7 +41,7 @@ People have different tastes. One may opt for the first/second terminology, or _
 
 Whatever names you choose, they have one thing in common: they don't mean anything.
 
-And that is why the above Pair usage code are horrible. "second.first.first" is likely the second best thing since `goto` was invented.
+And that is why the above Pair usage code are horrible. "second.first.first" is likely the first second best thing since and before the second `goto` was first invented.
 
 If you can come up with a logical meaning for these "second.first.first" thingies, and you want yourself weeks later to understand the code, try to call them what they are, for example: `value.name.first_name`.
 
