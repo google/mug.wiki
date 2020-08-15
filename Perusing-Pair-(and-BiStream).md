@@ -103,19 +103,19 @@ The type `Pair<String, String>` is both under-specified and over-specified:
 
 There are some confusions around this topic though.
 
-#### Does it mean a method shouldn't ever return int, or String, and should always wrap them?
+##### Does it mean a method shouldn't ever return int, or String, and should always wrap them?
 
 No. When there is just one thing, the "relationship" argument is moot. Relationship is at least between two things.
 
 That said, it can still be bad if you are over-using primitives to represent logical entities, especially if this logical entity will be used in multiple places. For example, if your code tends to use "user id" concept over and over again, it's probably a better idea to create a UserId type. Don't use String just because the user id happens to be represented/encoded as a String.
 
-#### But what about `Map<String, String>`?
+##### But what about `Map<String, String>`?
 
 In a Map, the relationship between the two types is defined. They are keys and the values associated with the key.
 
 And yes, `Map<String, String>` may be okay in the internal implementation detail when it's used once or twice, with the context clearly in scope. But if it ever gets used across packages, or referenced multiple times, not knowing which String means what can be a readability problem. You'd be better off with `Map<UserId, UserId>` if they are some kind of user id mapping.
 
-#### Is `BiStream<Integer, Integer>` bad?
+##### Is `BiStream<Integer, Integer>` bad?
 
 Unlike Map, BiStream does not define a relationship between the two types. So unless seeing the two types gives the readers an immediate clue of the relationship (like in `BiStream<UserId, User>`), `BiStream<Integer, Integer>` would be bad.
 
@@ -128,7 +128,7 @@ BiStream.zip(indexesFrom(0), visits)  // BiStream<Integer, Integer>
     .collect(...);
 ```
 
-#### What if a proper class makes no sense?
+##### What if a proper class makes no sense?
 
 There are situations where a semantic-free pair type is precisely what I need. For example, in a layered application, we have a bunch of domain types (Order, LineItem etc.) and then a bunch of corresponding DTO types (OrderDto, LineItemDto). At the boundary of the DTO -> Domain, the implementation of translation code may sometimes need to accept or return a list of `Pair<OrderDto, Order>` objects.
 
