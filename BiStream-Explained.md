@@ -188,8 +188,9 @@ ImmutableMap<K, V> all = BiStream.concat(cached, onDemand)
      .collect(ImmutableMap::toImmutableMap);
 ```
 
-> **_TIP:_**  At first glance this shouldn't have worked because the guava toImmutableMap() collector requires two parameters to get the key and value. But if you try it, it actually works. Why does it compile?
-    This is because what's required here is a `BiCollector`, which is a functional interface with compatible method signature as `toImmutableMap(Function, Function)`. In general, one can method reference many such Collector factory methods as BiCollector. Examples include `ImmutableBiMap::toImmutableBiMap`, `ImmutableListMiltimap::toImmutableListMultimap`, `Collectors::toConcurrentMap` etc.
+> **_TIP:_**  At first glance this shouldn't have worked because the guava toImmutableMap() collector requires two parameters to get the key and value. But if you try it, it actually works. Why does it compile? This is because what's required here is a `BiCollector`, which is a functional interface with compatible method signature as `toImmutableMap(Function, Function)`.
+
+> **_TIP:_**  In general, one can method reference many such Collector factory methods as BiCollector. Examples include `ImmutableBiMap::toImmutableBiMap`, `ImmutableListMiltimap::toImmutableListMultimap`, `Collectors::toConcurrentMap` etc.
 
 > **_TIP:_** The Google internal library has special BiCollector methods that look like the following to make them more discoverable and also static-import friendly:
 ```java
