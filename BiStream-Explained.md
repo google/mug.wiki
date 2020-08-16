@@ -103,7 +103,7 @@ BiStream.from(phoneBook)
     ...;
 ```
 
-There's `anyMatch()`, `allMatch()`, `noneMatch()`:
+There're `anyMatch()`, `allMatch()`, `noneMatch()`:
 ```java
 Map<PhoneNumber, Address> phoneBook = ...;
 BiStream.from(phoneBook)
@@ -136,7 +136,7 @@ BiStream.zip(requests, responses)
     ...;
 ```
 
-Through concatenating:
+Through concatenation:
 ```java
 // a handful of Maps
 Map<Request, Response> cached = ...;
@@ -188,9 +188,9 @@ ImmutableMap<K, V> all = BiStream.concat(cached, onDemand)
      .collect(ImmutableMap::toImmutableMap);
 ```
 
-> **_TIP:_**  At first glance this shouldn't have worked because the guava toImmutableMap() collector requires two parameters to get the key and value. But if you try it, it actually works. Why does it compile? This is because what's required here is a `BiCollector`, which is a functional interface with compatible method signature as `toImmutableMap(Function, Function)`.
+> **_TIP:_**  At first glance this shouldn't have worked because the guava toImmutableMap() collector requires two Function parameters to get the key and value. But if you try it, it actually works. Why does it compile? This is because what's required here is a `BiCollector`, which is a functional interface with compatible method signature as `toImmutableMap(Function, Function)`.
 
-> **_TIP:_**  In general, one can method reference many such Collector factory methods as BiCollector. Examples include `ImmutableBiMap::toImmutableBiMap`, `ImmutableListMiltimap::toImmutableListMultimap`, `Collectors::toConcurrentMap` etc.
+> **_TIP:_**  In general, one can method reference any such Collector factory method as BiCollector. Examples include `ImmutableBiMap::toImmutableBiMap`, `ImmutableListMiltimap::toImmutableListMultimap`, `Collectors::toConcurrentMap` etc.
 
 > **_TIP:_** The Google internal library has special BiCollector methods that look like the following to make them more discoverable and also static-import friendly:
 ```java
@@ -238,7 +238,7 @@ ImmutableMap<State, ImmutableSet<AreaCode>> stateAreaCodes =
 
 #### Why doesn't BiStream<K, V> extend `Stream<Map.Entry<K, V>>`?
 
-* We feel that the goal of BiStream is so that the users will rarely, if ever, need to deal with Entry objects. If there are use cases where Entry is still needed, we'd better study the use case and support it directly.
+* We expect that with BiStream users will rarely need to deal with Entry objects.
 * The Stream class has a large API surface. Next versions can likely add more methods. It'll be hard to stay clear of accidental conflicts with existing or future JDK methods.
 * It's not clear that JDK meant for 3rd-party libraries to extend from Stream directly.
 
