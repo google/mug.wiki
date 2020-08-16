@@ -84,6 +84,6 @@ The following example composes `delimit()` with `split()` to parse HTTP query st
 import static com.google.mu.util.stream.MoreStreams.mapping;
 
 ImmutableListMultimap<String, String> queryParams = first('&')
-    .delimit(queryString)
+    .delimit("who=Amy&when=Yesterday&what=Game")
     .collect(mapping(first('=')::split, ImmutableListMultimap::toImmutableListMultimap);
 ```
