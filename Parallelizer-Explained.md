@@ -62,7 +62,7 @@ try {
 
 This addresses all of the problems mentioned above:
 * The Parallelizer limits the pending queue size so we won't run into memory issues.
-* If the callback has a bug, the exception will be propagated to the main thread and the program will be killed.
+* If the callback has a bug, the exception will be propagated to the main thread and the program will stop.
 * For expected exceptions such as RpcException, the callback should handle it.
 
 Additionally, the code handles interruption, so that if this Parallelizer code itself runs in a server thread, the thread can be canceled normally.
