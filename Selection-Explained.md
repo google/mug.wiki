@@ -34,9 +34,9 @@ if (customerWhitelist.has(customerId)) {
 }
 ```
 
-You can create a `all()` selection, or pass it in through command line using the provided parser:
+You can create a `all()` selection, or parse from the command line:
 ```java
-String flagValue = "*";
+String flagValue = "*";  // or can be "a,b,c"
 Selection<String> customerWhitelist = Selection.parser().parse(flagValue);
 ```
 
@@ -51,14 +51,22 @@ selection.limited().ifPresent(members -> validateMembers(members));
 ```
 
 And finally, Selection can be used as a constraint library.
-For example, when extracting location constraints from a structured search query (example query: "location:washington AND time:afternoon OR location:la AND title:music"), we can recursively analyze each sub-clause, each returning a Selection<Location>, with `all()` for clauses that are not location constrained.
+
+For example, when extracting location constraints from a structured search query (example query: "location:washington AND time:afternoon OR location:la AND title:music"), we can recursively analyze each subclause, with `all()` for for non-location-constrained subclauses, and union/intersect away the results:
 
 ```java
 Selection<Location> extractLocation(Query query) {
   ...
-  if (query is AND) {
+  if (query = location: foo) {
+    return Selection.only(foo);
+  } else if (query is atomic but not location:foo) {
+    return Selection.all();
+  } else if (query is AND) {
     return extractLocation(query.left)
         .intersect(extractLocation(query.right));
+  } else if (query is OR) {
+    return extractLocation(query.left)
+        .union(extractLocation(query.right));
   }
   ...
 }
