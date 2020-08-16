@@ -61,7 +61,12 @@ selection.limited().ifPresent(members -> validateMembers(members));
 
 And finally, Selection can be used as a constraint library.
 
-For example, when extracting location constraints from a structured search query (example query: "location:washington AND time:afternoon OR location:la AND title:music"), we can recursively analyze each subclause, with `all()` for for non-location-constrained subclauses, and union/intersect away the results:
+For example, consider this example structured search query with `AND` and `OR` logical operators and atomic search terms:
+```
+location:washington AND time:afternoon OR location:la AND title:music
+```
+
+If we need to extract location constraints from such query, we can recursively analyze each subclause, with `all()` for for non-location-constrained subclauses, and union/intersect away the results:
 
 ```java
 Selection<Location> extractLocation(Query query) {
