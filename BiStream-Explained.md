@@ -206,6 +206,18 @@ ImmutableSetMultimap<K, V> all = BiStream.concat(cached, onDemand)
      .collect(ImmutableSetMultimap::toImmutableSetMultimap);
 ```
 
+to a custom data structure:
+```java
+// compatible with BiCollector signature
+<T, V> Collector<T, ?, Ledger<V>> toLedger(
+    Function<T, Instant> toTime, Function<T, V> toValue) {...}
+
+Ledger<V> ledger = ledger.timeseries()
+    .filterKeys(...)
+    .collect(this::toLedger);  // method-ref as a BiCollector
+```
+
+
 Or do further grouping:
 ```java
 Multimap<Address, PhoneNumber> phoneBook = ...;
