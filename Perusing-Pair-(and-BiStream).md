@@ -102,7 +102,7 @@ The type `Pair<Person, Person>` is both under-specified and over-specified:
 * It overspecifies the implementation detais. If for example it represents a marriage between two persons, I need a Marriage type, not a type that hides its identity but taunts me with a riddle: 
     > Hey, I have two Person objects in me, guess what I am?".
 
-But before I go any further, I'd like to clarify some easy confusions first.
+But before I go any further, I'd like to clarify some common confusions first.
 
 ##### Does it mean a method shouldn't ever return int, or String, and should always wrap them?
 
