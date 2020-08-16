@@ -60,7 +60,7 @@ Or to remove line comments starting with "//":
 Substring.first("//").toEnd().removeFrom(line);
 ```
 
-Unlike Guava `CharMatcher`, Substring is position-aware. `CharMatcher.is('?').removeFrom(s)` will remove all occurrences of '?', but `first('?').removeFrom(s)` only removes the first occurrence.
+Unlike Guava `CharMatcher`, Substring is position-aware. `CharMatcher.is('?').removeFrom(s)` will remove all occurrences of '?', but `Substring.first('?').removeFrom(s)` only removes the first occurrence.
 
 If you need to find, remove or replace all occurrences, you'll need to use the `iterateIn()`, `removeAll()`, `replaceAll()` APIs to explicitly ask for the iterative application of the substring pattern throughout the input string.
 
