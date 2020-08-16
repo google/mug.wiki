@@ -50,6 +50,16 @@ Substring.first('@').split(email, (user, domain) -> ...);
 Substring.between(first("/shelves/"), first("/")).from(uri);
 ```
 
+Or to remove any arbitrary scheme (be it "http://", "https://", "chrome://") from a url:
+```java
+Substring.upToIncluding(first("://")).removeFrom(url);
+```
+
+Also, if we are trying to remove line comments starting with "//", we can do:
+```java
+Substring.first("//").toEnd().removeFrom(line);
+```
+
 Unlike Guava `CharMatcher`, Substring is position-sensitive. `CharMatcher.is('?').removeFrom(s)` will remove all occurrences of '?', but `first('?').removeFrom(s)` only removes the first occurrence.
 
 If you need to find, remove or replace all occurrences, you'll need to use the `iterateIn()`, `removeAll()`, `replaceAll()` APIs to explicitly ask for the behavior.
