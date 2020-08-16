@@ -252,4 +252,4 @@ We believe it's better to stay consistent with JDK Stream. The reason Stream did
 
 #### Why not provide a toPairs() method that returns List<Pair<K, V>>?
 
-See [Pair Perused], we believe it's better not to add library support for Pair.
+See [Perusing Pair](https://github.com/google/mug/wiki/Perusing-Pair-(and-BiStream)), we believe it's better not to add library support for Pair.
