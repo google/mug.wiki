@@ -1,17 +1,17 @@
 ## Why Substring?
 
-Substring is a fluent API to define string substring patterns. But why? Don't we have regex?
+Substring is a fluent API to define substring patterns. But why? Don't we have regex?
 
-We believe there is a wide gap between the trivial string operation such as `String.trim()` and the complex regex.
+We believe there is a considerable gap between the trivial string operations such as `String.trim()` and the complex regex logic.
 
-Often times, we still have to roll our own substring logic with `indexOf()`, `lastIndexOf()`, `startsWith()` etc. followed by index arithmetic. For example, I may need to strip a prefix from a string:
+Often times, we have to roll our own substring logic with `indexOf()`, `lastIndexOf()`, `startsWith()` etc. followed by index arithmetic. Consider the following example where I need to strip a prefix from a string:
 
 ```java
 if (url.startsWith("https://")) {
   url = url.substring(8);
 }
 ```
-Authors always need to be careful with the indexing to avoid 1-off bugs. And the code is not self-evidently correct.
+I'll always need to be careful with the indexing to avoid off-by-one bugs. And the code is not self-evidently correct.
 
 Or I may need to find the domain name and user id from an email address:
 
@@ -22,7 +22,7 @@ String host = email.substring(index + 1);
 ```
 Is this correct? Did the author forget about checking whether `index` is negative? Or the author intended for the code to fail because the email string is expected to always include the '@' character?
 
-And how about finding the book shelf name from a uri that looks like "//library.googleapis.com/shelves/shelf1/books/book2"?
+And how about finding the book shelf name from a uri that looks like "//*.googleapis.com/shelves/shelf1/books/book2"?
 
 ```java
 int startIndex = uri.indexOf("/shelves/") + 9;
@@ -31,7 +31,7 @@ String shelf = uri.substring(startIndex, endIndex);
 ```
 Again, this code fails to check error conditions and uses magic number in its index arithmetic.
 
-Some of these could have used regex to solve, especially the last one, but regex patterns sometimes can be cryptic and easy to get wrong. It's also not very efficient for simple requirements like these.
+Some of these could have used regex to solve, like the last one, but regex patterns sometimes can be cryptic and easy to get wrong. It's not very efficient either.
 
 
 ## How does Substring help?
@@ -55,14 +55,14 @@ Or to remove any arbitrary scheme (be it "http://", "https://", "chrome://") fro
 Substring.upToIncluding(first("://")).removeFrom(url);
 ```
 
-Also, if we are trying to remove line comments starting with "//", we can do:
+Or to remove line comments starting with "//":
 ```java
 Substring.first("//").toEnd().removeFrom(line);
 ```
 
 Unlike Guava `CharMatcher`, Substring is position-aware. `CharMatcher.is('?').removeFrom(s)` will remove all occurrences of '?', but `first('?').removeFrom(s)` only removes the first occurrence.
 
-If you need to find, remove or replace all occurrences, you'll need to use the `iterateIn()`, `removeAll()`, `replaceAll()` APIs to explicitly ask for the behavior.
+If you need to find, remove or replace all occurrences, you'll need to use the `iterateIn()`, `removeAll()`, `replaceAll()` APIs to explicitly ask for the iterative application of the substring pattern throughout the input string.
 
 ## More Advanced Usage Patterns
 
