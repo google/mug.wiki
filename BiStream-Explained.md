@@ -239,8 +239,8 @@ ImmutableMap<State, ImmutableSet<AreaCode>> stateAreaCodes =
 #### Why doesn't BiStream<K, V> extend `Stream<Map.Entry<K, V>>`?
 
 * We feel that the goal of BiStream is so that the users will rarely, if ever, need to deal with Entry objects. If there are use cases where Entry is still needed, we'd better study the use case and support it directly.
-* The Stream class has a large API surface. Next versions can likely add more methods. It's not clear that JDK meant for 3rd-party libraries to extend from Stream directly.
-* We'd have run into overload conflicts with existing filter(), map() methods.
+* The Stream class has a large API surface. Next versions can likely add more methods. It'll be hard to stay clear of accidental conflicts with existing or future JDK methods.
+* It's not clear that JDK meant for 3rd-party libraries to extend from Stream directly.
 
 #### Why is BiCollector designed with that weird signature?
 
