@@ -202,7 +202,7 @@ public static <K, V> BiCollector<K, V> toImmutableMap() {
 
 > To avoid dependency, Mug doesn't include these Guava-specific utilities. But it's trivial to create them when you need them. Eventually when BiStream is consolidated into Guava, these internal Guava-specific BiCollector utilities such as `toImmutableTable()` will also be made available.
 
-And more:
+And more...
 
 As implied above, you can also collect to a Guava `ImmutableSetMultimap`:
 ```java
