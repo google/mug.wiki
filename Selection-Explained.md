@@ -12,7 +12,7 @@ The business logic requires a whitelist for customer ids, except if the whitelis
 
 The problem? it's easy to forget to check for the empty case, especially if this kind of check needs to be done at multiple places. And when you do forget, it won't be easy to find out the bug by reading the code.
 
-Once upon a lifetime in a real-life horror story, there was this one production binary that used empty to mean "all". And then one day an unsuspecting engineer made some innocent change in a config file, which through some rippling effect, caused a production outage. Tech debt piles up inconspicuously just like that, until the day nothing is innocent.
+Once upon a lifetime in a real-life horror story, there was this one production binary that used empty to mean "all". And then one day an unsuspecting engineer made some innocent change in a config file, which through some rippling effect, caused a production outage. Tech debt piles up inconspicuously just like that, because it seems easy enough to hack a little bit, until the day nothing is innocent.
 
 ## Can you just use a `Predicate<CustomerId>` and call `test(customerId)`?
 
