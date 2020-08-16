@@ -194,13 +194,15 @@ ImmutableMap<K, V> all = BiStream.concat(cached, onDemand)
 
 > **_TIP:_** The Google internal library has special BiCollector methods that look like the following to make them more discoverable and also static-import friendly:
 ```java
-public static <K, V> BiCollector<K, V> toImmutableMap() {
-  return ImmutableMap::toImmutableMap;
+class BiCollectors {
+  public static <K, V> BiCollector<K, V> toImmutableMap() {
+    return ImmutableMap::toImmutableMap;
+  }
 }
 ```
-> This is useful because in the same .java file you can static import both `ImmutableMap.toImmutableMap` and `BiCollectors.toImmutableMap`. And when you call `toImmutableMap()` in a context that requires BiCollector, or when you call `toImmutableMap(Foo::id, Foo::name)` in a context that requires Collector, the javac compiler can seamlessly figure out which you meant and use the right one as if both imports are overloads in the same class.
+> This is useful because in the same .java file you can static import both `ImmutableMap.toImmutableMap` and `BiCollectors.toImmutableMap`. And when you call `toImmutableMap()` in a context that requires BiCollector, or when you call `toImmutableMap(Foo::id, Foo::name)` in a context that requires Collector, the compiler will seamlessly figure out which one to use as if both imports were overloads in the same class.
 
-> To avoid dependency, Mug doesn't include these Guava-specific utilities. But it's trivial to create them when you need them. Eventually when BiStream is consolidated into Guava, these internal Guava-specific BiCollector utilities such as `toImmutableTable()` will also be made available.
+> To avoid dependency, Mug doesn't include these Guava-specific utilities. But it's trivial to create them when you need them. Eventually when BiStream is consolidated into Guava, these internal Guava-specific BiCollector utilities such as `toImmutableTable()` will become available.
 
 And more...
 
