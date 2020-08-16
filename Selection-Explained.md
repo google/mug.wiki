@@ -34,7 +34,16 @@ if (customerWhitelist.has(customerId)) {
 }
 ```
 
-You can create a `all()` selection, or parse from the command line:
+You can create Selection objects programmatically:
+```java
+Selection<CustomerId> allCustomers = Selection.all();
+
+Selection<CustomerId> noCustomer = Selection.none();
+
+Selection<CustomerId> whitelist = Selection.only(foo, bar);
+```
+
+Or parse from commmand line flags:
 ```java
 String flagValue = "*";  // or can be "a,b,c"
 Selection<String> customerWhitelist = Selection.parser().parse(flagValue);
