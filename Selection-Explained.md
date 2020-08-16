@@ -24,7 +24,7 @@ Sometimes yes. You can hand-roll this predicate (which is the core of the `Selec
 * If specified through a command-line flag, it helps to have a standard, unassuming syntax to represent the "all" case.
 * Some applications need to handle and compose "constraints". In addition to `all()`, `none()`, `has()`, we'll also need the ability to take intersection and union of multiple constraints.
 
-## `Selection` class is the predicate with the right abstraction and extra utilities
+## Selection class is a predicate with the right abstraction and extra utilities
 
 Using Selection, the above example code will become:
 ```java
