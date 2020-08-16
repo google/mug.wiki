@@ -233,3 +233,23 @@ ImmutableMap<State, ImmutableSet<AreaCode>> stateAreaCodes =
         .collect(BiCollectors.groupingBy(Address::state, toImmutableSet()))
         .collect(toImmutableMap());
 ```
+
+## Design Considerations
+
+#### Why doesn't BiStream<K, V> extend `Stream<Map.Entry<K, V>>`?
+
+* We feel that the goal of BiStream is so that the users will rarely, if ever, need to deal with Entry objects. If there are use cases where Entry is still needed, we'd better study the use case and support it directly.
+* The Stream class has a large API surface. Next versions can likely add more methods. It's not clear that JDK meant for 3rd-party libraries to extend from Stream directly.
+* We'd have run into overload conflicts with existing filter(), map() methods.
+
+#### Why is BiCollector designed with that weird signature?
+
+This is mainly for the ease of reusing existing Collector factory methods as BiCollector implementations. This way, users can freely collect from BiStream to custom data with ease, like `collect(Collectors::toConcurrentMap)`, `collect(ImmutableSetMultimap::toImmutableSetMultimap)`.
+
+#### Why doesn't BiStream implement Iterable?
+
+We believe it's better to stay consistent with JDK Stream. The reason Stream didn't implement Iterable is likely because there is a semi-standard that Iterable are expected to be idempotent, while streams are one-use-only. 
+
+#### Why not provide a toPairs() method that returns List<Pair<K, V>>?
+
+See [Pair Perused], we believe it's better not to add library support for Pair.
