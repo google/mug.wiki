@@ -1,4 +1,4 @@
-# The `Iteration` class converts recursive algorithms into iterative streams.
+# The Iteration class converts recursive algorithms into iterative streams.
 
 Have you ever needed to create iterators (or streams) for recursive algorithms such as in-order, post-order traversal of binary trees? Maybe to make the algorithm lazy, flexible, or to avoid stackoverflow error when the tree depth can be large?
 
@@ -35,3 +35,4 @@ class PostOrder extends Iteration<N> {
 Stream<N> postOrder = new PostOrder().iterate();
 ```
 
+The generated `postOrder` stream is fully lazy.
