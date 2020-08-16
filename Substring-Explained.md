@@ -76,7 +76,8 @@ And if you are trying to find the cotents between the <id:...> and </id> tags, y
 
 ```java
 Stream<String> idContents = Substring.between(first(Pattern.compile("<id:\\d+>"), first("</id>"))
-    .iterateIn(doc);
+    .iterateIn("this is doc with <id:1>foo</id> and <id:2>bar</id>");
+  // will return [foo, bar]
 ```
 
 The following example composes `delimit()` with `split()` to parse HTTP query string where the query parameters are delimited by the "&" character, and the query names and values are separated by "=" (not to be used by production-critical HTTP server):
@@ -84,6 +85,7 @@ The following example composes `delimit()` with `split()` to parse HTTP query st
 import static com.google.mu.util.stream.MoreStreams.mapping;
 
 ImmutableListMultimap<String, String> queryParams = first('&')
-    .delimit("who=Amy&when=Yesterday&what=Game")
+    .delimit("who=Amy&when=Yesterday&what=Game&what=Fun")
     .collect(mapping(first('=')::split, ImmutableListMultimap::toImmutableListMultimap);
+  // will return {who: Amy, when: Yesterday, what: Game, what: fun}
 ```
