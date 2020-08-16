@@ -1,8 +1,8 @@
 # The Iteration class converts recursive algorithms into iterative streams.
 
-Have you ever needed to create iterators (or streams) for recursive algorithms such as in-order, post-order traversal of binary trees? Maybe to make the algorithm lazy, flexible, or to avoid stackoverflow error when the tree depth can be large?
+Have you ever needed to create iterators (or streams) for recursive algorithms such as in-order, post-order traversal of binary trees, maybe to make the algorithm lazy, flexible, or to avoid stackoverflow error when the tree depth can be large?
 
-If you have, you'll know that it's feasible but requires some careful Deque manipulation to get it right. The code will also tend to be less than intuitive.
+If you have, you'll know that it's feasible but requires some careful stack manipulation to get it right. The code tends to be less than intuitive.
 
 The Iteration class attempts to solve this kind of problem in a generic way.
 
@@ -19,7 +19,7 @@ void printNodesInPostOrder(Tree<N> tree) {
 }
 ```
 
-It's simple but not very flexible. Using Iteration, you can trivially turn it into a Stream of nodes. All you have to do is to wrap the recursion calls in a `yield()`, and then replace the `println()` with `yield()`:
+It's simple but not very flexible. Using the `Iteration` class, you can trivially turn it into a Stream of nodes. All you need is to wrap the recursion calls in a `yield()`, and also replace the `println()` with `yield()`:
 ```java
 class PostOrder extends Iteration<N> {
   void postOrder(Tree<N> tree) {
