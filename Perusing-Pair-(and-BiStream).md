@@ -35,7 +35,7 @@ if ((next_mid_iterator->second.first.first > mid_iterator->second.first.first)
 
 So what exactly is wrong about Pair? I'd like to think along two aspects.
 
-### Meaningless names
+### Meaningless Names
 
 People have different tastes. One may opt for the first/second terminology, or _1/_2, or left/right, car/cdr, foo/bar, a/b, yin/yang, head/tail, night/day, gandolf/saruman.
 
