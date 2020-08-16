@@ -66,7 +66,7 @@ For example, consider this example structured search query with `AND` and `OR` l
 location:washington AND time:afternoon OR location:la AND title:music
 ```
 
-If we need to extract location constraints from such query, we can recursively analyze each subclause, with `all()` for for non-location-constrained subclauses, and union/intersect away the results:
+If we need to extract location constraints from such query, we can recursively analyze each subclause, with `all()` for non-location-constrained subclauses, and union/intersect away the results:
 
 ```java
 Selection<Location> extractLocation(Query query) {
