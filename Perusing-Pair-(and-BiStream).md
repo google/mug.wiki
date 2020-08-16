@@ -132,7 +132,7 @@ If the context is clear enough that we don't even bother spelling out the type e
 
 ##### What if a proper class makes no sense?
 
-There are situations where a semantic-free pair type is precisely what's needed. This happened in a real-life project. We had a layered application with a bunch of domain types (Order, LineItem etc.) and then a bunch of corresponding DTO types (OrderDto, LineItemDto). At the boundary of the DTO -> Domain, the implementation of translation code sometimes need to accept or return a list of `Pair<OrderDto, Order>` objects.
+There are situations where a semantic-free pair type is precisely what's needed. This happened in a real-life project. We had a layered application with a bunch of domain types (Order, LineItem etc.) and then a bunch of corresponding DTO types (OrderDto, LineItemDto). At the boundary of the DTO -> Domain, the implementation of translation code sometimes needed to accept or return a list of `Pair<OrderDto, Order>` objects.
 
 There was no relationship untold upon seeing Pair<OrderDto, Order>; and that this thing has a pair of OrderDto and Order is exactly the semantics we needed to convey.
 
@@ -142,7 +142,9 @@ In such case, I'd use either `BiStream<FooDto, Foo>` or `BiCollection<FooDto, Fo
 
 Going back to the root of the problem, people need Pair because they have methods that need to return two values. 
 
-As argued above, some of these cases are not _really_ two-valued binary use cases, because what **happens to be** two things today may evolve to 3 or 4 things tomorrow. What the programmer _really_ needs is a higher-level abstraction. For example, you'll want to return a Marriage object, not a `Pair<Person, Person>` object, because in the future Marriage may evolve to also need other information such as, say, Asset? Jurisdiction? Diamond? Anniversay? ExpirationDate? :)
+As argued above, some of these scenarios are more like a hack (so that people can "save" the effort of building a proper value type) than _really_ two-valued function use cases, because a proper type would look more natural for the concept, and what **happens to be** two things today may evolve to 3 or 4 things tomorrow.
+
+For example, you'll want to return a Marriage object, not a `Pair<Person, Person>` object, because in the future Marriage may evolve to also need other information such as, say, Asset? Jurisdiction? Diamond? Anniversay? ExpirationDate? :)
 
 True two-valued binary use cases do exist though, you know, when you'd have a hard time coming up with any better type names than FooAndBar, DomainAndDto etc. Some other real world examples I can think of:
 * Split a flag string in the form of "--mode=dry_run" into the flag name/value pair.
