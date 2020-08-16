@@ -178,7 +178,7 @@ Map<String, String> keyValues = lines.stream()
     .toMap();
 ```
 
-## I have a BiStream chain, then what?
+## How to get data out of BiStream?
 
 Obviously you can call `.toMap()` to create a Map, or use `.mapToObj()` to convert back to a Stream. But the library is extensible and supports flexible options through the concept of `BiCollector`.
 
