@@ -1,6 +1,4 @@
-Welcome to Mug!
-
-Mug is a small complementary library to Guava.
+Welcome to Mug, a small complementary library to Guava.
 
 ## Why Mug when there's Guava?
 
