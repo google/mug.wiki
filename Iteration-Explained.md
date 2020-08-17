@@ -22,18 +22,21 @@ void printNodesInPostOrder(Tree<N> tree) {
 It's simple but not very flexible. Using the `Iteration` class, you can trivially turn it into a Stream of nodes. All you need is to wrap the recursion calls in a `yield()`, and also replace the `println()` with `yield()`:
 ```java
 class PostOrder extends Iteration<N> {
-  PostOrder postOrder(Tree<N> tree) {
+  static <N> Stream<N> postOrderFrom(Tree<N> tree) {
+    rerturn new PostOrder<N>().visit(tree).iterate();
+  }
+
+  PostOrder visit(Tree<N> tree) {
     if (tree.left != null) {
-      yield(() -> postOrder(tree.left);
+      yield(() -> visit(tree.left);
     }
     if (tree.right != null) {
-      yield(() -> postOrder(tree.right);
+      yield(() -> visit(tree.right);
     }
     yield(tree.node);
     return this;
   }
 }
-Stream<N> postOrder = new PostOrder().postOrder(tree).iterate();
 ```
 
 The generated `postOrder` stream is fully lazy.
