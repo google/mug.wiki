@@ -10,7 +10,7 @@ We try to avoid reinventing wheels. If a utility is provided in Guava, you'll un
 
 Eventually some of these classes may graduate into Guava (like [BiStream](https://github.com/google/mug/wiki/BiStream-Explained)), in which case, we'll start deprecating them from Mug.
 
-## Compatibility and API Stability
+## Portability and API Stability
 
 While Guava is a lot more versatile and portable, Mug focuses on Java 8+ (streams, optionals), and for JVM only. It doesn't compile for Java 7, and there is no guaranteed compatibility with other platforms like Android, or GWT.
 
