@@ -66,13 +66,13 @@ If you need to find, remove or replace all occurrences, you'll need to use the `
 
 ## More Advanced Usage Patterns
 
-Substring API can also use regex Pattern. For example, if we want to strictly find a "<id:\d+>" tag, where the id after the "id:" must be numbers, you can do:
+Substring API can also use regex Pattern. For example, if we want to strictly find a "\<id:\d+\>" tag, where the id after the "id:" must be numbers, you can do:
 
 ```java
 Substring.first(Pattern.compile("<id:\\d+>"));
 ```
 
-And if you are trying to find the cotents between the <id:...> and </id> tags, you can do:
+And if you are trying to find the cotents between the \<id:...\> and \</id\> tags, you can do:
 
 ```java
 Stream<String> idContents = Substring.between(first(Pattern.compile("<id:\\d+>"), first("</id>"))
