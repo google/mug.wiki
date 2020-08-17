@@ -10,4 +10,4 @@ Mug doesn't provide API stability guarantee as strongly as Guava, where non-Beta
 
 We try to avoid reinventing wheels. If a utility is provided in Guava, you'll unlikely find it in Mug (with the exception of [Walker](https://google.github.io/mug/apidocs/com/google/mu/util/graph/Walker.html), which offers a Stream-centric API similar to Guava's Iterable-based Traveser, and some extra functionalities).
 
-Eventually some of these classes may graduate into Guava (like BiStream), in which case, we'll start deprecating them from Mug.
+Eventually some of these classes may graduate into Guava (like [BiStream](https://github.com/google/mug/wiki/BiStream-Explained)), in which case, we'll start deprecating them from Mug.
