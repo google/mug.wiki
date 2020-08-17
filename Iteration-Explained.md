@@ -26,7 +26,7 @@ class PostOrder extends Iteration<N> {
     rerturn new PostOrder<N>().visit(tree).iterate();
   }
 
-  PostOrder visit(Tree<N> tree) {
+  private PostOrder visit(Tree<N> tree) {
     if (tree.left != null) {
       yield(() -> visit(tree.left);
     }
