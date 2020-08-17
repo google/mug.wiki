@@ -75,7 +75,7 @@ Substring.first(Pattern.compile("<id:\\d+>"));
 And if you are trying to find the cotents between the \<id:...\> and \</id\> tags, you can do:
 
 ```java
-Stream<String> idContents = Substring.between(first(Pattern.compile("<id:\\d+>"), first("</id>"))
+Stream<String> idContents = Substring.between(first(Pattern.compile("<id:\\d+>")), first("</id>"))
     .iterateIn("this is doc with <id:1>foo</id> and <id:2>bar</id>");
   // will return [foo, bar]
 ```
