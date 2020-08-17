@@ -4,7 +4,7 @@ Mug is a small complementary library to Guava.
 
 We expect you to use Guava already and then Mug may fill in some blanks.
 
-While Guava is a lot more versatile and portable, Mug focuses on JDK 8+ (streams, optionals), and for JVM only. It doesn't compile for Java 7, and there is no guaranteed compatibility with other platforms like Android, or GWT.
+While Guava is a lot more versatile and portable, Mug focuses on Java 8+ (streams, optionals), and for JVM only. It doesn't compile for Java 7, and there is no guaranteed compatibility with other platforms like Android, or GWT.
 
 Mug doesn't provide API stability guarantee as strongly as Guava, where non-Beta APIs are frozen and cannot change. Mug APIs may be deprecated as we see fit. In other words, all Mug APIs are implicitly [@Beta](https://javadoc.io/doc/com.google.guava/guava/latest/com/google/common/annotations/Beta.html).
 
