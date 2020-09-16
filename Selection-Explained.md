@@ -16,7 +16,7 @@ Once upon a lifetime in a real-life horror story, there was this one production 
 
 ## Can you just use a `Predicate<CustomerId>` and call `test(customerId)`?
 
-Sometimes yes. You can hand-roll this predicate (which is the core of the `Selection` class). But repetitively implementing this predicate for diffrent projects isn't ideal. And if we set out to build a generic solution to this problem, we might as well address most the shortcomings of the naive predicate:
+Sometimes yes. You can hand-roll this predicate (which is the core of the `Selection` class). But repetitively implementing this predicate for diffrent projects isn't ideal. And if we set out to build a generic solution to this problem, we might as well address most of the shortcomings of the naive predicate:
 * The Predicate interface is too abstract. It no longer conveys the "it's a whitelist/blacklist" concept.
 * Occasionally we may also need to enumerate the explicit members of the whitelist/blacklist.
 * `equals()`, `hashCode()`.
