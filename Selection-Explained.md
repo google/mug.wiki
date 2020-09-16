@@ -71,7 +71,7 @@ If we need to extract location constraints from such query, we can recursively a
 ```java
 Selection<Location> extractLocation(Query query) {
   ...
-  if (query = location: foo) {
+  if (query = location:foo) {
     return Selection.only(foo);
   } else if (query is atomic but not location:foo) {
     return Selection.all();
