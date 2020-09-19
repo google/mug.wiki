@@ -2,7 +2,7 @@
 
 While sometimes used interchangeably, "concurrency" means to run **more than one** tasks at the same time, while "parallelism" is about splitting **one single task** into sub-tasks to be executed at the same time.
 
-JDK's `Executor` library is designed for "concurrency", particularly, one task's failure does not prevent the other tasks from running to completion. As a result, the library by default swallows uncaught exceptions from the concurrent tasks.
+JDK's `Executor` library is designed for "concurrency", particularly, one task's failure does not prevent the other tasks from running to completion. As a result, the library swallows uncaught exceptions from the concurrent tasks.
 
 Java 8's parallel stream library on the other hand is designed for "parallelism". Any sub task's failure causes the entire task to fail, with the exception propagated to the caller.
 
