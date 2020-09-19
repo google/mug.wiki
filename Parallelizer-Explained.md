@@ -4,7 +4,7 @@ While sometimes used interchangeably, "concurrency" means to run **more than one
 
 JDK's `Executor` library is designed for "concurrency", particularly, one task's failure does not prevent the other tasks from running to completion. As a result, the library swallows uncaught exceptions from the concurrent tasks.
 
-Java 8's parallel stream library on the other hand is designed for "parallelism". Any sub task's failure causes the entire task to fail, with the exception propagated to the caller.
+Java 8's parallel stream library on the other hand is designed for "parallelism". Any sub task's failure fails (fast) the entire task, with the exception propagated to the caller.
 
 But parallel stream isn't a good fit for IO-bound parallel problems.
 
