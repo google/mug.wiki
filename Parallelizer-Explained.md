@@ -1,8 +1,16 @@
+## Parallelism is not Concurrency
+
+While sometimes used interchangeably, "concurrency" means to run **more than one** tasks at the same time, while "parallelism" is about splitting **one single task** into sub-tasks to be executed at the same time.
+
+JDK's `Executor` library is designed for "concurrency", particularly, one task's failure does not prevent the other tasks from running to completion. As a result, the library by default swallows uncaught exceptions from the concurrent tasks.
+
+Java 8's parallel stream library on the other hand is designed for "parallelism". Any sub task's failure causes the entire task to fail, with the exception propagated to the caller.
+
+But parallel stream isn't a good fit for IO-bound parallel problems.
+
 ## The problem of parallelizing *a large number of* IO-bound tasks
 
-Java 8 added parallel streams, which is designed for parallel computing, that is, to fully utilize a multi-core machine's computing power for compute-intensive tasks.
-
-But not all Java code are CPU-bound. IO-bound programs can't easily take advantage of parallel streams because:
+Not all Java code are CPU-bound. IO-bound programs can't easily take advantage of parallel streams because:
 1. They typically want to use an existing `ExecutorService` to manage the thread pool.
 2. They may need to respond to interruptions, so that when these threads are waiting for an RPC to complete, the threads can respond to interruption and cancellations.
 
