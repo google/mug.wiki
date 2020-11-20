@@ -82,10 +82,11 @@ Stream<String> idContents = Substring.between(first(Pattern.compile("<id:\\d+>")
 
 The following example composes `delimit()` with `split()` to parse HTTP query string where the query parameters are delimited by the "&" character, and the query names and values are separated by "=" (not to be used by production-critical HTTP server):
 ```java
+import static com.google.mu.util.stream.MoreStreams.flatMapping;
+
 ImmutableListMultimap<String, String> queryParams = first('&')
     .delimit("who=Amy&when=Yesterday&what=Game&what=Fun")
     .map(first('=')::split)
-    .flatMap(BiOptional::stream)
-    .collect(ImmutableListMultimap::toImmutableListMultimap);
+    .collect(flatMapping(BiOptional::stream, toImmutableSetMultimap()));
   // will return {who: Amy, when: Yesterday, what: Game, what: fun}
 ```
