@@ -44,7 +44,7 @@ For the above examples, Substring makes the code self-evident and hard to do wro
 Substring.prefix("https://").removeFrom(url);
 
 // find user name and domain from email adddress
-Substring.first('@').split(email, (user, domain) -> ...);
+Substring.first('@').split(email).map((user, domain) -> ...);
 
 // Find the shelf name
 Substring.between(first("/shelves/"), first("/")).from(uri);
@@ -82,10 +82,10 @@ Stream<String> idContents = Substring.between(first(Pattern.compile("<id:\\d+>")
 
 The following example composes `delimit()` with `split()` to parse HTTP query string where the query parameters are delimited by the "&" character, and the query names and values are separated by "=" (not to be used by production-critical HTTP server):
 ```java
-import static com.google.mu.util.stream.MoreStreams.mapping;
-
 ImmutableListMultimap<String, String> queryParams = first('&')
     .delimit("who=Amy&when=Yesterday&what=Game&what=Fun")
-    .collect(mapping(first('=')::split, ImmutableListMultimap::toImmutableListMultimap);
+    .map(first('=')::split)
+    .flatMap(BiOptional::stream)
+    .collect(ImmutableListMultimap::toImmutableListMultimap);
   // will return {who: Amy, when: Yesterday, what: Game, what: fun}
 ```
