@@ -167,7 +167,7 @@ Both<String, String> split(String s);
 Both<Integer, T> R locate(Id id);
 ```
 
-The callers can call the method to create the appropriate type as it fits:
+The callers can call the method to create the appropriate type as it fits *at the call site*:
 ```java
 Flag flag = split(...).andThen(Flag::new);
 locate(id).andThen((index, element) -> ...);
