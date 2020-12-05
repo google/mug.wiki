@@ -180,5 +180,5 @@ import static com.google.mu.util.stream.GuavaCollectors.toImmutableListMultimap;
 ImmutableListMultimap<String, String> keyValues = readLines().stream()
     .collect(
         toImmutableListMultimap(
-            s -> Substring.first('=').splitThenTrim(s).orElseThrow(...)))
+            s -> Substring.first('=').splitThenTrim(s).orElseThrow(...)));
 ```
