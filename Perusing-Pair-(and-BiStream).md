@@ -155,7 +155,7 @@ So here's my suggestion if you really need to return two values:
 
 When dealing with a collection or a stream of these pairs, use `BiStream` or `BiCollection`.
 
-Or else, consider to use the lambda approach (as similarly done in JDK 12's [Collectors.teeing() API](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/stream/Collectors.html#teeing(java.util.stream.Collector,java.util.stream.Collector,java.util.function.BiFunction)). For example, if you return a [Both<String, String>](https://google.github.io/mug/apidocs/com/google/mu/util/Both.html), it can then be accessed more easily:
+To return a siingle pair, the lambda approach taken by JDK 12's [Collectors.teeing() API](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/stream/Collectors.html#teeing(java.util.stream.Collector,java.util.stream.Collector,java.util.function.BiFunction)) may be useful. Alternatively, consider to return a [Both<String, String>](https://google.github.io/mug/apidocs/com/google/mu/util/Both.html), it can then be accessed more easily:
 
 ```java
 /** Splits string by delimiter */
