@@ -155,7 +155,9 @@ So here's my suggestion if you really need to return two values:
 
 When dealing with a collection or a stream of these pairs, use `BiStream` or `BiCollection`.
 
-To return a siingle pair, the lambda approach taken by JDK 12's [Collectors.teeing() API](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/stream/Collectors.html#teeing(java.util.stream.Collector,java.util.stream.Collector,java.util.function.BiFunction)) may be useful. Alternatively, consider to return a [Both<String, String>](https://google.github.io/mug/apidocs/com/google/mu/util/Both.html), it can then be accessed more easily:
+To return a single pair, the lambda approach taken by JDK 12's [Collectors.teeing() API](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/stream/Collectors.html#teeing(java.util.stream.Collector,java.util.stream.Collector,java.util.function.BiFunction)) may be useful.
+
+Alternatively, consider to return [Both<A, B>](https://google.github.io/mug/apidocs/com/google/mu/util/Both.html). This interface defines convenient lambda-based method. For example, if you have:
 
 ```java
 /** Splits string by delimiter */
@@ -165,7 +167,7 @@ Both<String, String> split(String s);
 Both<Integer, T> R locate(Id id);
 ```
 
-The benefit is that the callers can call the method to create the appropriate type as it fits:
+The callers can call the method to create the appropriate type as it fits:
 ```java
 Flag flag = split(...).andThen(Flag::new);
 locate(id).andThen((index, element) -> ...);
