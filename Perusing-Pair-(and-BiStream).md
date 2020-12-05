@@ -155,7 +155,7 @@ So here are some suggestions when you need to return two values:
 
 * For a collection or stream of these pairs, use `BiStream` or `BiCollection`.
 * To return a single pair, the lambda approach taken by JDK 12's [Collectors.teeing() API](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/stream/Collectors.html#teeing(java.util.stream.Collector,java.util.stream.Collector,java.util.function.BiFunction)) may be useful.
-* Alternatively, consider to return [Both<A, B>](https://google.github.io/mug/apidocs/com/google/mu/util/Both.html). This interface defines convenient lambda-based method.
+* Alternatively, consider to return [Both<A, B>](https://google.github.io/mug/apidocs/com/google/mu/util/Both.html). This interface defines convenient and readable lambda-based methods.
 
 For example, if you have:
 
