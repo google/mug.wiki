@@ -61,12 +61,11 @@ class Name {
 "But it exposes the fields as public and breaks encapsulation?" True, it doesn't provide abstractions through getters. But neither does `Pair<String, String>`. And what about [YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it)?
 
 Modern IDEs have the "Encapsulate Field" auto refactoring. If it turns out you need to wrap the fields through a getter, great. It means two things:
-    1. You had made a good choice not using Pair in the first place. Because by now it'd have been more difficult to add any abstraction onn top of the generic Pair class that may be reused hundreds of different places.
-    2. Just use the "Encapsulate Field" auto refactoring. It will take care of updating your callers.
 
-The YAGNI optimistism only goes so far for locally-used, private/inner classes where you know you won't need to store the object as a hash map key or a `Set`. It won't work if you justifiably need `equals()`/`hashCode()` (or in C++, many might need the `operator==`, `operator<` etc.)
+1. Easy to do with the "Encapsulate Field" auto refactoring.
+1. You had made a good choice not using Pair in the first place. Because by now it'd have been more difficult to add any abstraction on top of the generic Pair class that may be depended on in hundreds of different places.
 
-For these other uncooperative use cases, code generators like [AutoValue](https://github.com/google/auto/tree/master/value) give a way out so we can create proper value classes almost as easy as we had wished:
+When you do decide to create your own object, and you really do need `equals()` and `hashCode()`, code generators like [AutoValue](https://github.com/google/auto/tree/master/value) give a way out so we can create proper value classes almost as easy as we had wished:
 ```java
 @AutoValue
 class Name {
@@ -114,7 +113,7 @@ That said, it can still be bad if you are over-using primitives to represent hig
 
 In a Map, the relationship between the two types is defined. They are keys and the values associated with the key.
 
-And yes, while `Map<String, String>` may be okay in the internal implementation detail where it's used once or twice, with the context clearly in scope, it can be bad if it gets used and passed around across packages. Not knowing which String means what can be a readability problem. You'd be better off with `Map<UserId, UserId>` if they are some kind of user id mapping, or wrap the Map inside a higher-level abstraction class.
+And yes, it can be bad if `Map<String, String>` is passed around across packages. Not knowing which String means what can be a readability problem. You may be better off with `Map<UserId, UserId>` if they are some kind of user id mapping, or wrap the Map inside a higher-level abstraction class.
 
 ##### Is `BiStream<Integer, Integer>` bad?
 
