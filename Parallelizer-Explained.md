@@ -24,7 +24,7 @@ for (Request request = readNextRequest(); request != null; request = readNextReq
 
 But this code leaves a lot to be desired:
 * `send()` must not be synchronous. Otherwise we'd be only sending one request a time, and the program will take days to complete.
-* But if we make `send()` asynchronous, assuming we can read in 10000 requests per second, we don't want to send all 10000 QPS to the server. The server probably only expects us to send 20 concurrent requests at any time.
+* If we make `send()` asynchronous, assuming we can read in 10000 requests per second, we don't want to send all 10000 QPS to the server. The server probably only expects us to send 20 concurrent requests at any time.
 * It's not a fire-and-forget. We will need to read the response and do some comparison.
 
 A revised program looks like:
