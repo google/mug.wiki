@@ -15,8 +15,7 @@ arithmetic on character indexes, or the overhead of regular expressions.
 Use
 
 ```java {.good .no-copy}
-Substring.prefix("http://")
-    .removeFrom(url);
+Substring.prefix("http://").removeFrom(url);
 ```
 
 </section>
@@ -51,8 +50,7 @@ Use:
 ```java {.good .no-copy}
 import static com.google.mu.util.Substring.first;
 
-Substring.upToIncluding(first("://"))
-    .removeFrom(url);
+Substring.upToIncluding(first("://")).removeFrom(url);
 ```
 
 </section>
@@ -85,8 +83,7 @@ index == -1
 Use:
 
 ```java {.good .no-copy}
-Substring.prefix("home/")
-    .addToIfAbsent(filePath);
+Substring.prefix("home/").addToIfAbsent(filePath);
 ```
 
 </section>
@@ -116,8 +113,7 @@ filePath.startsWith("home/")
 Use:
 
 ```java {.good .no-copy}
-Substring.suffix(',')
-    .addToIfAbsent(line);
+Substring.suffix(',').addToIfAbsent(line);
 ```
 
 </section>
@@ -150,9 +146,7 @@ Use:
 import static com.google.mu.util.Substring.last;
 
 String path = ...;
-Optional<String> directory =
-    Substring.before(last('/'))
-        .from(path);
+Optional<String> directory = Substring.before(last('/')).from(path);
 ```
 
 </section>
@@ -234,8 +228,7 @@ Use:
 
 ```java {.good .no-copy}
 Optional<String> userId =
-    Substring.before(first('@'))
-        .from(email);
+    Substring.before(first('@')).from(email);
 ```
 
 </section>
