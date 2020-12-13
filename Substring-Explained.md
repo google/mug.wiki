@@ -192,10 +192,9 @@ Use:
 import static com.google.mu.util.Substring.prefix;
 
 String str = "id:123";
-Optional<Long> gaiaId =
-    Substring.after(prefix("id:"))
-        .from(str)
-        .map(Long::parseLong);
+Optional<Long> gaiaId =  Substring.after(prefix("id:"))
+    .from(str)
+    .map(Long::parseLong);
 ```
 
 </section>
@@ -227,8 +226,7 @@ Optional<Long> gaiaId =
 Use:
 
 ```java {.good .no-copy}
-Optional<String> userId =
-    Substring.before(first('@')).from(email);
+Optional<String> userId = Substring.before(first('@')).from(email);
 ```
 
 </section>
