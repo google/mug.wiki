@@ -98,7 +98,7 @@ Instead of:
 ```java {.bad}
 filePath.startsWith("home/")
     ? filePath
-    : "google3/" + filePath;
+    : "home/" + filePath;
 ```
 
 </section>
