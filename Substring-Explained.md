@@ -330,7 +330,7 @@ ImmutableSetMultimap<String, String> multimap =
 ## When **not to** use `Substring`?
 
 `Substring` patterns are best used on strings that are known to be in the
-expected format. That is, they are either internal (flag values, google3 file
+expected format. That is, they are either internal (flag values, internal file
 paths etc.), or are already guaranteed to be in the expected format by a
 stricter parser or validator (urls, emails, Cloud resource names, ...).
 
