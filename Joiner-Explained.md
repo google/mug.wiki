@@ -36,7 +36,7 @@ It's more readable than `MapJoiner` because you can provide the delimiters in a 
 That said, if you truly want to combine them together, for example in a reusable `BiCollector`, you can do so easily as in:
 
 ```java
-BiCollector<Object, Object, String> toMapString() {
+static BiCollector<Object, Object, String> toMapString() {
   return BiCollectors.mapping(Joiner.on('=')::join, Joiner.on(", ").between('{', '}'));
 }
 ```
