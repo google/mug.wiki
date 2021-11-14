@@ -289,7 +289,7 @@ Optional<UserWithDomain> userId =
 
 **Substring or Guava Splitter?**
 
-Both `Substring.Pattern` and Guava Splitter support splitting strings. `Substring.Pattern` doesn't have methods like `limit()`, `omitEmptyResults()` because in the Java 8 world, they are already provided by `Stream`, for example:
+Both `Substring.Pattern` and Guava Splitter support splitting strings. `Substring.Pattern` doesn't have methods like `limit()`, `omitEmptyResults()` because in Java 8, they are already provided by `Stream`, for example:
 
 ```java
 first(',').repeatedly()
