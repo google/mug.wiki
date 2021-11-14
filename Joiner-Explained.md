@@ -13,7 +13,13 @@ Similar to Guava `Joiner`, it can join `Object` and provides [`skipNulls()`](htt
 
 From what we've learned internally, the JDK [`joining(String, String, String)`](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collectors.html#joining-java.lang.CharSequence-java.lang.CharSequence-java.lang.CharSequence-) collector that supports prefix and suffix is prone to misuse. Some may intuitively expect to call it like `joining("{", ",", "}")` because that's what the encounter order would look like; except JDK's ordering is `joining(",", "{", "}")`. Using `between()`, this can be expressed fluently with no ambiguity: `Joiner.on(',').between('{', '}')`.
 
-The binary [`join(Object, Object)`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/Joiner.html#join(java.lang.Object,java.lang.Object)) can be used in a `BiStream` to combine the pair, as in: `BiStream.zip(ids, names).mapToObj(Joiner.on(':')::join)`. While you can do the same with Guava's `Joiner` too, the dedicated binary `join()` is more efficient as it doesn't create temporary arrays and lists.
+The binary [`join(Object, Object)`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/Joiner.html#join(java.lang.Object,java.lang.Object)) can be used in a `BiStream` to combine the pair, as in:
+
+```java
+BiStream.zip(ids, names)
+    .mapToObj(Joiner.on(':')::join)
+````
+While you can do the same with Guava's `Joiner` too, the dedicated binary `join()` is more efficient as it doesn't create temporary arrays and lists.
 
 
 ## Should you mix Guava `Joiner` with Mug `Joiner`?
