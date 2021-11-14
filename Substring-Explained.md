@@ -298,7 +298,7 @@ first(',').repeatedly()
     .limit(10);  // First 10 non-empty
 ```
 
-`Substring.Pattern` also supports two-way split so for example if you are parsing a flag that looks like `--loggingLevels=file1=1,file2=3`, you can do:
+`Substring.Pattern` also supports two-way split so for example if you are parsing a flag that looks like `--loggingLevels=file1=1,file2=3`, you only need to split around the first `=` character:
 
 ```java
 first('=')
