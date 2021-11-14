@@ -6,7 +6,7 @@ Guava is unlikely to deprecate Joiner, but it's unlikely to evolve either.
 
 ## What does Mug `Joiner` provide?
 
-Mug `Joiner` is implemented as a first-class `Collector` so you can directly use it in streams: `stream.collect(Joiner.on(',')`.
+Mug `Joiner` is implemented as a first-class `Collector` so you can directly use it in streams: `stream.collect(Joiner.on(','))`.
 
 Similar to Guava `Joiner`, it can join `Object` and provides [`skipNulls()`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/Joiner.html#skipNulls()). In addition, we provide fluent methods such as [`between()`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/Joiner.html#between(char,char)), [`skipEmpties()`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/Joiner.html#skipEmpties()) etc.
 
