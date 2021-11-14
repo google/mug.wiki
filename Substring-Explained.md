@@ -308,7 +308,7 @@ first('=')
 
 On the other hand, Splitter only splits to a `List` or `Stream`. You'll need to do the list size checking and extract the name and value parts using `list.get(0)` and `list.get(1)`.
 
-Lastly, `repeatedly().split()` and `repeatedly().splitThenTrim()` return `Stream<Match>`, where `Match` is a `CharSequence` _view_ over the original string, so no characters are copied until you explicitly ask for it. That is, if you decide that only certain matches are worth keeping, you can save the allocation and copying cost for items that aren't of interest:
+Lastly, `repeatedly().split()` and `repeatedly().splitThenTrim()` return `Stream<Match>`, where `Match` is a `CharSequence` _view_ over the original string. No characters are copied until you explicitly ask for it. That is, if you decide that only certain matches are worth keeping, you can save the allocation and copying cost for items that aren't of interest:
 
 ```java
 List<String> names =
