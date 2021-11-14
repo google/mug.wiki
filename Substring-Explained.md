@@ -287,6 +287,38 @@ Optional<UserWithDomain> userId =
 
 --------------------------------------------------------------------------------
 
+**Substring or Guava Splitter?**
+
+Both `Substring.Pattern` and Guava Splitter support splitting strings. `Substring.Pattern` doesn't have methods like `limit()`, `omitEmptyResults()` because in the Java 8 world, these are already provided by `Stream', for example:
+
+```java
+first(',').repeatedly().split(input)
+    .filter(m -> m.length() > 0)
+    .limit(10);  // First 10 non-empty
+```
+
+`Substring.Pattern` also supports two-way split so for example if you are parsing a flag that looks like `--loggingLevels=file1=1,file2=3`, you can do:
+
+```java
+first('=').split(arg)
+    .map((name, value) -> ...);
+```
+
+On the other hand, Splitter only splits to a `List` or `Stream` so you'll need to do the length checking and extracting the name and value parts using `list.get(0)` and `list.get(1)`.
+
+Lastly, `repeatedly().split()` and `repeatedly().splitThenTrim()` return `Stream<Match>`, where `Match` is a `CharSequence` _view_ over the original string, so no characters are copied until you explicitly ask for it. That is, if you decide that only certain matches are worth keeping, you can save the allocation and copying cost for items that aren't of interest:
+
+```java
+List<String> names =
+    first(',').repeatedly()
+        .splitThenTrim("name=foo,age=10,name=bar,location=SFO")
+        .filter(prefix("name=")::isIn)
+        .map(prefix("name=")::removeFrom)
+        .collect(toList());
+```
+
+--------------------------------------------------------------------------------
+
 **To parse key-value pairs**
 
 The
