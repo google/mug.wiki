@@ -313,6 +313,7 @@ List<String> names =
     first(',').repeatedly()
         .splitThenTrim("name=foo,age=10,name=bar,location=SFO")
         .filter(prefix("name=")::isIn)
+        .map(Match::toString)
         .map(prefix("name=")::removeFrom)
         .collect(toList());
 ```
