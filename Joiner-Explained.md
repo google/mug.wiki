@@ -2,7 +2,7 @@
 
 Starting Java 8, the JDK `joining()` collector has more or less superseded Guava `Joiner` for the primary intended use case. `Joiner` is slightly more convenient in that it can join `Object` while JDK `joining()` can only join strings. There are also auxiliary functionalities in Joiner that aren't directly provided by JDK, such as `MapJoiner`, `skipNulls()` etc. However those alone no longer satisfy the high barrier of entry for Guava inclusion.
 
-Guava is unlikely to deprecate Joiner, but it's also unlikely to evolve.
+Guava is unlikely to deprecate Joiner, but it's unlikely to evolve either.
 
 ## What does Mug `Joiner` provide?
 
