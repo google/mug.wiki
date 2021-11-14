@@ -298,7 +298,7 @@ first(',').repeatedly()
     .limit(10);  // First 10 non-empty
 ```
 
-`Substring.Pattern` also supports two-way split so for example if you are parsing a flag that looks like `--loggingLevels=file1=1,file2=3`, you only need to split around the first `=` character:
+`Substring.Pattern` also supports two-way split so if you are parsing a flag that looks like `--loggingLevels=file1=1,file2=3`, you only need to split around the first `=` character:
 
 ```java
 first('=')
@@ -306,7 +306,7 @@ first('=')
     .map((name, value) -> ...);
 ```
 
-On the other hand, Splitter only splits to a `List` or `Stream` so you'll need to do the length checking and extracting the name and value parts using `list.get(0)` and `list.get(1)`.
+On the other hand, Splitter only splits to a `List` or `Stream`. You'll need to do the list size checking and extract the name and value parts using `list.get(0)` and `list.get(1)`.
 
 Lastly, `repeatedly().split()` and `repeatedly().splitThenTrim()` return `Stream<Match>`, where `Match` is a `CharSequence` _view_ over the original string, so no characters are copied until you explicitly ask for it. That is, if you decide that only certain matches are worth keeping, you can save the allocation and copying cost for items that aren't of interest:
 
