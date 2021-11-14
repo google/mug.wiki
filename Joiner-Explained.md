@@ -28,7 +28,7 @@ We expect Mug `Joiner` to provide all functionalities you need. You won't need t
 
 ## What about `MapJoiner`?
 
-When you have a `Map` or `BiStream`, joining the entries is as easy as:
+When you have a `Map`, `Multimap` or `BiStream`, joining the entries is as easy as:
 
 ```java
 // {k1=v1, k2=v2, ...}
