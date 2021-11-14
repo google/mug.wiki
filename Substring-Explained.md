@@ -292,7 +292,8 @@ Optional<UserWithDomain> userId =
 Both `Substring.Pattern` and Guava Splitter support splitting strings. `Substring.Pattern` doesn't have methods like `limit()`, `omitEmptyResults()` because in the Java 8 world, they are already provided by `Stream`, for example:
 
 ```java
-first(',').repeatedly().split(input)
+first(',').repeatedly()
+    .split(input)
     .filter(m -> m.length() > 0)
     .limit(10);  // First 10 non-empty
 ```
@@ -300,7 +301,8 @@ first(',').repeatedly().split(input)
 `Substring.Pattern` also supports two-way split so for example if you are parsing a flag that looks like `--loggingLevels=file1=1,file2=3`, you can do:
 
 ```java
-first('=').split(arg)
+first('=')
+    .split(arg)
     .map((name, value) -> ...);
 ```
 
