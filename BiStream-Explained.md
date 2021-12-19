@@ -249,7 +249,7 @@ This is mainly for the ease of reusing existing Collector factory methods as BiC
 
 #### Why doesn't BiStream implement Iterable?
 
-We believe it's better to stay consistent with JDK Stream. The reason Stream didn't implement Iterable is likely because there is a semi-standard that Iterable are expected to be idempotent, while streams are one-use-only. 
+We believe it's better to stay consistent with JDK Stream. The reason Stream didn't implement Iterable is likely because there is a quasi-standard that Iterable are expected to be idempotent, while streams are one-use-only. 
 
 #### Why not provide a toPairs() method that returns List<Pair<K, V>>?
 
