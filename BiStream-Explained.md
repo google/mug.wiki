@@ -167,14 +167,15 @@ Map<City, Household> richestHouseholds = households.stream()
 
 By splitting strings:
 ```java
-Map<String, String> keyValues = BiStream.from(flags, Substring.first('=')::splitThenTrim);
+Map<String, String> keyValues =
+    BiStream.from(flags, flag -> Substring.first('=').splitThenTrim(flag).orElseThrow(...));
 
 // or via a Collector in the middle of a stream pipeline
 import static com.google.mu.util.stream.BiStream.toBiStream;
 
 Map<String, String> keyValues = lines.stream()
     ...
-    .collect(toBiStream(Substring.first('=')::splitThenTrim))
+    .collect(toBiStream(kv -> Substring.first('=').splitThenTrim(kv).orElseThrow(...)))
     .toMap();
 ```
 
