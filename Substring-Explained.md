@@ -173,8 +173,7 @@ Optional<String> directory =
 `bookstores/barnes.noble/shelves/id-1/books/foo`.**
 
 ```java {.good .no-copy}
-Optional<String> shelfName =
-    Substring.between("/shelves/", "/").from(resourceName);
+Optional<String> shelfName = Substring.between("/shelves/", "/").from(resourceName);
 ```
 
 --------------------------------------------------------------------------------
