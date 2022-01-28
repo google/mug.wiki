@@ -174,8 +174,7 @@ Optional<String> directory =
 
 ```java {.good .no-copy}
 Optional<String> shelfName =
-    Substring.between(first("/shelves/"), first('/'))
-        .from(resourceName);
+    Substring.between("/shelves/", "/").from(resourceName);
 ```
 
 --------------------------------------------------------------------------------
