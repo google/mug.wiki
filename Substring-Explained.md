@@ -25,10 +25,10 @@ But the power comes with the "manipulation" once a pattern of substring is found
 * remove it - `before(first("projects/")).removeFrom(resourceName)`
 * replace it - `after(last('.')).replaceWith(fileName, "yaml")`
 * split around it - `first('=').splitThenTrim(line)`
-* extract all occurrences - `between("{", "}").repeatedly().from(snippet)`
-* remove all occurrences - `between("/*", "*/").repeatedly().removeAllFrom(code)`
-* replace all occurrences - `snappingInOrder("{", "}").repeatedly().replaceAllFrom(template, placeholder -> ...)`
-* split around all occurrences - `List<String> items = first(',').repeatedly().split(text).collect(toList())`
+* extract all (occurrences) - `between("{", "}").repeatedly().from(snippet)`
+* remove all - `between("/*", "*/").repeatedly().removeAllFrom(code)`
+* replace all - `snappingInOrder("{", "}").repeatedly().replaceAllFrom(template, placeholder -> ...)`
+* split around all - `List<String> items = first(',').repeatedly().split(text).collect(toList())`
 * and more...
 
 ## Show and Tell
