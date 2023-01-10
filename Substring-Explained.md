@@ -2,7 +2,7 @@
 
 String manipulation in Java isn't simple enough.
 
-We often need to resort to `indexOf()` and in turn play with index arithmetic. Sometimes we'll forget to check if the index is negative; and sometimes we need to do `index + 1` or `length() - index - 1` and mess up with "off by one" errors. Even if you get it right, your readers may often pause at the code, run it in their head to understand what exactly you intended to do.
+We often need to resort to `indexOf()` and in turn play with index arithmetics. Sometimes we'll forget to check if the index is negative; and sometimes we need to do `index + 1` or `length() - index - 1` and mess up with "off by one" errors. Even if you get it right, your readers may often pause at the code, run it in their head to understand what exactly you intended to do.
 
 `Substring` is a fluent Java API aimed at making string manipulation intuitive and safe.
 
