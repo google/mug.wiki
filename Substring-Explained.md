@@ -19,7 +19,7 @@ To use it, you start with a `Substring.Pattern`, which represents the target you
 
 The basic patterns aren't fancy. They are roughly equivalent to your `indexOf('/')`, `lastIndexOf('.')` and `substring(indexOf("{"), indexOf("}"))` etc.
 
-But the power comes with the "manipulation" once a pattern of substring is found. You can:
+But the power comes with the **manipulation** once a pattern of substring is found. You can:
 
 * extact - `between("{", "}").from(snippet)`
 * remove - `before(first("projects/")).removeFrom(resourceName)`
