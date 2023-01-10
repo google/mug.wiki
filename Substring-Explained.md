@@ -12,7 +12,8 @@ To use it, you start with a `Substring.Pattern`, which represents the target you
 * last `.` - `last('.')`
 * a prefix/suffix - `prefix("http://")`, `suffix('/')`
 * before or after a pattern - `before(first('@'))`, `after(last('.'))`
-* starting from or up to a pattern - `last('.').toEnd()`, `upToIncluding(first("//")`
+* starting from a pattern - `last('.').toEnd()`
+* up to a pattern - `upToIncluding(first("//"))`
 * between two patterns - `between("{", "}")`
 * spanning two patterns - `spanningInOrder("{", "}")`
 * one of two alternative patterns - `last("//").or(END)`
