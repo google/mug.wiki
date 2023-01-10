@@ -11,12 +11,12 @@ To use it, you start with a `Substring.Pattern`, which represents the target you
 * first `/` - `first('/')`
 * last `.` - `last('.')`
 * a prefix - `prefix("http://")`
-* a suffix - `suffix("/")`
+* a suffix - `suffix('/')`
 * before a pattern - `before(first('@'))`
 * after a pattern - `after(last('.'))`
 * between two patterns - `between("{", "}")`
 * spanning two patterns - `spanningInOrder("{", "}")`
-* one of two alternative patterns - `last('/').or(END)`
+* one of two alternative patterns - `last("//").or(END)`
 * a list of candidate patterns - `keywords.stream().map(Substring::first).collect(firstOccurrence())`
 * ...
 
