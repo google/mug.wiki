@@ -1,9 +1,33 @@
 ## What is [Substring](https://google.github.io/mug/apidocs/com/google/mu/util/Substring.html)?
 
-`Substring` is a fluent Java API for matching simple patterns in strings.
+String manipulation in Java isn't simple enough. We often need to resort to `indexOf()` and in turn play with index arithmetic. Sometimes we'll forget to check if the index is negative; and sometimes we need to do `index + 1` or `length() - index - 1` and mess up with "off by one" errors. Even if you get it right, your readers may often pause at the code, run it in their head to understand what exactly you intended to do.
 
-A `Substring` pattern safely and efficiently extracts matches, without fiddly
-arithmetic on character indexes, or the overhead of regular expressions.
+`Substring` is a fluent Java API aimed at making string manipulation intuitive and safe.
+
+Fundamentally, you start with a `Substring.Pattern`, which encapsulates _what_ you want to find in the string. Examples are:
+
+* first `/` - `first('/')`
+* last `.` - `last('.')`
+* before a pattern - `before(first('@'))`
+* after a pattern - `after(last('.'))`
+* between two patterns - `between("{", "}")`
+* spanning two patterns - `spanningInOrder("{", "}")`
+* one of two alternative patterns - `last('/').or(END)`
+* a list of candidate patterns - `keywords.stream().map(Substring::first).collect(firstOccurrence())`
+
+The basic patterns aren't fancy. They are roughly equivalent to your `indexOf('/')`, `lastIndexOf('@')` and `substring(indexOf("{"), indexOf("}"))`.
+
+But the power comes with the "manipulation" once a pattern of substring is found. You can:
+
+* extact it - `between("{", "}").from(snippet)`
+* remove it - `before(first("projects/")).removeFrom(resourceName)`
+* replace it - `after(last('.')).replaceWith(fileName, "yaml")`
+* split around it - `first('=').splitThenTrim(line)`
+* extract them repeatedly - `between("{", "}").repeatedly().from(snippet)`
+* remove all - `between("/*", "*/").repeatedly().removeAllFrom(code)`
+* replace all - `snappingInOrder("{", "}").repeatedly().replaceAllFrom(template, placeholder -> ...)`
+* split repeatedly - `List<String> items = first(',').repeatedly().split(text).collect(toList())`
+* and more...
 
 ## Show and Tell
 
