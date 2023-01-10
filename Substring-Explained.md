@@ -10,10 +10,9 @@ To use it, you start with a `Substring.Pattern`, which represents the target you
 
 * first `/` - `first('/')`
 * last `.` - `last('.')`
-* a prefix - `prefix("http://")`
-* a suffix - `suffix('/')`
-* before a pattern - `before(first('@'))`
-* after a pattern - `after(last('.'))`
+* a prefix/suffix - `prefix("http://")`, `suffix('/')`
+* before or after a pattern - `before(first('@'))`, `after(last('.'))`
+* starting from or up to a pattern - `last('.').toEnd()`, `upToIncluding(first("//")`
 * between two patterns - `between("{", "}")`
 * spanning two patterns - `spanningInOrder("{", "}")`
 * one of two alternative patterns - `last("//").or(END)`
