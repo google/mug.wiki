@@ -21,10 +21,10 @@ The basic patterns aren't fancy. They are roughly equivalent to your `indexOf('/
 
 But the power comes with the "manipulation" once a pattern of substring is found. You can:
 
-* extact it - `between("{", "}").from(snippet)`
-* remove it - `before(first("projects/")).removeFrom(resourceName)`
-* replace it - `after(last('.')).replaceWith(fileName, "yaml")`
-* split around it - `first('=').splitThenTrim(line)`
+* extact - `between("{", "}").from(snippet)`
+* remove - `before(first("projects/")).removeFrom(resourceName)`
+* replace - `after(last('.')).replaceWith(fileName, "yaml")`
+* split around - `first('=').splitThenTrim(line)`
 * extract all (occurrences) - `between("{", "}").repeatedly().from(snippet)`
 * remove all - `between("/*", "*/").repeatedly().removeAllFrom(code)`
 * replace all - `snappingInOrder("{", "}").repeatedly().replaceAllFrom(template, placeholder -> ...)`
