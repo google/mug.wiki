@@ -6,7 +6,7 @@ We often need to resort to `indexOf()` and in turn play with index arithmetic. S
 
 `Substring` is a fluent Java API aimed at making string manipulation intuitive and safe.
 
-Fundamentally, you start with a `Substring.Pattern`, which represents the target you want to find in the string. Examples are:
+To use it, you start with a `Substring.Pattern`, which represents the target you want to find in the string. Examples are:
 
 * first `/` - `first('/')`
 * last `.` - `last('.')`
