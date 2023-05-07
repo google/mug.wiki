@@ -5,6 +5,7 @@ Regex is powerful but often not very readable:
 * Special characters make the expression dense.
 * Escaping literal characters like `\\\\` hurts readability.
 * One line of text with crowded sub-patterns.
+* The `.` special character doesn't match `\n` by default, which may be surprising if you are dealing with free text string.
 
 The JDK regex API is also verbose when you need to extract some captured sub-patterns.
 
