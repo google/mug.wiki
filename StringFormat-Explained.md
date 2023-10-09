@@ -1,24 +1,23 @@
-Java String parsing has conventionally relied on regex for almost all ad-hoc string parsing, unless the syntax is either specialized enough to come with a dedicated parser (like email addresses, urls), or trivial enough to be handled by primitive string methods like `s.startsWith("//")`.
+This class is not a "Swiss Army Knife" library like regex. But it's a lot simpler to use and produces more readable code for simple yet mundane string manipullation tasks.
 
-Regex is powerful but often not very readable:
-
-* Special characters make the expression dense.
-* Escaping literal characters like `\\\\` hurts readability.
-* One line of text with crowded sub-patterns.
-* The `.` special character doesn't match `\n` by default, which may be surprising if you are dealing with free text string.
-
-The JDK regex API is also verbose when you need to extract some captured sub-patterns.
-
-The [`StringFormat`](https://google.github.io/mug/apidocs/com/google/mu/util/StringFormat.html) class offers an easy-to-read and easy-to-use API.
-
-For example, if you have a string that looks like `"breakpoint: {line=123, color=red}"` to record the line of a breakpoint and the color, you can easily parse the line and color out as in:
+Without explanation, see if you can intuitively guess what the following code does?
 
 ```java
-new StringFormat("breakpoint: {line={line}, color={color}}")
-    .parse(breakpointLine, (line, color) -> ...);
+Optional<LogFile> log =
+    new StringFormat("/home/{usr}/log/{year}/{month}/{day}/job-{shard_id}.log")
+        .parse(
+            logFileName,
+            (usr, year, month, day, shardId) ->
+                LogFile.builder()
+                   .setUser(usr)
+                   .setDate(parseInt(year), parseInt(month), parseInt(day))
+                   .setShard(shardId)
+                   .build());
 ```
 
-Furthermore, if you have multiple lines of texts and some lines may include such breakpoint specs, you can parse them all out using the [`scan()`](https://google.github.io/mug/apidocs/com/google/mu/util/StringFormat.html#scan(java.lang.String,java.util.function.BiFunction)) method:
+Yeah just trust your intuitition, it does exactly what it looks like doing!
+
+Sometimes you may be searching for sub-patterns from the input string and the sub-pattern may occur 0, 1 or multiple times. You can use the [`scan()`](https://google.github.io/mug/apidocs/com/google/mu/util/StringFormat.html#scan(java.lang.String,java.util.function.BiFunction)) method for these use cases. For example, if there are multiple breakpoint specs from the input string:
 
 ```java
 List<Breakpoint> breakpoints =
