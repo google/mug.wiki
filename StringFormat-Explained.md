@@ -1,4 +1,4 @@
-This class is not a "Swiss Army Knife" library like regex. But it's a lot simpler to use and produces more readable code for simple yet mundane string manipullation tasks.
+This class is not a "Swiss Army Knife" library like regex. But it's a lot simpler to use and produces more readable code for simple yet mundane string parsing and manipulation tasks.
 
 Without explanation, see if you can intuitively guess what the following code does?
 
