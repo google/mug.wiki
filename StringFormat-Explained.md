@@ -86,7 +86,7 @@ With the compile-time checks, you can safely define `StringFormat` as _private_ 
 
 ## Formatting
 
-The compile-time checks make the `StringFormat.format()` method a safer alternative to `String.format()`. For example:
+The compile-time checks make the `StringFormat.format()` method a safer alternative to `String.format()` (it's faster too). For example:
 
 ```
 private static final StringFormat JOB_ID_FORMAT = "{project_id}@{location}:{job}";
