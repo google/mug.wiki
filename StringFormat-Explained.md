@@ -46,7 +46,9 @@ List<Breakpoint> breakpoints =
 
 ## Compile-time Safety
 
-If you use bazel as your build tool, compile-time check is provided out of box. If you use Maven, we strongly recommend adding both ErrorProne and the `mug-errorprone` plugin to your `annotationProcessor` paths. For example:
+If you use bazel as your build tool, compile-time check is provided out of box.
+
+If you use Maven, we strongly recommend adding both ErrorProne and the `mug-errorprone` plugin to your `annotationProcessor` paths. For example:
 
 ```
   <build>
