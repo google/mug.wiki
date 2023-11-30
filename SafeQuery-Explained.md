@@ -97,7 +97,30 @@ private static StringFormat.To<SafeQuery> SLOT_MS_PER_PERIOD =
   SafeQuery query = SLOT_MS_PER_PERIOD.with("JOBS_TIMELINE_BY_PROJECT");
 ```
 
-### 
+### Compose `SafeQuery`
+
+The above example parameterizes the query by table name, but sometimes you might want to pass in a sub query instead.
+
+For that, you can use a smaller `SafeQuery` object to interpolate the larger `SafeQuery`. Example:
+
+```java
+private static StringFormat.To<SafeQuery> WINDOW_TIMELINE =
+    GoogleSql.template(
+        """
+        SELECT * FROM ({timeline_table})
+        WHERE period_start BETWEEN {start_time} AND {end_time}
+        """);
+private static StringFormat.To<SafeQuery> SLOT_MS_PER_PERIOD =
+    GoogleSql.template(
+        """
+        SELECT sum(period_slot_ms) as total_slot_ms FROM ({timeline})
+        GROUP BY period_start
+        """);
+
+// ...
+  SafeQuery timelineInWindow = WINDOW_TIMELINE.with(timelineTable, startTime, endTime);
+  SafeQuery query = SLOT_MS_PER_PERIOD.with(timelineInWindow);
+```
 
 
 
