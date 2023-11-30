@@ -19,7 +19,7 @@ Optional<LogFile> log =
 
 Yeah just trust your intuitition, it does exactly what it looks like doing!
 
-(Starting from v6.7, there is a convenient `parseOrThrow()` method that throws if the input can't be parsed, with reasonably informative error message.)
+(Starting from v7.0, there is a convenient `parseOrThrow()` method that throws if the input can't be parsed, with reasonably informative error message.)
 
 Sometimes you may be searching for sub-patterns from the input string and the sub-pattern may occur 0, 1 or multiple times. You can use the [`scan()`](https://google.github.io/mug/apidocs/com/google/mu/util/StringFormat.html#scan(java.lang.String,java.util.function.BiFunction)) method for these use cases. For example, if there are multiple breakpoint specs from the input string:
 
@@ -66,7 +66,7 @@ If you use Maven, we strongly recommend adding both ErrorProne and the `mug-erro
               <path>
                 <groupId>com.google.mug</groupId>
                 <artifactId>mug-errorprone</artifactId>
-                <version>6.7</version>
+                <version>7.0</version>
               </path>
             </annotationProcessorPaths>
           </configuration>
