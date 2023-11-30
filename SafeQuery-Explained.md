@@ -29,6 +29,6 @@ Benefits provided by the `safesql` package:
 * The same set of compile-time checks ensure that you can't make human errors (like passing the user password as the user id).
 * Extra sql-aware compile-time checks ensure that your SQL template is sane.
 * You can compose smaller `SafeQuery` objects to create large `SafeQuery` objects, making it easier to manage complex queries.
-* The `GoogleSql` class provides extra GoogleSQL conversions such as translating `java.time.Instant` to GoogleSQL's `TIMESTAMP()` function.
+* The `GoogleSql` class provides extra GoogleSQL conversions such as translating `java.time.Instant` to GoogleSQL's `TIMESTAMP()` function. It's more convenient to use this class to talk to e.g. BigQuery.
 
 
