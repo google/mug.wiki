@@ -1,3 +1,5 @@
+# Why `SafeQuery`?
+
 The `StringFormat` class offers compile-time safety with interpolation-style string formatting, using named placeholders.
 
 What you shouldn't use it for, is to create SQL queries, because string interpolation with untrusted input can lead to SQL injection attack. For example:
@@ -30,5 +32,73 @@ Benefits provided by the `safesql` package:
 * Extra sql-aware compile-time checks ensure that your SQL template is sane.
 * You can compose smaller `SafeQuery` objects to create large `SafeQuery` objects, making it easier to manage complex queries.
 * The `GoogleSql` class provides extra GoogleSQL conversions such as translating `java.time.Instant` to GoogleSQL's `TIMESTAMP()` function. You can use `GoogleSql` to generate `SafeQuery` objects for e.g. BigQuery.
+
+# Effectively Use `SafeQuery`
+
+If you are using Maven, make sure to put `mug-errorprone` artifact in your `annotationProcessorPath` in order to get the compile-time guardrails.
+
+Then refer to the javadoc of `SafeQuery` and `GoogleSql` for the specifics of the API.
+
+Overall, there are a few best practices and examples worth mentioning.
+
+### Pass around `SafeQuery` parameter instead of raw `String`
+
+Create a client library that wraps the interface with the underlying database. The interface should accept `SafeQuery` as the input instead of raw `String` so that you can better enforce the protection. The client library internally can call `SafeQuery#toString()` to get the wrapped query, but the callers of the client library must all pass in `SafeQuery`. Example:
+
+```java
+class BigQueryClient {
+
+  public BigQueryResponse sendQuery(SafeQuery query) {
+    // ...
+  }
+}
+
+...
+
+// a caller that calls BigQuery
+private static final StringFormat.To<SafeQuery> JOBS_TIMELINE_BY_PROJECT_ID =
+    GoogleSql.template(
+        """
+          SELECT period_start, period_slot_ms
+          FROM INFORMATION_SCHEMA.JOBS_TIMELINE
+          WHERE period_start BETWEEN {start_time} AND {end_time}
+              AND project_id = '{project_id}'
+        """);
+
+private final BigQueryClient bigQuery;
+
+// ...
+  Instant startTime = ...;
+  Instant endTime = ...;
+  String projectId = ...;
+  var response = bigQuery.sendQuery(
+      JOBS_TIMELINE_BY_PROJECT_ID.with(startTime, endTime, projectId));
+```
+
+### Quote string literals in the template
+
+If the query expects a string literal, do quote the placeholder in the template, like the `'{project_id}'` in the above example. Failing to do so will not compile and even if you manage to fool the compile-time checks, `SafeQuery` will throw `IllegalArgumentException`.
+
+### Backtick-quote identifiers in the template
+
+To parameterize by table name, column names etc., use backticks to quote around the placeholder (or else you get a compile-time error).
+
+For example:
+
+```java
+private static StringFormat.To<SafeQuery> SLOT_MS_PER_PERIOD =
+    GoogleSql.template(
+        """
+        SELECT sum(period_slot_ms) as total_slot_ms FROM `{timeline_table}`
+        GROUP BY period_start
+        """);
+
+// ...
+  SafeQuery query = SLOT_MS_PER_PERIOD.with("JOBS_TIMELINE_BY_PROJECT");
+```
+
+### 
+
+
 
 
