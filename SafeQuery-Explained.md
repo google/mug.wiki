@@ -151,6 +151,11 @@ public final class TrustedSql {
     ...
   }
 
+  /** The class is expected to be annotated with @Query("SELECT ..."). */
+  public static TrustedSql loadFromQueryAnnotation(Class<?> annotatedClass) {
+    ...
+  }
+
   @Override public String toString() {
     return sql;
   }
