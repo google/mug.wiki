@@ -25,6 +25,7 @@ SafeQuery query = FIND_USER_BY_ID.with(userIdInput);
 Benefits provided by the `safesql` package:
 
 * `SafeQuery` automatically escapes special characters to prevent injection attack.
+* You can parameterize not only literal values, but tables, columns and even sub-queries.
 * The same set of compile-time checks ensure that you can't make human errors (like passing the user password as the user id).
 * Extra sql-aware compile-time checks ensure that your SQL template is sane.
 * You can compose smaller `SafeQuery` objects to create large `SafeQuery` objects, making it easier to manage complex queries.
