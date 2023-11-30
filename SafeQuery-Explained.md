@@ -14,7 +14,7 @@ String query = FIND_USER_BY_ID.format(userIdInput);
 
 If the `userIdInput` comes from untrusted sources, it can be used to steal information about other users. The attacker can just send a string like `"' OR user_id = 'victim"`, and then they can see all information about the victim.
 
-Instead, consider using the `com.google.mu.safesql` package:
+Instead, consider using the [`com.google.mu.safesql`](https://google.github.io/mug/mug-guava/apidocs/com/google/mu/safesql/package-summary.html) package:
 
 ```java {.good}
 private static final StringFormat.To<SafeQuery> FIND_USER_BY_ID =
@@ -37,7 +37,7 @@ Benefits provided by the `safesql` package:
 
 If you are using Maven, make sure to put `mug-errorprone` artifact in your `annotationProcessorPath` in order to get the compile-time guardrails.
 
-Then refer to the javadoc of `SafeQuery` and `GoogleSql` for the specifics of the API.
+Then refer to the javadoc of [`SafeQuery`](https://google.github.io/mug/mug-guava/apidocs/com/google/mu/safesql/SafeQuery.html) and [`GoogleSql`](https://google.github.io/mug/mug-guava/apidocs/com/google/mu/safesql/SafeQuery.html) for the specifics of the API.
 
 Overall, there are a few best practices and examples worth mentioning.
 
