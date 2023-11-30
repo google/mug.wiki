@@ -128,7 +128,7 @@ private static StringFormat.To<SafeQuery> SLOT_MS_PER_PERIOD =
 
 But sometimes you may have string values that come from trusted sources (say, from a command-line flag). These string values are not compile-time string literals, so you won't be able to pass them to `SafeQuery.of()`, or use them as unquoted placeholder values.
 
-As a work-around, you can design your own `TrustedSqlString` class. If you tightly control the construction of this class only from trusted sources, it's then provably safe. You can then set the system property `com.google.mu.safesql.SafeQuery.trusted_sql_type` to this class name. It will then be picked up by `SafeQuery` and then objects of this type will be accepted. 
+As a work-around, you can create your own `TrustedSql` class. If you tightly control the construction of this class only from trusted sources, it'll be provably safe. You can then set the system property `com.google.mu.safesql.SafeQuery.trusted_sql_type` to this class name. `SafeQuery` will pick it up and objects of this type will be accepted. 
 
 For example:
 
@@ -161,4 +161,32 @@ SafeQuery query = SLOT_MS_PER_PERIOD.with(
     TrustedSql.loadFromResource("com/google/mycompany/all_job_timeline.sql"));
 ```
 
+### `Iterable`s are auto-expanded
 
+As a convenience feature, when you pass an `Iterable` as the value of a template placeholder, it'll be automatically expanded, using `, ` as the delimiter.
+
+For example:
+
+```java
+private static final StringFormat.To<SafeQuery> GET_JOBS_BY_ID =
+    SafeQuery.template("SELECT * FROM Jobs WHERE job_id IN ({ids})");
+
+...
+List<Integer> ids = asList(1, 2, 3);
+SafeQuery query = GET_JOBS_BY_ID.with(ids);
+// produces "SELECT * FROM Jobs WHERE job_id IN (1, 2, 3)
+```
+
+If you expect the list elements to be string values, you need to quote the placeholder (the library will throw otherwise):
+
+
+
+```java
+private static final StringFormat.To<SafeQuery> GET_JOBS_BY_ID =
+    SafeQuery.template("SELECT * FROM Jobs WHERE job_id IN ('{ids}')");
+
+...
+List<String> ids = asList("foo", "bar's");
+SafeQuery query = GET_JOBS_BY_ID.with(ids);
+// produces "SELECT * FROM Jobs WHERE job_id IN ('foo', 'bar\'s')
+```
