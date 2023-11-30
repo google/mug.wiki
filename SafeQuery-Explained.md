@@ -41,7 +41,7 @@ Then refer to the javadoc of `SafeQuery` and `GoogleSql` for the specifics of th
 
 Overall, there are a few best practices and examples worth mentioning.
 
-### Pass around `SafeQuery` parameter instead of raw `String`
+### Pass Around `SafeQuery` Parameters Instead of Raw `String`
 
 Create a client library that wraps the interface with the underlying database. The interface should accept `SafeQuery` as the input instead of raw `String` so that you can better enforce the protection. The client library internally can call `SafeQuery#toString()` to get the wrapped query, but the callers of the client library must all pass in `SafeQuery`. Example:
 
@@ -75,11 +75,11 @@ private final BigQueryClient bigQuery;
       JOBS_TIMELINE_BY_PROJECT_ID.with(startTime, endTime, projectId));
 ```
 
-### Quote string literals in the template
+### Quote String Literals in the Template
 
 If the query expects a string literal, do quote the placeholder in the template, like the `'{project_id}'` in the above example. Failing to do so will not compile and even if you manage to fool the compile-time checks, `SafeQuery` will throw `IllegalArgumentException`.
 
-### Backtick-quote identifiers in the template
+### Backtick-quote Identifiers in the Template
 
 To parameterize by table name, column names etc., use backticks to quote around the placeholder (or else you get a compile-time error).
 
@@ -122,7 +122,7 @@ private static StringFormat.To<SafeQuery> SLOT_MS_PER_PERIOD =
   SafeQuery query = SLOT_MS_PER_PERIOD.with(timelineInWindow);
 ```
 
-### Encapsulate trusted input
+### Encapsulate Trusted Input
 
 `SafeQuery` and `GoogleSql` only allow types that are known to be safe (numbers, enums, `Instant`, `ZonedDateTime`, `LocalDate`, compile-time string literals, quoted string values, backtick-quoted identifiers etc., and other `SafeQuery` objects).
 
@@ -161,7 +161,7 @@ SafeQuery query = SLOT_MS_PER_PERIOD.with(
     TrustedSql.loadFromResource("com/google/mycompany/all_job_timeline.sql"));
 ```
 
-### `Iterable`s are auto-expanded
+### `Iterable`s are Auto-expanded
 
 As a convenience feature, when you pass an `Iterable` as the value of a template placeholder, it'll be automatically expanded, using `, ` as the delimiter.
 
