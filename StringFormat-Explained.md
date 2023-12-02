@@ -101,3 +101,100 @@ Compared to `String.format()`, the benefits are:
 * The `StringFormat` can be defined as class constant and safely reused across the file, because the compile-time check ensures that the format arguments match the placeholder names. You can't pass the wrong number or pass them in the wrong order!
 
 Combining the parsing and formatting capability, you can round-trip between pojo and string formats. 
+
+## Templating
+
+Suppose you have a SQL library that supports injection-safe parameterization. It may look like this:
+
+```java
+public class Query {
+  private String sql;
+
+  private Query(String sql) {...}
+
+  public static Query create(@CompileTimeConstant String sql);
+
+  public Query bind(String name, Object value);
+
+  public Query append(TrustedSql snippet);
+
+  public Result execute(Db db);
+}
+```
+
+And your usual usage pattern is like:
+
+```java
+Query query = Query.create("select name from Students where id = @id")
+    .bind("id", idString);
+```
+
+The API allows you to define placeholders in a template and then pass parameters using the `bind()` calls.
+
+It still leaves a few things to be desired:
+
+1. Sometimes the SQL can be long and complex. It'd be nice to extract the query template as a template. But in doing so the template with the placeholder names are far away from the `bind()` calls. If you made a typo to the wrong placeholder names, or passed fewer parameters, you get a runtime error.
+
+1. Occassionally it's desirable to also parameterize by table names, column names or even sub-queries.
+
+For the bullet point 2, the usual workaround is to use the `append()` method (similar to  `StringBuilder`):
+
+```java
+TrustedSql tableName = ...;
+Query query = Query.create("select name from ")
+    .append(tableName)
+    .append(" where id = @id");
+```
+
+But that fragments the SQL and makes it harder to read.
+
+Let's see if we can use `StringFormat` to help address these issues. We'll use the [`StringFormat.template()`](https://google.github.io/mug/apidocs/com/google/mu/util/StringFormat.html#template(java.lang.String,com.google.mu.util.StringFormat.Interpolator)) SPI to provide the same template syntax used by `StringFormat`, but plug in our custom rules.
+
+```java {.good}
+public class Query {
+  ...
+
+  public static StringFormat.To<Query> template(@CompileTimeConstant sqlTemplate) {
+    return StringFormat.template(
+        sqlTemplate,
+        // For template("select * from {tbl} where id = {id};").with(tableName, id)
+        //     fragments = ["select * from ", " wehere id = ", ";"],
+        //     placeholders = {'{tbl}': tableName, '{id}': id}
+        (List<String> fragments, BiStream<Substring.Match, Object> placeholders) -> {
+          Iterator<String> it = fragments.iterator();
+          BiStream.Builder<String, Object> parameters = BiStream.builder();
+          String sqlString = placeholders.collect(new StringBuilder(), (builder, placeholder, value) -> {
+              if (value instanceof TrustedSql) {  // trusted, just add to the sql string
+                builder.append(value);
+              } else {
+                // translate "{id}" to "@id".
+                String paramName = "@" + placeholde.skip(1, 1);
+                builder.append(paramName);
+                parameters.add(paramName, value);
+              }
+            })
+            .append(it.next());  // append the last ";"
+          // Create the Query and bind all parameter values
+          return parameters.build().collect(new Query(sqlString), Query::bind);
+        });
+  }
+}
+```
+
+We can use this method to parameterize by both table name and values:
+
+```java {.good}
+private static final StringFormat.To<Query> GET_NAME_BY_ID =
+    Query.template("select name from {table} where id = {id}");
+private static final TrustedSql STUDENTS_TABLE = TrustedSql.fromFlag(studentsTableFlag);
+private static final TrustedSql TEACHERS_TABLE = TrustedSql.fromFlag(teachersTableFlag);
+
+// 200 lines later
+Query getStudentName = GET_NAME_BY_ID.with(STUDENTS_TABLE, studentId);
+Query getTeacherName = GET_NAME_BY_ID.with(TEACHERS_TABLE, teacherId);
+```
+
+What we have accomplished:
+
+* Parameterize by table name (or any other parts of the query) without compromising sql readability.
+* Define the query templates as class constants with `StringFormat`'s compile-time safety to ensure correct parameters.
