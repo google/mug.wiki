@@ -144,10 +144,12 @@ It still leaves a few things to be desired:
 For the bullet point 2, the usual workaround is to use the `append()` method (similar to  `StringBuilder`):
 
 ```java
-TrustedSql tableName = ...;
-Query query = Query.create("select name from ")
-    .append(tableName)
-    .append(" where id = @id");
+private static final TrustedSql STUDENTS_TABLE = TrustedSql.fromFlag(studentsTableFlag);
+
+Query getStudentName = Query.create("select name from ")
+    .append(STUDENTS_TABLE)
+    .append(" where id = @id")
+    .bind("id", studentId);
 ```
 
 But that fragments the SQL and makes it harder to read.
