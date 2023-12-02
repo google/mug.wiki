@@ -187,7 +187,7 @@ public class Query {
 }
 ```
 
-We can use this method to parameterize by both table name and values:
+We can use this method to parameterize by both table names and values:
 
 ```java {.good}
 private static final StringFormat.To<Query> GET_NAME_BY_ID =
@@ -204,3 +204,4 @@ What we have accomplished:
 
 * Parameterize by table name (or any other parts of the query) without compromising sql readability.
 * Define the query templates as class constants with `StringFormat`'s compile-time safety to ensure correct parameters.
+* Light-weight syntax without having to chain the `bind()` calls.
