@@ -133,7 +133,7 @@ Query query = Query.create("select name from Students where id = @id")
     .bind("id", idString);
 ```
 
-The API allows to define placeholders in a template and then pass parameters using the `bind()` calls.
+The API allows to define parameters in a template and then pass parameters using the `bind()` calls.
 
 It still leaves a few things to be desired:
 
