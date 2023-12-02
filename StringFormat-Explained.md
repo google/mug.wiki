@@ -165,7 +165,7 @@ public class Query {
         sqlTemplate,
         // For template("select * from {tbl} where id = {id};").with(tableName, id)
         //     fragments = ["select * from ", " wehere id = ", ";"],
-        //     placeholders = {'{tbl}': tableName, '{id}': id}
+        //     placeholders = [`{tbl}`: tableName, `{id}`: id]
         (List<String> fragments, BiStream<Substring.Match, Object> placeholders) -> {
           Iterator<String> it = fragments.iterator();
           BiStream.Builder<String, Object> parameters = BiStream.builder();
