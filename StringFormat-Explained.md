@@ -203,5 +203,5 @@ Query getTeacherName = GET_NAME_BY_ID.with(TEACHERS_TABLE, teacherId);
 What we have accomplished:
 
 * Parameterize by table name (or any other parts of the query) without compromising sql readability.
-* Define the query templates as class constants with `StringFormat`'s compile-time safety to ensure correct parameters.
+* Define the query templates as class constants with `StringFormat`'s compile-time safety to ensure parameter correctness.
 * Light-weight syntax without having to chain the `bind()` calls.
