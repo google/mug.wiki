@@ -126,14 +126,14 @@ public class Query {
 }
 ```
 
-And your usual usage pattern is like:
+And the usual usage pattern is like:
 
 ```java
 Query query = Query.create("select name from Students where id = @id")
     .bind("id", idString);
 ```
 
-The API allows you to define placeholders in a template and then pass parameters using the `bind()` calls.
+The API allows to define placeholders in a template and then pass parameters using the `bind()` calls.
 
 It still leaves a few things to be desired:
 
@@ -141,7 +141,7 @@ It still leaves a few things to be desired:
 
 1. Occassionally it's desirable to also parameterize by table names, column names or even sub-queries.
 
-For the bullet point 2, the usual workaround is to use the `append()` method (similar to  `StringBuilder`):
+For the bullet point #2, the usual workaround is to use the `append()` method (similar to  `StringBuilder`):
 
 ```java
 private static final TrustedSql STUDENTS_TABLE = TrustedSql.fromFlag(studentsTableFlag);
@@ -152,7 +152,7 @@ Query getStudentName = Query.create("select name from ")
     .bind("id", studentId);
 ```
 
-But that fragments the SQL and makes it harder to read.
+But the SQL gets fragmented and becomes harder to read.
 
 Let's see if we can use `StringFormat` to help address these issues. We'll use the [`StringFormat.template()`](https://google.github.io/mug/apidocs/com/google/mu/util/StringFormat.html#template(java.lang.String,com.google.mu.util.StringFormat.Interpolator)) SPI to provide the same template syntax used by `StringFormat`, but plug in our custom rules.
 
