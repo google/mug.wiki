@@ -110,12 +110,16 @@ Suppose you have a SQL library that supports injection-safe parameterization. It
 public class Query {
   private String sql;
 
-  private Query(String sql) {...}
+  /** Don't allow users to pass in arbitrary unsafe SQL. */
+  private Query(String unsafeSql) {...}
 
+  /** Users have to use compile-time string literals. No dynamic values. */
   public static Query create(@CompileTimeConstant String sql);
 
-  public Query bind(String name, Object value);
+  /** Dynamic parameters are provided through bind() */
+  public Query bind(String paramName, Object paramValue);
 
+  /** Append trusted sql snippet. */
   public Query append(TrustedSql snippet);
 
   public Result execute(Db db);
