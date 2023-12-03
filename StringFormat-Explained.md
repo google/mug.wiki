@@ -169,7 +169,8 @@ public class Query {
         (List<String> fragments, BiStream<Substring.Match, Object> placeholders) -> {
           Iterator<String> it = fragments.iterator();
           BiStream.Builder<String, Object> parameters = BiStream.builder();
-          String sqlString = placeholders.collect(new StringBuilder(), (builder, placeholder, value) -> {
+          String.Builder builder = new StringBuilder();
+          placeholders.forEachOrdered((placeholder, value) -> {
               if (value instanceof TrustedSql) {  // trusted, just add to the sql string
                 builder.append(value);
               } else {
@@ -178,10 +179,10 @@ public class Query {
                 builder.append(paramName);
                 parameters.add(paramName, value);
               }
-            })
-            .append(it.next());  // append the last ";"
+            });
+          builder.append(it.next());  // append the last ";"
           // Create the Query and bind all parameter values
-          return parameters.build().collect(new Query(sqlString), Query::addParameter);
+          return parameters.build().collect(new Query(builder.toString()), Query::addParameter);
         });
   }
 }
