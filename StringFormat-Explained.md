@@ -130,14 +130,14 @@ And the usual usage pattern is like:
 
 ```java
 Query query = Query.create("select name from Students where id = @id")
-    .bind("id", idString);
+    .addParameter("id", idString);
 ```
 
 The API allows to define parameters in a template and then pass parameter values by chaining `bind()` calls.
 
 It still leaves a few things to be desired:
 
-1. Sometimes the SQL can be long and complex. It'd be nice to extract the query template as a template. But in doing so the template with the placeholder names are far away from the `bind()` calls. If you made a typo to the wrong placeholder names, or passed fewer parameters, you get a runtime error.
+1. Sometimes the SQL can be long and complex. It'd be nice to extract the query template as a template. But in doing so the template with the placeholder names are far away from the `addParameter()` calls. If you made a typo to the wrong placeholder names, or passed fewer parameters, you get a runtime error.
 
 1. Occassionally it's desirable to also parameterize by table names, column names or even sub-queries.
 
