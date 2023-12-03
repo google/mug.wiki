@@ -171,15 +171,15 @@ public class Query {
           BiStream.Builder<String, Object> parameters = BiStream.builder();
           String.Builder builder = new StringBuilder();
           placeholders.forEachOrdered((placeholder, value) -> {
-              if (value instanceof TrustedSql) {  // trusted, just add to the sql string
-                builder.append(value);
-              } else {
-                // translate "{id}" to "@id".
-                String paramName = "@" + placeholde.skip(1, 1);
-                builder.append(paramName);
-                parameters.add(paramName, value);
-              }
-            });
+            if (value instanceof TrustedSql) {  // trusted, just add to the sql string
+              builder.append(value);
+            } else {
+              // translate "{id}" to "@id".
+              String paramName = "@" + placeholde.skip(1, 1);
+              builder.append(paramName);
+              parameters.add(paramName, value);
+            }
+          });
           builder.append(it.next());  // append the last ";"
           // Create the Query and bind all parameter values
           return parameters.build().collect(new Query(builder.toString()), Query::addParameter);
