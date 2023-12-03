@@ -133,7 +133,7 @@ Query query = Query.create("select name from Students where id = @id")
     .addParameter("id", idString);
 ```
 
-The API allows to define parameters in a template and then pass parameter values by chaining `bind()` calls.
+The API allows to define parameters in a template and then pass parameter values by chaining `addParameter()` calls.
 
 It still leaves a few things to be desired:
 
