@@ -164,7 +164,7 @@ public class Query {
     return StringFormat.template(
         sqlTemplate,
         // For template("select * from {tbl} where id = {id};").with(tableName, id)
-        //     fragments = ["select * from ", " wehere id = ", ";"],
+        //     fragments = ["select * from ", " where id = ", ";"],
         //     placeholders = [`{tbl}`: tableName, `{id}`: id]
         (List<String> fragments, BiStream<Substring.Match, Object> placeholders) -> {
           Iterator<String> it = fragments.iterator();
