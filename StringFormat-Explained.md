@@ -116,8 +116,8 @@ public class Query {
   /** Users have to use compile-time string literals. No dynamic values. */
   public static Query create(@CompileTimeConstant String sql);
 
-  /** Dynamic parameters are provided through bind() */
-  public Query bind(String paramName, Object paramValue);
+  /** Dynamic parameters sent to the server */
+  public Query addParameter(String paramName, Object paramValue);
 
   /** Append trusted sql snippet. */
   public Query append(TrustedSql snippet);
@@ -149,7 +149,7 @@ private static final TrustedSql STUDENTS_TABLE = TrustedSql.fromFlag(studentsTab
 Query getStudentName = Query.create("select name from ")
     .append(STUDENTS_TABLE)
     .append(" where id = @id")
-    .bind("id", studentId);
+    .addParameter("id", studentId);
 ```
 
 But the SQL gets fragmented and becomes harder to read.
@@ -181,7 +181,7 @@ public class Query {
             })
             .append(it.next());  // append the last ";"
           // Create the Query and bind all parameter values
-          return parameters.build().collect(new Query(sqlString), Query::bind);
+          return parameters.build().collect(new Query(sqlString), Query::addParameter);
         });
   }
 }
@@ -205,4 +205,4 @@ What we have accomplished:
 * Retain the safety provided by the original `Query` API.
 * Parameterize by table name (or any other parts of the query) without compromising sql readability.
 * Define the query templates as class constants with `StringFormat`'s compile-time safety to ensure parameter correctness.
-* Light-weight syntax without having to chain the `bind()` calls.
+* Light-weight syntax without having to chain the `addParameter()` calls.
