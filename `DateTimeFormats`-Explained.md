@@ -72,7 +72,7 @@ By default, the library can successfully infer from `2023/10/30`, `2023-10-30`, 
 
 To avoid ambiguity, if you call `formatOf("10/30/2023")` or anything with `MM` followed by `dd`, the library will throw.
 
-But what if you are trying to use the European style of `dd/MM/yyyy`? The solution is to explicitly specify the `dd/MM/yyyy` part, while still letting the library figure out the hard stuff lke the zone name or offset:
+But what if you are trying to use the European style of `dd/MM/yyyy`? The solution is to explicitly specify the `dd/MM/yyyy` part, while still letting the library figure out the hairy stuff like the zone name or offset:
 
 ```java {.good}
 // Equivalent to DateTimeFormatter.ofPattern("EEEE, dd/MM/yyyy HH:mm:ss.SSS VV")
