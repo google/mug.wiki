@@ -68,7 +68,7 @@ The benefits of this approach are two-fold:
 
 ## Customization
 
-By default, the library can successfully infer from `2023/10/30`, `2023-10-30`, `2023 Jan 30`, `Jan 30 2023`, `30 Jan 2023` etc. What it can't figure out is `2023/01/02`. Is that January 2nd or Febuary 1st? Both formats are valid in certain regions of the world.
+By default, the library can successfully infer from `2023/10/30`, `2023-10-30`, `2023 Jan 30`, `Jan 30 2023`, `30 Jan 2023` etc. What it can't figure out is `01/02/2023`. Is that January 2nd or Febuary 1st? Both formats are valid in certain regions of the world.
 
 To avoid ambiguity, if you call `formatOf("10/30/2023")` or anything with `MM` followed by `dd`, the library will throw.
 
