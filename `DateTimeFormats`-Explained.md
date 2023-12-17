@@ -1,3 +1,5 @@
+## Background
+
 The Java `DateTimeFormatter` class operates on a pattern string with format specifiers to control the date time format.
 
 For example:
@@ -13,7 +15,12 @@ But other specifiers (like the timezone or offset specifiers, the weekday etc.) 
 
 Even after you've memorized all the details about when to use `VV`, how many `Z`, `E`, `L` letters you need, your code readers may still be illiterate when they have to read the cryptic specifiers.
 
+## Prior Arts
+
 The golang's [time library](https://go.dev/src/time/format.go) uses the `2026 Jan 2 15:04:05` as a reference time to specify date time formats. The benefit of such approach is that users don't need to learn the non-intuitive format specifiers.
+
+
+## DateTimeFormats
 
 As a similar solution, the `DateTimeFormats` library uses date time _examples_ to specify the date time foramt. Let's see some examples first:
 
