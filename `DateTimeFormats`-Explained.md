@@ -1,0 +1,86 @@
+The Java `DateTimeFormatter` class operates on a pattern string with format specifiers to control the date time format.
+
+For example:
+
+```java
+DateTimeFormatter.ofPattern("EEEE, LLLL dd MM HH:mm:ss.SSSa VV");
+DateTimeFormatter.ofPattern("EEEE, yyyy-MM-dd hh:mm:ss.SSSa ZZZZZ");
+```
+
+Some of the format specifiers are relatively intutive, such as the `HH:mm:ss` part (you still need to pay attention to use the upper case `HH` and not the lower caes `hh`), and the `yyyy-MM-dd` part (again, need to remember to use lower case `yyyy` and upper case `MM`).
+
+But other specifiers (like the timezone or offset specifiers, the weekday etc.) require carefully reading and memorizing the details in the `DateTimeFormatter` javadoc.
+
+Even after you've memorized all the details about when to use `VV`, how many `Z`, `E`, `L` letters you need, your code readers may still be illiterate when they have to read the cryptic specifiers.
+
+The golang's [time library](https://go.dev/src/time/format.go) uses the `2026 Jan 2 15:04:05` as a reference time to specify date time formats. The benefit of such approach is that users don't need to learn the non-intuitive format specifiers.
+
+As a similar solution, the `DateTimeFormats` library uses date time _examples_ to specify the date time foramt. Let's see some examples first:
+
+```java {.good}
+import static com.google.mu.time.DateTimeFormats.formatOf;
+
+// Equivalent to DateTimeFormatter.ofPattern("EEEE, LLLL dd yyyy HH:mm:ss.SSS VV")
+private static final DateTimeFormatter FORMATTER = formatOf(
+    "Friday, October 20 2023 10:30:05.000 America/New_York");
+```
+
+```java {.good}
+// Equivalent to ofPattern("E, yyyy LLL dd HH:mm:ssZZZZZ")
+private static final DateTimeFormatter FORMATTER = formatOf(
+    "Fri, 2023 Oct 20 10:30-08:00");
+```
+
+```java {.good}
+// Equivalent to DateTimeFormatter.ISO_DATE_TIME
+private static final DateTimeFormatter FORMATTER = formatOf(
+    "2023-10-09T11:12:13.1+01:00[Europe/Paris]");
+```
+
+```java {.good}
+// Equivalent to DateTimeFormatter.RFC_1123_DATE_TIME
+private static final DateTimeFormatter FORMATTER = formatOf(
+    "Tue, 10 Jun 2008 11:05:30 GMT");
+```
+
+```java {.good}
+// Equivalent to ofPattern("yyyy-MM-dd HH:mm:ss zzz")
+private static final DateTimeFormatter FORMATTER = formatOf(
+    "2023-10-30 11:05:30 PST");
+```
+
+
+These example strings show what _result_ you want the date time to be formatted to. And the library figures out the specifiers.
+
+If you haven't noticed, any arbitrary date and time would work. You don't need to remember a reference date and time. In fact, you can often copy paste from date time strings in the wild (from debug log, from database query result or from any document) and not have to reverse-engineer the date time format.
+
+The benefits of this approach are two-fold:
+
+1. Better authorability. Don't need to learn the date/time pattern syntax.
+2. Better readability. The format are mostly WYSIWYG.
+
+## Customization
+
+By default, the library can successfully infer from `2023/10/30`, `2023-10-30`, `2023 Jan 30`, `Jan 30 2023`, `30 Jan 2023` etc. What it can't figure out is `2023/01/02`. Is that January 2nd or Febuary 1st? Both formats are valid in certain regions of the world.
+
+To avoid ambiguity, if you call `formatOf("10/30/2023")` or anything with `MM` followed by `dd`, the library will throw.
+
+But what if you are trying to use the European style of `dd/MM/yyyy`? The solution is to explicitly specify the `dd/MM/yyyy` part, while still letting the library figure out the hard stuff lke the zone name or offset:
+
+```java {.good}
+// Equivalent to DateTimeFormatter.ofPattern("EEEE, dd/MM/yyyy HH:mm:ss.SSS VV")
+private static final DateTimeFormatter FORMATTER = formatOf(
+    "{Friday}, dd/MM/yyyy {10:30:05.000} {Europe/Paris}");
+```
+
+The idea is to put things you want to be inferred inside the curly-braced placeholders, along with the explicit specifiers.
+
+
+## Compile-time check
+
+An ErrorProne plugin is provided (out-of-box if you use bazel or confurable in the `mug-errorprone` annotation processor if you use Maven).
+
+So if you try to call `formatOf("11/12/2023")`, compilation error will tell you the problem immediately.
+
+
+
