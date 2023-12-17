@@ -77,10 +77,10 @@ But what if you are trying to use the European style of `dd/MM/yyyy`? The soluti
 ```java {.good}
 // Equivalent to DateTimeFormatter.ofPattern("EEEE, dd/MM/yyyy HH:mm:ss.SSS VV")
 private static final DateTimeFormatter FORMATTER = formatOf(
-    "{Friday}, dd/MM/yyyy {10:30:05.000} {Europe/Paris}");
+    "<Friday>, dd/MM/yyyy <10:30:05.000> <Europe/Paris>");
 ```
 
-The idea is to put _examples_ you want to be inferred inside the curly-braced placeholders, along with the explicit specifiers.
+The idea is to put _examples_ you want to be inferred inside the pointy-bracketed placeholders, along with the explicit specifiers.
 
 
 ## Compile-time check
