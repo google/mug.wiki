@@ -70,7 +70,7 @@ The benefits of this approach are two-fold:
 
 By default, the library can successfully infer from `2023/10/30`, `2023-10-30`, `2023 Jan 30`, `Jan 30 2023`, `30 Jan 2023` etc. What it can't figure out is `01/02/2023`. Is that January 2nd or Febuary 1st? Both interpretations are valid in certain regions of the world.
 
-To avoid ambiguity, if you call `formatOf("10/30/2023")` or anything with `MM` followed by `dd`, the library will throw.
+To avoid ambiguity, if you call `formatOf("10/30/2023")` or anything with the `MM` and/or `dd` before the `yyyy`, the library will throw.
 
 But what if you are trying to use the European style of `dd/MM/yyyy`? The solution is to explicitly specify the `dd/MM/yyyy` part, while still letting the library figure out the hairy stuff like the zone name or offset:
 
