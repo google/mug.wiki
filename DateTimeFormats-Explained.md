@@ -80,7 +80,7 @@ private static final DateTimeFormatter FORMATTER = formatOf(
     "{Friday}, dd/MM/yyyy {10:30:05.000} {Europe/Paris}");
 ```
 
-The idea is to put things you want to be inferred inside the curly-braced placeholders, along with the explicit specifiers.
+The idea is to put _examples_ you want to be inferred inside the curly-braced placeholders, along with the explicit specifiers.
 
 
 ## Compile-time check
