@@ -57,7 +57,7 @@ private static final DateTimeFormatter FORMATTER = formatOf(
 ```
 
 
-These example strings show what _result_ you want the date time to be formatted to. And the library figures out the specifiers.
+These example strings focus on what _result_ you want the date time to be formatted to. And the library figures out the specifiers.
 
 If you haven't noticed, any arbitrary date and time would work. You don't need to remember a reference date and time. In fact, you can often copy paste from date time strings in the wild (from debug log, from database query result or from any document) and not have to reverse-engineer the date time format.
 
