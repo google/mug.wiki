@@ -17,7 +17,7 @@ Even after you've memorized all the details about when to use `VV`, how many `Z`
 
 ## Prior Arts
 
-The golang's [time library](https://go.dev/src/time/format.go) uses the `2026 Jan 2 15:04:05` as a reference time to specify date time formats. The benefit of such approach is that users don't need to learn the non-intuitive format specifiers.
+The golang's [time library](https://go.dev/src/time/format.go) uses the `2006 Jan 2 15:04:05` as a reference time to specify date time formats. The benefit of such approach is that users don't need to learn the non-intuitive format specifiers.
 
 
 ## DateTimeFormats
