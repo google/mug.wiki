@@ -64,7 +64,7 @@ If you haven't noticed, any arbitrary date and time works. You don't need to rem
 The benefits of this approach are two-fold:
 
 1. Better authorability. Don't need to learn the date/time pattern syntax.
-2. Better readability. The format are mostly WYSIWYG.
+2. Better readability. The formats are mostly WYSIWYG.
 
 ## Customization
 
