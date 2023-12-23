@@ -1,14 +1,14 @@
-Welcome to Mug, a small complementary library to Guava.
+Welcome to Mug, a small common library for Java 8 and above.
 
 ## Why Mug when there's Guava?
 
-We expect you to use Guava already and Mug's goal is to fill in some blanks.
+The set of common utilties out of everyday needs of Java devs at Google created Guava. Much of that happened during Java 5 time, when the JDK had no immutable collections, no lambda, no `Stream` or `Optional`.
 
-In javadoc we may talk about how to compose or interact with Guava classes here and there, but there is no compile-time dependency on Guava. If you are not using Guava, Mug can still be used independently.
+Fast forward to today, some of the needs of Java devs have shifted. You may be able to live without Guava's `ImmutableList`, `ImmutableMap` and just use `List.of()`, `Map.of()`. But chances are you could still find streaming `Map.Entry` awkard. And why can't common string manipulation be easier?
 
-Mug tries to avoid reinventing wheels. If a utility is provided in Guava, you'll unlikely find it in Mug (with the exception of [Walker](https://google.github.io/mug/apidocs/com/google/mu/util/graph/Walker.html), which offers a Stream-centric API similar to Guava's Iterable-based Traveser, and some extra functionalities).
+Mug intends to capture some of the recent common library evolution at Google, where you'll find some popular additions like [BiStream](https://google.github.io/mug/apidocs/com/google/mu/util/stream/BiStream.html), [Substring](https://github.com/google/mug/wiki/Substring-Explained) and [StringFormat](https://github.com/google/mug/wiki/StringFormat-Explained).
 
-Eventually some of these classes may graduate into Guava (like [BiStream](https://github.com/google/mug/wiki/BiStream-Explained)), in which case, we'll start deprecating them from Mug.
+We'll try to avoid reinventing wheels. If a utility is provided in Guava, you'll unlikely find it in Mug (with the exception of [Walker](https://google.github.io/mug/apidocs/com/google/mu/util/graph/Walker.html), which offers a Stream-centric API similar to Guava's Iterable-based Traveser, and some extra functionalities).
 
 ## Portability and API Stability
 
