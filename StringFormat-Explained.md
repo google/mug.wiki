@@ -98,7 +98,7 @@ private static final StringFormat JOB_ID_FORMAT = "{project_id}@{location}:{job}
 Compared to `String.format()`, the benefits are:
 
 * The format string is more human readable with the placeholder names.
-* The `StringFormat` can be defined as class constant and safely reused across the file, because the compile-time check ensures that the format arguments match the placeholder names. You can't pass the wrong number or pass them in the wrong order!
+* The `StringFormat` can be defined as class constant and safely reused throughout the file, because the compile-time check ensures that the format arguments match the placeholder names. You can't pass the wrong number or pass them in the wrong order!
 
 Combining the parsing and formatting capability, you can round-trip between pojo and string formats. 
 
