@@ -66,18 +66,33 @@ The benefits of this approach are two-fold:
 1. Better authorability. Don't need to learn the date/time pattern syntax.
 2. Better readability. The formats are mostly WYSIWYG.
 
-## Customization
+## Ambiguity
 
-By default, the library can successfully infer from `2023/10/30`, `2023-10-30`, `2023 Jan 30`, `Jan 30 2023`, `30 Jan 2023` etc. What it can't figure out is `01/02/2023`. Is that January 2nd or Febuary 1st? Both interpretations are valid in certain regions of the world.
+By default, the library can successfully infer from `2023/10/01`, `2023-10-01`, `2023 Oct 01`, `Oct 01 2023`, `01 Oct 2023` etc. What it can't figure out is `01/02/2023`. Is that January 2nd or Febuary 1st? Both interpretations are valid in certain regions of the world.
 
-To avoid ambiguity, if you call `formatOf("10/30/2023")` or anything with the `MM` and/or `dd` before the `yyyy`, the library will throw.
-
-But what if you are trying to use the European style of `dd/MM/yyyy`? The solution is to explicitly specify the `dd/MM/yyyy` part, while still letting the library figure out the hairy stuff like the zone name or offset:
+So if you need `01/02/2023` to mean January 2nd, use a day-of-month that's unambiguous (such as 30):
 
 ```java {.good}
-// Equivalent to DateTimeFormatter.ofPattern("EEEE, dd/MM/yyyy HH:mm:ss.SSS VV")
+formatOf("01/30/2023")
+```
+
+Similarly, to interpret it as Febuary 1st:
+
+```java {.good}
+formatOf("30/01/2023")
+```
+
+
+## Customization
+
+The Java `DateTimeFormatter` API supports flexible specifiers. For example, you might want to make the microsecond part optional (only printed if non-zero). It's accomplished using square brackets in the format pattern, but `DateTimeFormats` has no way to infer this from the example date time string.
+
+So when you need flexibilities like this, you can mix explict pattern specifiers with example strings (quoted inside pointy brackets):
+
+```java {.good}
+// Equivalent to DateTimeFormatter.ofPattern("EEEE, dd/MM/yyyy HH:mm:ss[.SSS] VV")
 private static final DateTimeFormatter FORMATTER = formatOf(
-    "<Friday>, dd/MM/yyyy <10:30:05.000> <Europe/Paris>");
+    "<Friday>, <30/01/2014 10:30:05>[.SSS] <Europe/Paris>");
 ```
 
 The idea is to put _examples_ you want to be inferred inside the pointy-bracketed placeholders, along with the explicit specifiers.
