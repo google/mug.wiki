@@ -66,7 +66,7 @@ The benefits of this approach are two-fold:
 1. Better authorability. Don't need to learn the date/time pattern syntax.
 2. Better readability. The formats are mostly WYSIWYG.
 
-## Ambiguity
+## Avoiding Ambiguity
 
 By default, the library can successfully infer from `2023/10/01`, `2023-10-01`, `2023 Oct 01`, `Oct 01 2023`, `01 Oct 2023` etc. What it can't figure out is `01/02/2023`. Is that January 2nd or Febuary 1st? Both interpretations are valid in certain regions of the world.
 
