@@ -1,6 +1,6 @@
 String manipulation (matching, extraction, splitting, removals, replacements etc.) in Java traditionally resorts to 2 approaches.
 
-For the simplest cases (such as taking the part before, after a delimiter, or between two delimiters), it takes a `input.indexOf(myChar)` and then a `substring()` call. Along the way some remember to check the index being `-1` and some just feel lucky and not bother.
+For the simplest cases (such as taking the part before, after a delimiter, or between two delimiters), it takes a `input.indexOf(myChar)` and then a `input.substring(startIndex, endIndex)` call. Along the way some remember to check the index being `-1` and some just feel lucky and not bother.
 
 For anything more, there's regex.
 
