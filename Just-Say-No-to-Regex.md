@@ -50,4 +50,4 @@ Or `Substring` like:
 Substring.between('\'', '\'').repeatedly().from(input);
 ```
 
-In the past 5 years, I've never needed to use regex once. `StringFormat` + `Substring` + `CharMatcher` give me all I've needed so far.
+In the past 5 years, I've never needed to use regex once. `StringFormat` + `Substring` + `CharMatcher` give me all I've needed.
