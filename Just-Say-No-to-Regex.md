@@ -15,7 +15,7 @@ No. because ***you don't really need regex as you may have thought!***
 
 Imagine you need to find the ChromeOS version from the device model number that looks like `"Linux,CrOS,eve|x86_64,EVE D6B-A6B-C4C-F8N-P8A-A36|10863.0.0"`. In summary, the device model string is in the format of `{OS}|{hardware}|{OS-version}`.
 
-Being a regex wizard, you may come up with the regex pattern like `"^\\w+,CrOS,[^|]+\\|[^|]+\\|([0-9\\.]+)"`. But it's not quite easy to read is it (at least to the non-wizards)?
+Being a regex wizard, you may come up with the regex pattern like `"^\\w+,CrOS,[^|]+\\|[^|]+\\|([0-9\\.]+)"`. But it's not quite easy to read is it (at least to the regex muggles)?
 
 Or, just don't use regex:
 
@@ -27,9 +27,10 @@ int version = new StringFormat("{...},CrOS,{...}|{...}|{version}")
 Another example: let's say you are scanning production debug log and want to find the exception class names from messages like `Caused by: com.mycompany.myproject.FooException: ...`, why bother with regex when you can easily do:
 
 ```java {.good}
-List<String> causalExceptionTypes = new StringFormat("Caused by: {exception_type}:")
-    .scan(logLine, exceptionType -> exceptionType)
-    .collect(toList());
+List<String> causalExceptionTypes =
+    new StringFormat("Caused by: {exception_type}:")
+        .scan(logLine, exceptionType -> exceptionType)
+        .collect(toList());
 ```
 
 ?
