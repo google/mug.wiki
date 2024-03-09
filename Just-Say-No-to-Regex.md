@@ -24,9 +24,9 @@ int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
     .parseOrThrow(deviceModel, (hardware, v) -> Integer.parseInt(v));
 ```
 
-* The `{hardware}` syntax is a placeholder
+* The `{hardware}`, `{version}` syntax are a placeholders captured by the lambda.
 * `{...}` is a wildcard that matches but isn't captured by the lambda.
-* All other characters (comma, `|`) are literal
+* All other characters (comma, `|`) are literal.
 
 Another example: let's say you are scanning production debug log and want to find the exception class names from messages like `Caused by: com.mycompany.myproject.FooException: ...`, why bother with regex when you can easily do:
 
