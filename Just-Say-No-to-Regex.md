@@ -20,8 +20,8 @@ Being a regex wizard, you may come up with the regex pattern like `"^\\w+,CrOS,[
 Or, just don't use regex:
 
 ```java {.good}
-int version = new StringFormat("{...},CrOS,{...}|{...}|{version}")
-    .parseOrThrow(deviceModel, v -> Integer.parseInt(v));
+int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
+    .parseOrThrow(deviceModel, (hardware, v) -> Integer.parseInt(v));
 ```
 
 Another example: let's say you are scanning production debug log and want to find the exception class names from messages like `Caused by: com.mycompany.myproject.FooException: ...`, why bother with regex when you can easily do:
