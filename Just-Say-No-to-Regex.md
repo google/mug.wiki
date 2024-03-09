@@ -26,7 +26,7 @@ int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
 
 * The `{hardware}`, `{version}` syntax are placeholders captured by the lambda.
 * `{...}` is a wildcard placeholder _not captured_ by the lambda.
-* All other characters (comma, `|`) are literal.
+* All other characters (`,`, `|`) are literal.
 
 Another example: let's say you are scanning production debug log and want to find the exception class names from messages like `Caused by: com.mycompany.myproject.FooException: ...`, why bother with regex when you can easily do:
 
