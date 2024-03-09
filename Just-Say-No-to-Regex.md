@@ -11,7 +11,7 @@ But regex in Java is in a sad state:
 
 Is it that bad, you ask?
 
-No. because **you don't really need regex as you may have thought!**
+No. because ***you don't really need regex as you may have thought!***
 
 Imagine you need to find the ChromeOS version from the device model number that looks like `"Linux,CrOS,eve|x86_64,EVE D6B-A6B-C4C-F8N-P8A-A36|10863.0.0"`. In summary, the device model string is in the format of `{OS}|{hardware}|{OS-version}`.
 
