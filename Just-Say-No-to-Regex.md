@@ -1,4 +1,4 @@
-String manipulation (matching, extraction, splitting, removals, replacements etc.) in Java traditionally resorts to 2 approaches.
+String manipulation (matching, extraction, splitting, removals, replacements etc.) in Java traditionally resorts to two approaches.
 
 For the simplest cases (such as taking the part before, after a delimiter, or between two delimiters), it takes a `input.indexOf(myChar)` and then a `input.substring(startIndex, endIndex)` call. Along the way some remember to check the index being `-1` and some just feel lucky and not bother.
 
@@ -17,7 +17,7 @@ Imagine you need to find the ChromeOS version from the device model number that 
 
 Being a regex wizard, you may come up with the regex pattern like `"^\\w+,CrOS,[^|]+\\|[^|]+\\|([0-9\\.]+)"`. But it's not quite easy to read is it (at least to the regex muggles)?
 
-Or, just don't use regex:
+Just say bye to regex. We can do these common tasks without it:
 
 ```java {.good}
 int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
@@ -28,18 +28,24 @@ int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
 * `{...}` is a wildcard placeholder _not captured_ by the lambda.
 * All other characters (`,` `|`) are literal.
 
-Another example: let's say you are scanning production debug log and want to find the exception class names from messages like `Caused by: com.mycompany.myproject.FooException: ...`, why bother with regex when you can easily do:
+The code is intuitive to read. And `StringFormat` does *zero* backtracking.
+
+
+Need to split around a pattern?
 
 ```java {.good}
-List<String> causalExceptionTypes =
-    new StringFormat("Caused by: {exception_type}:")
-        .scan(logLine, exceptionType -> exceptionType)
-        .collect(toList());
+Substring.consecutive(Character::isSpace)
+    .repeatedly()
+    .split(...);
 ```
 
-?
+Need to replace some patterns?
 
-The code is intuitive to read. And `StringFormat` does *zero* backtracking.
+```java {.good}
+Substring.between("<password>", "</password>")
+    .repeatedly()
+    .replaceAllFrom(input, pwd -> "***");
+```
 
 By the way for the simplest cases like finding the part before/after/between, don't use `indexOf()`. Use either `StringForamt` like:
 
@@ -54,4 +60,4 @@ Or `Substring` like:
 Substring.between('\'', '\'').repeatedly().from(input);
 ```
 
-In the past 5 years, I've never needed to use regex once. `StringFormat` + `Substring` + `CharMatcher` give me all I've needed.
+Life will be easier without regexes, my friend.
