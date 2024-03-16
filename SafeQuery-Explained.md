@@ -14,7 +14,7 @@ String query = FIND_USER_BY_ID.format(userIdInput);
 
 If the `userIdInput` comes from untrusted sources, it can be used to steal information about other users. The attacker can just send a string like `"' OR user_id = 'victim"`, and then they can see all information about the victim.
 
-Instead, consider using the [`com.google.mu.safesql`](https://google.github.io/mug/mug-guava/apidocs/com/google/mu/safesql/package-summary.html) package:
+Instead, consider using the [`com.google.mu.safesql`](https://google.github.io/mug/apidocs/com/google/mu/safesql/package-summary.html) package:
 
 ```java {.good}
 private static final StringFormat.To<SafeQuery> FIND_USER_BY_ID =
