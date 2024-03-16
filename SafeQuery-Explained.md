@@ -37,7 +37,7 @@ Benefits provided by the `safesql` package:
 
 If you are using Maven, make sure to put `mug-errorprone` artifact in your `annotationProcessorPath` in order to get the compile-time guardrails.
 
-Then refer to the javadoc of [`SafeQuery`](https://google.github.io/mug/mug-guava/apidocs/com/google/mu/safesql/SafeQuery.html) and [`GoogleSql`](https://google.github.io/mug/mug-guava/apidocs/com/google/mu/safesql/SafeQuery.html) for the specifics of the API.
+Then refer to the javadoc of [`SafeQuery`](https://google.github.io/mug/apidocs/com/google/mu/safesql/SafeQuery.html) and [`GoogleSql`](https://google.github.io/mug/apidocs/com/google/mu/safesql/GoogleSql.html) for the specifics of the API.
 
 Overall, there are a few best practices and examples worth mentioning.
 
