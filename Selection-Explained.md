@@ -26,7 +26,7 @@ Sometimes yes. You can hand-roll this predicate (which is the core of the `Selec
 
 ## Selection class is a predicate with proper abstraction and extra utilities
 
-Using Selection, the above example code will become:
+Using the [Selection](https://google.github.io/mug/apidocs/com/google/mu/collect/Selection.html) class, the above example code will become:
 ```java
 Selection<CustomerId> customerWhitelist = ...;
 if (customerWhitelist.has(customerId)) {
