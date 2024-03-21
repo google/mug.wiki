@@ -1,7 +1,7 @@
 
 The JDK offers binary search algorithms out of the box, for sorted arrays and lists.
 
-The Mug [BinarySearch](https://google.github.io/mug/apidocs/com/google/mu/util/BinarySearch.html) class (it requires Guava dependency) is a generalization applicable to more use cases. For example:
+The Mug [BinarySearch](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.html) class (it requires Guava dependency) is a generalization applicable to more use cases. For example:
 
 * You may want to search in a `double` array with a tolerance factor.
     ```java
