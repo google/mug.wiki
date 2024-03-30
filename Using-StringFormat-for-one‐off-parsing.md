@@ -10,7 +10,7 @@ One day in production we observed some unexpected result. And we narrowed it dow
 
 In the principle of TDD, it's best if I can reproduce the problem in a unit test; do some local debugging to find where the bug is; then fix the bug. The new unit test will be submitted to prevent future regression.
 
-The first thing I did was running a SQL query against the prod db: `SELECT * FROM BillingTimeline WHERE timestamp between ... AND ...` (this table has no PII data)
+The first thing I did was running a SQL query against the prod db: `SELECT * FROM BillingTimeline WHERE timestamp BETWEEN ... AND ...` (this table has no PII data)
 
 The commandline SQL tool printed some dozens of rows that looked like this:
 
