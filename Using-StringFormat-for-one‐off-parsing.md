@@ -12,6 +12,8 @@ In the principle of TDD, it's best if I can reproduce the problem in a unit test
 
 The first thing I did was running a SQL query against the prod db: `SELECT * FROM BillingTimeline WHERE timestamp between ... AND ...`.
 
+(This db has no PII data)
+
 The commandline SQL tool printed some dozens of rows that looked like this:
 
 ```
