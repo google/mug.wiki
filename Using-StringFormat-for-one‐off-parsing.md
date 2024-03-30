@@ -49,21 +49,20 @@ Then I just need to read the text file, and scan through it for all valid rows:
 
 ```java {.good}
 String input = readTheTextFile(...);
-List<BillingTimelineRow> timelines =
-    inputFormat.scan(
-        input,
-        (shardId, taskId, tier, startTime, planId, userGroup, profile, startSecond, timeline) -> {
-          try {
-            return BillingTimelineRow.builder()
-              .setShardId(Integer.parseInt(shardId.trim()))
-              .setTaskId(taskId.trim())
-              .setTier(Tier.valueOf(tier.trim()))
-              ...
-              .build();
-          } catch (NumberFormatException notValidRow) {
-            return null; // skip
-          }
-        }).collect(toList());
+List<BillingTimelineRow> timelines = inputFormat.scan(
+    input,
+    (shardId, taskId, tier, startTime, planId, userGroup, profile, startSecond, timeline) -> {
+      try {
+        return BillingTimelineRow.builder()
+            .setShardId(Integer.parseInt(shardId.trim()))
+            .setTaskId(taskId.trim())
+            .setTier(Tier.valueOf(tier.trim()))
+            ...
+            .build();
+      } catch (NumberFormatException notValidRow) {
+        return null; // skip
+      }
+    }).collect(toList());
 ```
 
 The parser is one-off. But in the future if I need to do similar debugging and tests, I can always just copy-paste from the commandline tool's output without worrying about data conversion. And it's nice to submit the pretty-printed input file to the repo so anyone can easily read it.
