@@ -8,7 +8,7 @@ BillingResult runBilling(List<BillingTimelineRow> input);
 
 One day in production we observed some unexpected result. And we narrowed it down to a certain time range (let's say it's 10 minutes of data).
 
-In the principle of TDD, it's best if I can reproduce the problem in a unit test; do some local debugging to find where the bug is; then fix the bug. The new unit test will be useful to prevent future regression.
+In the principle of TDD, it's best if I can reproduce the problem in a unit test; do some local debugging to find where the bug is; then fix the bug. The new unit test will be submitted to prevent future regression.
 
 The first thing I did was running a SQL query against the prod db: `SELECT * FROM BillingTimeline WHERE timestamp between ... AND ...`.
 
