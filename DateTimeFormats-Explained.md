@@ -1,3 +1,16 @@
+## Tl;dr
+
+One time I got some timestamp strings from db (like `2023-12-30 10:30-07`) and needed to read and parse them from a file. Having to look up the DateTimeFormatter pattern syntax and then the right API to parse them felt like "It's a fucking timestamp, not rocket science, man?".
+
+`DateTimeFormats` provides a few convenience methods to help with such situation. For example, you can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`. For example:
+
+```java {.good}
+Instant timestamp = DateTimeFormats.parseToInstant(timestampString);
+```
+
+These methods are slower because they have to infer the formatter each time called. But they are good fit for performance insensitive code (such as tests).
+
+
 ## Background
 
 The Java `DateTimeFormatter` class operates on a pattern string with format specifiers to control the date time format.
@@ -103,14 +116,6 @@ The idea is to put _examples_ you want to be inferred inside the pointy-brackete
 An ErrorProne plugin is provided (out-of-box if you use bazel or confurable in the `mug-errorprone` annotation processor if you use Maven).
 
 So if you try to call `formatOf("11/12/2023")`, compilation error will tell you the problem immediately.
-
-## Just parse it!
-
-One time I got some timestamp strings from db (like `2023-12-30 10:30-07`) and needed to read and parse them from a file. Having to look up the DateTimeFormatter pattern syntax and then the right API to parse them felt like "It's a fucking timestamp, not rocket science, man?".
-
-`DateTimeFormats` provides a few convenience methods to help with such situation. For example, you can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`.
-
-These methods are slower because they have to infer the formatter each time called. But they are good fit for performance insensitive code (such as tests).
 
 
 
