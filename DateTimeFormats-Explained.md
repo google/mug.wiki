@@ -106,7 +106,7 @@ So if you try to call `formatOf("11/12/2023")`, compilation error will tell you 
 
 ## Just parse it!
 
-One time I got some timestamp strings from db (like `2023-12-30 10:30-07`) and needed to read and parse them from a file. And I was like "it's a fucking timestamp. Not rocket science, right?". Having to look up the DateTimeFormatter pattern syntax and then the right API to parse them just felt sooo, well, Java.
+One time I got some timestamp strings from db (like `2023-12-30 10:30-07`) and needed to read and parse them from a file. And I was like "it's a fucking timestamp, not rocket science, man?". Having to look up the DateTimeFormatter pattern syntax and then the right API to parse them just felt sooo, well, Java.
 
 `DateTimeFormats` provides a few convenience methods to help with such situation. For example, you can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`.
 
