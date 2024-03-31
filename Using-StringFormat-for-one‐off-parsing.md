@@ -34,7 +34,7 @@ The commandline SQL tool printed some dozens of rows that looked like this:
 
 I need to feed this input data to the unit test.
 
-Do I do some vim data masssaging to make it a csv file? Or maybe that commandline tool already has an option to output csv? Or maybe find another SQL GUI tool with richer supports?
+Do I do some vim data masssaging to make it a csv file? Or maybe that commandline tool has an option to tweak the output format? Or maybe find another SQL GUI tool with richer support?
 
 But I hate yak shaving! On a second thought, why can't I just use this nice ASCII-arted data directly? It's just a freakin test, right?
 
