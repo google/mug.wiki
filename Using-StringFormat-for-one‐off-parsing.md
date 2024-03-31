@@ -47,7 +47,7 @@ StringFormat inputFormat = new StringFormat(
   "|{...}|{payload_task_id}|{...}|{start_timestamp}|{plan_id}|{user_group_id}|{profile_name}|{start_second}|{timeline}|");
 ```
 
-I'll also need to parse the `start_timestamp` into `Instant` objects as expected by the code. This requires the right `DateTimeFormatter` that matches the format in db. Luckily `DateTimeFormatter` gets me that without me having to check the cheatsheet.
+I'll also need to parse the `start_timestamp` into `Instant` objects as expected by the code. This requires the right `DateTimeFormatter` that matches the format in db. Luckily [`DateTimeFormats`](https://google.github.io/mug/apidocs/com/google/mu/time/DateTimeFormats.html) gets me that without needing to check some cheatsheet.
 
 Then I just need to read the text file, and scan through it for all valid rows:
 
