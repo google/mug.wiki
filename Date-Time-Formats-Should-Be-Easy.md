@@ -1,6 +1,6 @@
 ## Tl;dr
 
-What are the occasions you need to reach out for `java.util.time.DateTimeFormatter` or `SimpleDateTimeFormatter`? I rarely have a prescribed format that I want to descibe in these pattern strings. What usually happens is that there are some date time strings in one of the standard formats waiting to be parsed.
+What are the occasions you need to reach out to `java.util.time.DateTimeFormatter` or `SimpleDateTimeFormatter`? I rarely have a prescribed format that I want to descibe in these pattern strings. What usually happens is that there are some date time strings in one of the standard formats waiting to be parsed.
 
 One time I got some timestamp strings from db (like `2023-12-30 10:30:00-07`) and needed to read and parse them from a file. Having to look up the DateTimeFormatter pattern syntax and then the right API to parse them felt like _"It's a fucking timestamp, not rocket science, man?"_ 
 
