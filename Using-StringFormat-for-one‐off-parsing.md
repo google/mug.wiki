@@ -40,7 +40,7 @@ But I hate yak shaving! On a second thought, why can't I just use this nice ASCI
 
 With `StringFormat`, parsing is a pretty easy thing to do.
 
-First I need to first define the format of each data row (The shardId isn't useful to me and the tier is always PREMIUM so I don't need it either):
+First I need to define the format of each data row (The shardId isn't useful to me and the tier is always PREMIUM so I don't need it either):
 
 ```java {.good}
 StringFormat inputFormat = new StringFormat(
