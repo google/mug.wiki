@@ -2,7 +2,7 @@
 
 One time I got some timestamp strings from db (like `2023-12-30 10:30-07`) and needed to read and parse them from a file. Having to look up the DateTimeFormatter pattern syntax and then the right API to parse them felt like _"It's a fucking timestamp, not rocket science, man?"_.
 
-`DateTimeFormats` provides a few convenience methods to help with such situation. For example, you can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`. For example:
+`DateTimeFormats` provides a few convenience methods to help with such situation. You can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`. For example:
 
 ```java {.good}
 Instant timestamp = DateTimeFormats.parseToInstant(timestampString);
