@@ -38,25 +38,32 @@ Do I do some vim data masssaging to make it a csv file? Or maybe that commandlin
 
 But I hate yak shaving! On a second thought, why can't I just use this nice ASCII-arted data directly? It's just a freakin test, right?
 
-With `StringFormat`, parsing is a pretty easy thing to do. Of course I need to first define the format of each data row (The shardId isn't useful to me and the tier is always PREMIUM so I don't need it either):
+With `StringFormat`, parsing is a pretty easy thing to do.
+
+First I need to first define the format of each data row (The shardId isn't useful to me and the tier is always PREMIUM so I don't need it either):
 
 ```java {.good}
 StringFormat inputFormat = new StringFormat(
   "|{...}|{payload_task_id}|{...}|{start_timestamp}|{plan_id}|{user_group_id}|{profile_name}|{start_second}|{timeline}|");
 ```
 
+I'll also need to parse the `start_timestamp` into `Instant` objects as expected by the code. For that I should get the right `DateTimeFormatter` that matches the format in db. Luckily `DateTimeFormatter` gets me that without me having to check the cheatsheet.
+
 Then I just need to read the text file, and scan through it for all valid rows:
 
 ```java {.good}
+import static com.google.mu.time.DateTimeFormats.formatOf;
+
 String input = readTheTextFile(...);
+DateTimeFormatter timestampFormat = formatOf("2023-12-05 17:51:00-08:00");
 List<BillingTimelineRow> timelines = inputFormat.scan(
     input,
     (taskId, startTime, planId, userGroup, profile, startSecond, timeline) -> {
       try {
         return BillingTimelineRow.builder()
-            .setTaskId(taskId.trim())
-            .setPlanId(Long.parseLong(planId.trim()))
             .setUserGroupId(Long.parseLong(userGroup.trim()))
+            .setStartTimestamp(
+                OffsetDateTime.parse(startTime.trim(), timestampFormat)).toInstant())
             ...
             .build();
       } catch (NumberFormatException notValidRow) {
