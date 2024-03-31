@@ -52,18 +52,16 @@ I'll also need to parse the `start_timestamp` into `Instant` objects as expected
 Then I just need to read the text file, and scan through it for all valid rows:
 
 ```java {.good}
-import static com.google.mu.time.DateTimeFormats.formatOf;
+import com.google.mu.time.DateTimeFormats;
 
 String input = readTheTextFile(...);
-DateTimeFormatter timestampFormat = formatOf("2023-12-05 17:51:00-08:00");
 List<BillingTimelineRow> timelines = inputFormat.scan(
     input,
     (taskId, startTime, planId, userGroup, profile, startSecond, timeline) -> {
       try {
         return BillingTimelineRow.builder()
             .setUserGroupId(Long.parseLong(userGroup.trim()))
-            .setStartTimestamp(
-                OffsetDateTime.parse(startTime.trim(), timestampFormat)).toInstant())
+            .setStartTimestamp(DateTimeFormats.parseToInstant(startTime.trim()))
             ...
             .build();
       } catch (NumberFormatException notValidRow) {
