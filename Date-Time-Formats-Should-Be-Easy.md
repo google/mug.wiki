@@ -6,7 +6,7 @@ One time I got some timestamp strings from db (like `2023-12-30 10:30:00-07`) an
 
 > **"Human beings were not supposed to sit in little cubicles looking up bizarre datetime pattern syntaxes all day..."**
 
-`DateTimeFormats` provides a few convenience methods to help with such situation. You can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`. For example:
+The [`DateTimeFormats`](https://google.github.io/mug/apidocs/com/google/mu/time/DateTimeFormats.html) class provides a few convenience methods to help with such situation. You can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`. For example:
 
 ```java {.good}
 Instant timestamp = DateTimeFormats.parseToInstant(timestampString);
