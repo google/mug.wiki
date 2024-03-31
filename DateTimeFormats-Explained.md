@@ -2,7 +2,9 @@
 
 What are the occasions you need to reach out for `java.util.time.DateTimeFormatter` or `SimpleDateTimeFormatter`? I rarely have a prescribed format that I want to descibe in these pattern strings. What usually happens is that there are some date time strings in one of the common formats waiting to be parsed.
 
-One time I got some timestamp strings from db (like `2023-12-30 10:30-07`) and needed to read and parse them from a file. Having to look up the DateTimeFormatter pattern syntax and then the right API to parse them felt like _"It's a fucking timestamp, not rocket science, man?"_ _"Human benings weren't supposed to sit in little cubicles looking up bizarre datetime pattern syntaxes all day..."_.
+One time I got some timestamp strings from db (like `2023-12-30 10:30-07`) and needed to read and parse them from a file. Having to look up the DateTimeFormatter pattern syntax and then the right API to parse them felt like _"It's a fucking timestamp, not rocket science, man?"_ 
+
+> **"Human benings weren't supposed to sit in little cubicles looking up bizarre datetime pattern syntaxes all day..."**
 
 `DateTimeFormats` provides a few convenience methods to help with such situation. You can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`. For example:
 
