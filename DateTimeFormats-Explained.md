@@ -104,5 +104,13 @@ An ErrorProne plugin is provided (out-of-box if you use bazel or confurable in t
 
 So if you try to call `formatOf("11/12/2023")`, compilation error will tell you the problem immediately.
 
+## Forget DateTimeFormatter, just parse it for me!
+
+Say you got a date time string `2023-12-30 10:30-07` from db, from a CSV file or or from a debug log etc. It sure is a valid datetime string. Why can't you just parse it already?
+
+`DateTimeFormats` provides a few convenience methods. For example, you can call `parseZonedDateTime()` to get a `ZonedDateTime`. Or call `parseToInstant()` to get an `Instant`. This saves you the hassle of even having to think about DateTimeFormatter.
+
+These methods are slower because they have to infer the formatter each time called. But they are good fit for performance insensitive code (such as tests).
+
 
 
