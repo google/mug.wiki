@@ -38,11 +38,11 @@ Do I do some vim data masssaging to make it a csv file? Or maybe that commandlin
 
 But I hate yak shaving! On a second thought, why can't I just use this nice ASCII-arted data directly? It's just a freakin test, right?
 
-With `StringFormat`, parsing is a pretty easy thing to do. Of course I need to first define the format of each data row:
+With `StringFormat`, parsing is a pretty easy thing to do. Of course I need to first define the format of each data row (The tier is always PREMIUM so I don't really need it):
 
 ```java {.good}
 StringFormat inputFormat = new StringFormat(
-  "|{shard_id}|{payload_task_id}|{tier}|{start_timestamp}|{plan_id}|{user_group_id}|{profile_name}|{start_second}|{timeline}|");
+  "|{shard_id}|{payload_task_id}|{...}|{start_timestamp}|{plan_id}|{user_group_id}|{profile_name}|{start_second}|{timeline}|");
 ```
 
 Then I just need to read the text file, and scan through it for all valid rows:
@@ -51,12 +51,11 @@ Then I just need to read the text file, and scan through it for all valid rows:
 String input = readTheTextFile(...);
 List<BillingTimelineRow> timelines = inputFormat.scan(
     input,
-    (shardId, taskId, tier, startTime, planId, userGroup, profile, startSecond, timeline) -> {
+    (shardId, taskId, startTime, planId, userGroup, profile, startSecond, timeline) -> {
       try {
         return BillingTimelineRow.builder()
             .setShardId(Integer.parseInt(shardId.trim()))
             .setTaskId(taskId.trim())
-            .setTier(Tier.valueOf(tier.trim()))
             ...
             .build();
       } catch (NumberFormatException notValidRow) {
