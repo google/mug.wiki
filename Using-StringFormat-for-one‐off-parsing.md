@@ -40,14 +40,14 @@ But I hate yak shaving! On a second thought, why can't I just use this nice ASCI
 
 With `StringFormat`, parsing is a pretty easy thing to do.
 
-First I need to define the format of each data row. I don't need the ShardId or Tier, so I just omit them in the format string:
+First I need to define the format of each data row. The ShardId and Tier aren't needed so I just ignore them in the format string:
 
 ```java {.good}
 StringFormat inputFormat = new StringFormat(
   "|{...}|{payload_task_id}|{...}|{start_timestamp}|{plan_id}|{user_group_id}|{profile_name}|{start_second}|{timeline}|");
 ```
 
-I'll also need to parse the `start_timestamp` into `Instant` objects as expected by the code. For that I should get the right `DateTimeFormatter` that matches the format in db. Luckily `DateTimeFormatter` gets me that without me having to check the cheatsheet.
+I'll also need to parse the `start_timestamp` into `Instant` objects as expected by the code. That requires the right `DateTimeFormatter` that matches the format in db. Luckily `DateTimeFormatter` gets me that without me having to check the cheatsheet.
 
 Then I just need to read the text file, and scan through it for all valid rows:
 
