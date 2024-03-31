@@ -42,7 +42,7 @@ With `StringFormat`, parsing is a pretty easy thing to do. Of course I need to f
 
 ```java {.good}
 StringFormat inputFormat = new StringFormat(
-  "|{shard_id}|{payload_task_id}|{tier}|{start_timestamp}|{plan_id}|{user_group_id}|{profile_name}|{start_second}|{timeline}|\n");
+  "|{shard_id}|{payload_task_id}|{tier}|{start_timestamp}|{plan_id}|{user_group_id}|{profile_name}|{start_second}|{timeline}|");
 ```
 
 Then I just need to read the text file, and scan through it for all valid rows:
