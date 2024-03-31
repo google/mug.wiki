@@ -24,7 +24,7 @@ DateTimeFormatter.ofPattern("EEEE, yyyy-MM-dd hh:mm:ss.SSSa ZZZZZ");
 
 Some of the format specifiers are relatively intutive, such as the `HH:mm:ss` part (you still need to pay attention to use the upper case `HH` and not the lower caes `hh`), and the `yyyy-MM-dd` part (again, need to remember to use lower case `yyyy` and upper case `MM`).
 
-But other specifiers (like the timezone or offset specifiers, the weekday etc.) require carefully reading and memorizing the details in the `DateTimeFormatter` javadoc.
+But other specifiers (like the timezone or offset specifiers, the weekday etc.) require carefully reading and memorizing the details in the [`DateTimeFormatter`](https://google.github.io/mug/apidocs/com/google/mu/time/DateTimeFormats.html) javadoc.
 
 Even after you've memorized all the details about when to use `VV`, how many `Z`, `E`, `L` letters you need, your code readers may still be illiterate when they have to read the cryptic specifiers.
 
