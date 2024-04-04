@@ -36,7 +36,7 @@ I need to feed this input data to the unit test.
 
 Do I do some vim data masssaging to make it a csv file? Or maybe that commandline tool has an option to tweak the output format? Or maybe find another SQL GUI tool with richer support?
 
-But I hate yak shaving! On a second thought, why can't I just use this nice ASCII-arted data directly? It's just a freakin test, right?
+On a second thought, why yak shaving? why can't I just use this nice ASCII-arted data directly?
 
 With `StringFormat`, parsing is a pretty easy thing to do.
 
