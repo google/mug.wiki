@@ -13,6 +13,8 @@ Luckily, ***you don't really need regex as you may have thought!***
 
 In this page I'll try to give a few examples so hopefully you can see where I'm going.
 
+## Regex Alternative
+
 Imagine you need to find the ChromeOS version from the device model number that looks like `"Linux,CrOS,eve|x86_64,EVE D6B-A6B-C4C-F8N-P8A-A36|10863.0.0"`. In summary, the device model string is in the format of `{OS}|{hardware}|{OS-version}`.
 
 Being a regex wizard, you may come up with the regex pattern like `"^\\w+,CrOS,[^|]+\\|[^|]+\\|([0-9\\.]+)"`. But it's not quite easy to read is it (at least to the regex muggles)?
@@ -30,7 +32,7 @@ int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
 
 The code is intuitive to read. And `StringFormat` does *zero* backtracking.
 
-What about other tasks?
+## More Examples
 
 Need to split around a pattern?
 
@@ -48,7 +50,10 @@ Substring.between("<password>", "</password>")
     .replaceAllFrom(input, pwd -> "***");
 ```
 
-Oh, did we also talk about the simple cases where you may be used to using `indexOf()`? Fiddling with indexes can be prone to off-by-one errors and unreadable code. Instead, consider using either `StringForamt` like:
+
+## Fiddling with Indexes? Or Not
+
+Did we also talk about the simple cases where you may be used to using `indexOf()`? Fiddling with indexes can be prone to off-by-one errors and unreadable code. Instead, consider using either `StringForamt` like:
 
 ```java {.good}
 new StringFormat("'{quoted}'").scan(input, quoted -> quoted);
