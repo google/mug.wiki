@@ -9,15 +9,15 @@ But regex in Java is in a sad state:
 * Its [recursive backtracking implementation](https://swtch.com/%7Ersc/regexp/regexp1.html) suffers worst-case exponential time complexity. See the [StackOverflow outage](https://stackstatus.tumblr.com/post/147710624694/outage-postmortem-july-20-2016).
 * Regex patterns tend to be cryptic to read, especially in Java where you need to scape `\`, which then requires `\\` for any regex escape.
 
-Is it that bad, you ask?
+Luckily, ***you don't really need regex as you may have thought!***
 
-No. because ***you don't really need regex as you may have thought!***
+In this page I'll try to give a few examples so hopefully you can see where I'm going.
 
 Imagine you need to find the ChromeOS version from the device model number that looks like `"Linux,CrOS,eve|x86_64,EVE D6B-A6B-C4C-F8N-P8A-A36|10863.0.0"`. In summary, the device model string is in the format of `{OS}|{hardware}|{OS-version}`.
 
 Being a regex wizard, you may come up with the regex pattern like `"^\\w+,CrOS,[^|]+\\|[^|]+\\|([0-9\\.]+)"`. But it's not quite easy to read is it (at least to the regex muggles)?
 
-Just say bye to regex. We can do these common tasks without it:
+Let's just say no to regex. Try the following:
 
 ```java {.good}
 int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
@@ -30,6 +30,7 @@ int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
 
 The code is intuitive to read. And `StringFormat` does *zero* backtracking.
 
+What about other tasks?
 
 Need to split around a pattern?
 
@@ -47,7 +48,7 @@ Substring.between("<password>", "</password>")
     .replaceAllFrom(input, pwd -> "***");
 ```
 
-By the way for the simplest cases like finding the part before/after/between, don't use `indexOf()`. Use either `StringForamt` like:
+Oh, did we also talk about the simple cases where you may be used to using `indexOf()`? Fiddling with indexes can be prone to off-by-one errors and unreadable code. Instead, consider using either `StringForamt` like:
 
 ```java {.good}
 new StringFormat("'{quoted}'").scan(input, quoted -> quoted);
