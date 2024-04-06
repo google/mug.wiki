@@ -41,7 +41,7 @@ The syntax will likely look like `"Hello \{audience}, today is \{day}."` There m
 
 But one thing is certain: we'll be able to interpolate variables into strings.
 
-That begs the question: if official templating is so close, is `StringFormat.Template<>` still needed?
+That begs the question: if official templating is so close, is `StringFormat.Template` still needed?
 
 It looks like the main benefit of `StringFormat` template won't be provided by the JEP. That is: to be able to reuse a template with compile-time protection against incorrect placeholder order.
 
