@@ -2,7 +2,7 @@ String manipulation (matching, extraction, splitting, removals, replacements etc
 
 For the simplest cases (such as taking the part before, after a delimiter, or between two delimiters), it takes a `input.indexOf(myChar)` and then a `input.substring(startIndex, endIndex)` call. Along the way some remember to check the index being `-1` and some just feel lucky and not bother.
 
-For anything more flexible, there's regex.
+For anything more complex, there's regex.
 
 But regex in Java is in a sad state:
 
