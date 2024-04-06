@@ -50,6 +50,25 @@ Substring.between("<password>", "</password>")
     .replaceAllFrom(input, pwd -> "***");
 ```
 
+Want string substitution?
+
+```java {.good}
+String template = "{who} is going to {where}";
+Map<String, String> substitutions = Map.of(
+  "who", "Arya",
+  "where", "Braavos",
+);
+// Matches all {placeholder} syntaxes
+Substring.RepeatingPattern placeholders =
+    Substring.word()
+        .immediatelyBetween("{", INCLUSIVE, "}", INCLUSIVE)
+        .repeatedly();
+String result = placeholders.replaceAllFrom(
+    template,
+    // Skip the braces to turn {who} to "who",
+    // then look up the map to get "Arya".
+    placeholder -> substitutions.get(placeholder.skip(1, 1).toString()));
+```
 
 ## Fiddling with Indexes? Or Not
 
