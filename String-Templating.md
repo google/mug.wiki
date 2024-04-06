@@ -27,7 +27,7 @@ String bucketResourceName =
 
 `StringFormat` also supports templating into non-String types, as inspired by [JEP 459](https://openjdk.org/jeps/459). It allows extensions to be built with custom interpolation rules to build into any arbitrary type.
 
-For example the [`SafeQuery`](https://google.github.io/mug/apidocs/com/google/mu/safesql/SafeQuery.html) class is a SQL templating engine built on top of `StringFormat`. It guards against SQL injection, and at the same time the ErrorProne compile-time checks for correct argument ordering works on all these extensions:
+For example the [`SafeQuery`](https://google.github.io/mug/apidocs/com/google/mu/safesql/SafeQuery.html) class is a SQL templating engine built on top of `StringFormat`. It guards against SQL injection, and at the same time the ErrorProne compile-time checks for correct argument ordering works for all extensions including `SafeQuery`:
 
 ```
 SafeQuery.of("select {columns} from tbl where id = '{id}'", columns, userId)
