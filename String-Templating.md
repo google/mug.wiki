@@ -43,4 +43,6 @@ But one thing is certain: we'll be able to interpolate variables into strings.
 
 That begs the question: if official templating is so close, is `StringFormat.Template<>` still needed?
 
-It looks like the main benefit of `StringFormat` template won't be provided by the JEP. That is: you can't define a template and reuse it in different places. The placeholders must be variables in scope. You could wrap them in methods with parameters. But then you risk the parameters being passed in the wrong order. If your template has many placeholders, it becomes the [method with many parameters](https://errorprone.info/bugpattern/TooManyParameters) anti-pattern.
+It looks like the main benefit of `StringFormat` template won't be provided by the JEP. That is: to be able to reuse a template with compile-time protection against incorrect placeholder order.
+
+With the JEP, you can't define a template and reuse it in different places. The placeholders must be variables in scope. You could wrap them in methods with parameters. But then you risk the parameters being passed in the wrong order. If your template has many placeholders, it becomes the [method with many parameters](https://errorprone.info/bugpattern/TooManyParameters) anti-pattern.
