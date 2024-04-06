@@ -160,7 +160,7 @@ Let's see if we can use `StringFormat` to help address these issues. We'll use t
 public class Query {
   ...
 
-  public static StringFormat.To<Query> template(@CompileTimeConstant sqlTemplate) {
+  public static StringFormat.Template<Query> template(@CompileTimeConstant sqlTemplate) {
     return StringFormat.template(
         sqlTemplate,
         // For template("select * from {tbl} where id = {id};").with(tableName, id)
@@ -191,7 +191,7 @@ public class Query {
 We can use this method to parameterize by both table names and values:
 
 ```java {.good}
-private static final StringFormat.To<Query> GET_NAME_BY_ID =
+private static final StringFormat.Template<Query> GET_NAME_BY_ID =
     Query.template("select name from {table} where id = {id}");
 private static final TrustedSql STUDENTS_TABLE = TrustedSql.fromFlag(studentsTableFlag);
 private static final TrustedSql TEACHERS_TABLE = TrustedSql.fromFlag(teachersTableFlag);
