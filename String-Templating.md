@@ -1,8 +1,8 @@
-`StringFormat` supports string templating.
+## String Formatting
 
-For the most common use case, you can define a string template to be reused througout a class:
+For the most common use case, you can define a string format to be reused througout a class:
 
-```
+```java {.good}
 private static final StringFormat BUCKET_RESOURCE_NAME =
     new StringFormat("projects/{project}/locations/{location}/buckets/{bucket}");
 
@@ -11,9 +11,9 @@ private static final StringFormat BUCKET_RESOURCE_NAME =
 String bucketResourceName = BUCKET_RESOURCE_NAME.format(projectId, location, bucket);
 ```
 
-Or a public template across files:
+Or a public format with placeholders to be shared across files:
 
-```
+```java {.good}
 public final class ResourceNameFormats {
   public static final String BUCKET_FORMAT =
       "projects/{project}/locations/{location}/buckets/{bucket}";
@@ -25,11 +25,17 @@ String bucketResourceName =
     StringFormat.using(ResourceNameFormats.BUCKET_FORMAT, projectId, location, bucket);
 ```
 
-`StringFormat` also supports templating into non-String types, as inspired by [JEP 459](https://openjdk.org/jeps/459). It allows extensions to be built with custom interpolation rules to build into any arbitrary type.
+In both cases, it's strongly recommended to use the `mug-errorprone` compile-time plugin alongside [ErrorProne](https://github.com/google/error-prone) with its rich set of compile-time checks to protect yourself from mistakenly passing the arguments in the wrong order (or passing the wrong thing).
 
-For example the [`SafeQuery`](https://google.github.io/mug/apidocs/com/google/mu/safesql/SafeQuery.html) class is a SQL templating engine built on top of `StringFormat`. It guards against SQL injection, and at the same time the ErrorProne compile-time checks for correct argument ordering works for all extensions including `SafeQuery`:
+For example the compile-time check will make sure that you pass `projectId` or `project.id()` or `foo.getProject()` for the `{project}` placeholder. If you instead passed `pageId` in the place of `project`, or passed the 3 placeholder values in the wrong order, you'll get a compilation error.
 
-```
+## String "Templating"
+
+`StringFormat` also supports templating into non-String types, as inspired by [JEP 459](https://openjdk.org/jeps/459). It allows extensions to be built with custom interpolation rules to create arbitrary types off of a string template.
+
+For example the [`SafeQuery`](https://google.github.io/mug/apidocs/com/google/mu/safesql/SafeQuery.html) class is a SQL templating engine built on top of `StringFormat`. It guards against SQL injection; and at the same time the ErrorProne compile-time checks for correct argument ordering works for all extensions including `SafeQuery`:
+
+```java {.good}
 SafeQuery.of("select {columns} from tbl where id = '{id}'", columns, userId)
 ```
 
