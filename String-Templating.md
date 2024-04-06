@@ -51,4 +51,4 @@ That begs the question: if official templating is so close, is `StringFormat.Tem
 
 It looks like the main benefit of `StringFormat` template won't be provided by the JEP. That is: to be able to reuse a template with compile-time protection against incorrect placeholder order.
 
-With the JEP, you can't define a template and reuse it in different places. The placeholders must be variables in scope. You could wrap them in methods with parameters. But then you risk the parameters being passed in the wrong order. If the template has many placeholders, it becomes the [method with many parameters](https://errorprone.info/bugpattern/TooManyParameters) anti-pattern.
+With the JEP, you can't define a bunch of templates (like official user agent patterns, important user-facing messages) and reuse them in different places. The placeholders must be variables in scope. You could wrap them in methods with parameters. But then you risk the parameters being passed in the wrong order. If the template has many placeholders, it becomes the [method with many parameters](https://errorprone.info/bugpattern/TooManyParameters) anti-pattern.
