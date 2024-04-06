@@ -56,13 +56,16 @@ Want string substitution?
 String template = "{who} is going to {where}";
 Map<String, String> substitutions = Map.of(
   "who", "Arya",
-  "where", "Braavos",
+  "where", "Braavos"
 );
+
 // Matches all {placeholder} syntaxes
 Substring.RepeatingPattern placeholders =
     Substring.word()
         .immediatelyBetween("{", INCLUSIVE, "}", INCLUSIVE)
         .repeatedly();
+
+// Returns "Arya is going to Braavos"
 String result = placeholders.replaceAllFrom(
     template,
     // Skip the braces to turn {who} to "who",
