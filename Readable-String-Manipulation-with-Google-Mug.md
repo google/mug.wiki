@@ -44,6 +44,6 @@ lines.stream()
     });
 ```
 
-For more details, see [javadoc](https://google.github.io/mug/apidocs/com/google/mu/util/package-summary.html). 
+See [javadoc](https://google.github.io/mug/apidocs/com/google/mu/util/package-summary.html) for details. 
 
-Also check out [BiStream](https://github.com/google/mug/wiki/BiStream-Explained) for streaming pairs.
+And other useful utils including [BiStream](https://github.com/google/mug/wiki/BiStream-Explained) for streaming pairs, [Optionals](https://github.com/google/mug?tab=readme-ov-file#optionals) etc.
