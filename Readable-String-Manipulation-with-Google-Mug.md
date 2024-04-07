@@ -10,10 +10,11 @@ new StringFormat("/{user}-home/{year}/{month}/{day}")
 ## Scan and Collect
 
 ```java {.good}
+String input = "I have [k1:v1] and [k2:v2] etc.";
 // Returns Map.of("k1", "v1", "k2", "v2")
 Map<String, String> keyValues =
     new StringFormat("[{key}:{value}]")
-        .scanAndCollectFrom("I have [k1:v1] and [k2:v2] etc.", Collectors::toMap);
+        .scanAndCollectFrom(input, Collectors::toMap);
 ```
 
 ## Replace
