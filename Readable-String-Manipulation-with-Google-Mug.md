@@ -1,0 +1,45 @@
+This library provides easy-to-read string manipulation utils. Some examples:
+
+## Match and Extract
+
+```java {.good}
+new StringFormat("/{user}-home/{year}/{month}/{day}")
+    .parse(path, (user, year, month, day) -> ...);
+```
+
+## Replace
+
+```java {.good}
+// replace file extension name
+Substring.last('.').toEnd().replaceFrom(filename, ".yaml");
+```
+
+## Remove
+
+```java {.good}
+// remove the scheme from a url
+Substring.upToIncluding(first("://")).removeFrom(url);
+```
+
+## Scan and Collect
+
+```java {.good}
+// Returns Map.of("k1", "v1", "k2", "v2")
+Map<String, String> keyValues =
+    new StringFormat("[{key}:{value}]")
+        .scanAndCollectFrom("I have [k1:v1] and [k2:v2] etc.", Collectors::toMap);
+```
+
+## Parse a date time string (no pattern required)
+
+```java {.good}
+// Parse the datetime string read from a file
+List<String> lines = readLinesFromTestFile(...);
+StringFormat lineFormat =
+    new StringFormat("{time}, {event_id}, {event_type}");
+lines.stream()
+    .map(line -> lineFormat.parseOrThrow(line, (time, id, type) -> {
+      ZonedDateTime dateTime = DateTimeFormats.parseZonedDateTime(time);
+      ...
+    });
+```
