@@ -30,7 +30,7 @@ Map<String, String> keyValues =
         .scanAndCollectFrom("I have [k1:v1] and [k2:v2] etc.", Collectors::toMap);
 ```
 
-## Parse a date time string (no pattern required)
+## Parse a date time string (no pattern string required)
 
 ```java {.good}
 // Parse the datetime string read from a file
