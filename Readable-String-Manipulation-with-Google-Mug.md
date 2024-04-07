@@ -7,6 +7,15 @@ new StringFormat("/{user}-home/{year}/{month}/{day}")
     .parse(path, (user, year, month, day) -> ...);
 ```
 
+## Scan and Collect
+
+```java {.good}
+// Returns Map.of("k1", "v1", "k2", "v2")
+Map<String, String> keyValues =
+    new StringFormat("[{key}:{value}]")
+        .scanAndCollectFrom("I have [k1:v1] and [k2:v2] etc.", Collectors::toMap);
+```
+
 ## Replace
 
 ```java {.good}
@@ -19,15 +28,6 @@ Substring.last('.').toEnd().replaceFrom(filename, ".yaml");
 ```java {.good}
 // remove the scheme from a url
 Substring.upToIncluding(first("://")).removeFrom(url);
-```
-
-## Scan and Collect
-
-```java {.good}
-// Returns Map.of("k1", "v1", "k2", "v2")
-Map<String, String> keyValues =
-    new StringFormat("[{key}:{value}]")
-        .scanAndCollectFrom("I have [k1:v1] and [k2:v2] etc.", Collectors::toMap);
 ```
 
 ## Parse a date time string (no pattern string required)
@@ -43,3 +43,7 @@ lines.stream()
       ...
     });
 ```
+
+For more details, see [javadoc](https://google.github.io/mug/apidocs/com/google/mu/util/package-summary.html). 
+
+Also check out [BiStream](https://github.com/google/mug/wiki/BiStream-Explained) for streaming pairs.
