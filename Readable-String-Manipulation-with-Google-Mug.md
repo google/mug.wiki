@@ -38,11 +38,13 @@ Substring.upToIncluding(first("://")).removeFrom(url);
 List<String> lines = readLinesFromTestFile(...);
 StringFormat lineFormat =
     new StringFormat("{time}, {event_id}, {event_type}");
-lines.stream()
-    .map(line -> lineFormat.parseOrThrow(line, (time, id, type) -> {
-      ZonedDateTime dateTime = DateTimeFormats.parseZonedDateTime(time);
-      ...
-    });
+var results = lines.stream()
+    .map(line ->
+        lineFormat.parseOrThrow(line, (time, id, type) -> {
+          ZonedDateTime dateTime = DateTimeFormats.parseZonedDateTime(time);
+          ...
+        }))
+    .collect(toList());
 ```
 
 See [javadoc](https://google.github.io/mug/apidocs/com/google/mu/util/package-summary.html) for details. 
