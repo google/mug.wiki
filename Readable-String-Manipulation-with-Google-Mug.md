@@ -49,4 +49,4 @@ var results = lines.stream()
 
 See [javadoc](https://google.github.io/mug/apidocs/com/google/mu/util/package-summary.html) for details. 
 
-Omitted, but other useful utils include [BiStream](https://github.com/google/mug/wiki/BiStream-Explained) for streaming pairs, [Optionals](https://github.com/google/mug?tab=readme-ov-file#optionals), [String Templating](https://github.com/google/mug/wiki/String-Templating), [Structured Concurrency](https://google.github.io/mug/apidocs/com/google/mu/util/concurrent/StructuredConcurrency.html) etc.
+Omitted, but other useful utils include [BiStream](https://github.com/google/mug/wiki/BiStream-Explained) for streaming pairs, [Optionals](https://github.com/google/mug?tab=readme-ov-file#optionals), [String Templating](https://github.com/google/mug/wiki/String-Templating), [structured concurrency](https://google.github.io/mug/apidocs/com/google/mu/util/concurrent/StructuredConcurrency.html) etc.
