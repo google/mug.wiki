@@ -22,6 +22,10 @@ Result calculateBilling() throws InterruptedException {
 }
 ```
 
+Up to 5 concurrent fanout operations are supported.
+
+You can also use the `uninterruptibly()` methods if you don't want to allow interruption (or don't want to deal with `InterruptedException`).
+
 What you get:
 
 * Reading from db and calling rpcs are executed concurrently in virtual threads.
