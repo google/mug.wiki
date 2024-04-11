@@ -1,0 +1,29 @@
+The virtual threads in Java 21 is an exciting new feature that may be transformative!
+
+All your server code that currently uses various async frameworks with chained callbacks can be gone.
+
+Already, you can write intuitive code to call outgoing rpc, wait for the result, handle any exception that may occur all in a single method. You won't be guilty of blocking precious platform thread and in turn degrading your server's throughput.
+
+But sometimes when you serve a request, you need to invoke several outgoing rpcs, or read from db. Doing them sequentially results in longer request latency and you spend most of the time waiting.
+
+It makes sense to do these IO-bound operations concurrently. [JEP 453](https://openjdk.org/jeps/453) is still in preview. And the API as it is still feels a bit verbose to you. So we created a simpler API ([StructuredConcurrency](https://google.github.io/mug/apidocs/com/google/mu/util/concurrent/StructuredConcurrency.html)). It focuses on the most common fanout use case where the [ShutDownOnFailure](https://docs.oracle.com/en/java/javase/20/docs/api/jdk.incubator.concurrent/jdk/incubator/concurrent/StructuredTaskScope.ShutdownOnFailure.html) stragegy is sufficient.
+
+For example if you need to concurrently read from db, and invoke a rpc to fetch some data:
+
+```java {.good}
+private static final StructuredConcurrency fanout = new StructuredConcurrency();
+
+...
+Result calculateBilling() throws InterruptedException {
+  return fanout.concurrently(
+      () -> readJobTimelineFromDb(...),
+      () -> callServiceForLatestAccountInfo(...),
+      (timeline, accountInfo) -> ...);
+}
+```
+
+What you get:
+
+* Reading from db and calling rpcs are run concurrently in virtual threads.
+* If either of the operation fails, the other concurrent operation(s) are canceled, and the exception is propagated to the main thread so you can catch and handle it.
+* If the main thread is interrupted, the currently ongoing concurrent operations will be canceled.
