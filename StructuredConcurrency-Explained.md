@@ -1,4 +1,4 @@
-The virtual threads in Java 21 is an exciting new feature that may be transformative!
+The virtual threads in Java 21 is an exciting and transformative new feature.
 
 All your server code that currently uses various async frameworks with chained callbacks can be gone.
 
