@@ -28,3 +28,5 @@ What you get:
 * Return values from the concurrent operations are passed to the lambda to be combined.
 * If any of the concurrent operations fails, the other concurrent operation(s) are canceled, and the exception is propagated to the main thread so you can catch and handle it.
 * If the main thread is interrupted while waiting for the concurrent operations, the currently ongoing concurrent operations will be canceled.
+
+If your organization uses a customized `ExecutorService` (for example to apply global thread naming conventions, or to apply other executor decorators), you can explicitly pass it to `StructuredConcurrency` as in `new StructuredConcurrency(executor)`. It's still a good idea to use an executor based on virtual threads (using `Thread.ofVirtual()`) to avoid blocking platform threads.
