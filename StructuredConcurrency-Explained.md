@@ -27,4 +27,4 @@ What you get:
 * Reading from db and calling rpcs are run concurrently in virtual threads.
 * Return values from the concurrent operations are passed to the lambda to be combined.
 * If any of the concurrent operations fails, the other concurrent operation(s) are canceled, and the exception is propagated to the main thread so you can catch and handle it.
-* If the main thread is interrupted, the currently ongoing concurrent operations will be canceled.
+* If the main thread is interrupted while waiting for the concurrent operations, the currently ongoing concurrent operations will be canceled.
