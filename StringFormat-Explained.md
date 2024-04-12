@@ -30,7 +30,7 @@ List<Breakpoint> breakpoints =
         .collect(toList());
 ``` 
 
-Both the `parse()` and `scan()` methods have overloads that support from 1 to 6 placeholders.
+Both the `parse()` and `scan()` methods have overloads that support from 1 to 8 placeholders.
 
 You can also post-filter to ignore matches that don't satisfy a post-condition. For example, if you want to ignore invalid breakpoint specs, just return null for the invalid matches:
 
