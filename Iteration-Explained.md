@@ -66,4 +66,4 @@ new PostOrder()
     .forEachOrdered(System.out::println);
 ```
 
-Again, the streams is fully lazy.
+Again, the stream is lazy.
