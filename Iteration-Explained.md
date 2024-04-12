@@ -4,9 +4,32 @@ Have you ever needed to create iterators (or streams) for recursive algorithms s
 
 If you have, you'll know that it's feasible but requires some careful stack manipulation to get it right. The code tends to be less than intuitive.
 
-The Iteration class attempts to solve this kind of problem in a generic way.
+The Iteration class attempts to solve this kind of problem in a generic way. Let's look at a few examples.
 
-For example, if you have a post-order binary tree traversal code that looks like this:
+## Fibonacci Stream
+
+The Fibonacci is an infinite sequence of numbers where the current element is the sum of the previous two elements. If you need to create a _lazy_ stream of Fibonacci numbers, this is what you could do:
+
+```java {.good}
+class Fibonacci extends Iteration<Long> {
+  Fibonacci from(long a, long b) {
+    this.yield(a);  // yield is becoming a keyword in Java 21+, so use this.
+    this.yield(() -> from(b, a + b));
+    return;
+  }
+}
+
+new Fibonacci()
+    .from(0, 1)
+    .iterate()
+    .limit(20)
+    .forEachOrdered(System.out:println);
+```
+
+## Post-order binary tree traversal
+
+You could have the post-order traversal hard-coded like this:
+
 ```java
 void printNodesInPostOrder(Tree<N> tree) {
   if (tree.left != null) {
@@ -20,7 +43,8 @@ void printNodesInPostOrder(Tree<N> tree) {
 ```
 
 It's simple but not very flexible. Using the `Iteration` class, you can trivially turn it into a Stream of nodes. All you need is to wrap the recursion calls in a `yield()`, and also replace the `println()` with `yield()`:
-```java
+
+```java {.good}
 class PostOrder extends Iteration<N> {
   static <N> Stream<N> postOrderFrom(Tree<N> tree) {
     rerturn new PostOrder<N>().visit(tree).iterate();
