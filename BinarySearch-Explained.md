@@ -13,7 +13,7 @@ The Mug [BinarySearch](https://google.github.io/mug/apidocs/com/google/mu/collec
     Range<Integer> indexRange =
         BinarySearch.inSortedArrayWithTolerance(doubles, 0.0001).rangeOf(3.14)
     ```
-* Or search for the solution to a monotonic polynomial equation.
+* Or search for the solution to a monotonic polynomial equation (the kind of fun trick you might have done once or twice in interviews).
     ```java
     long polynomial(int x) {
       return 5 * x * x * x + 3 * x + 2;
