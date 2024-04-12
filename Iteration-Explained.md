@@ -1,6 +1,6 @@
 The Iteration class converts recursive algorithms into iterative streams.
 
-If you've needed to create iterators (or streams) for recursive algorithms, you might agree that it's feasible but requires some careful stack manipulation to get it right. The code tends to be less than intuitive.
+If you've needed to create iterators (or streams) for recursive algorithms, you might agree that it's feasible but requires some careful manual stack manipulation to get it right. The code tends to be less than intuitive.
 
 The Iteration class attempts to solve this kind of problem in a generic way. Let's look at a few examples.
 
