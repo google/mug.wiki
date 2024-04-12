@@ -13,9 +13,10 @@ The Fibonacci is an infinite sequence of numbers where the current element is th
 ```java {.good}
 class Fibonacci extends Iteration<Long> {
   Fibonacci from(long a, long b) {
-    this.yield(a);  // `yield` is becoming a keyword in Java 21+, so use `this.`
-    this.yield(() -> from(b, a + b));
-    return;
+    // `yield` is becoming a keyword in Java 21+, so use `this.`
+    this.yield(a);  // current element
+    this.yield(() -> from(b, a + b)); // the recursion
+    return this;  // for chaining
   }
 }
 
