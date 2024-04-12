@@ -22,7 +22,7 @@ new Fibonacci()
     .from(0, 1)
     .iterate()
     .limit(20)
-    .forEachOrdered(System.out:println);
+    .forEachOrdered(System.out::println);
 ```
 
 ## Post-order binary tree traversal
@@ -60,6 +60,10 @@ class PostOrder extends Iteration<N> {
     return this;
   }
 }
+
+new PostOrder()
+    .postOrderFrom(tree)
+    .forEachOrdered(System.out::println);
 ```
 
 Again, the streams is fully lazy.
