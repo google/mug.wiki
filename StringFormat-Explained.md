@@ -66,7 +66,7 @@ If you use Maven, we strongly recommend adding both ErrorProne and the `mug-erro
               <path>
                 <groupId>com.google.mug</groupId>
                 <artifactId>mug-errorprone</artifactId>
-                <version>7.2</version>
+                <version>8.0</version>
               </path>
             </annotationProcessorPaths>
           </configuration>
