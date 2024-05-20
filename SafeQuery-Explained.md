@@ -115,7 +115,7 @@ private static StringFormat.Template<SafeQuery> WINDOW_TIMELINE =
   SafeQuery query = GoogleSql.from(
       """
       SELECT * FROM ({timeline_table})
-      WHERE period_start BETWEEN {start_time} AND {end_time}
+      ORDER BY period_start
       """,
       timelineInWindow);
 ```
