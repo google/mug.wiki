@@ -110,16 +110,14 @@ private static StringFormat.Template<SafeQuery> WINDOW_TIMELINE =
         SELECT * FROM ({timeline_table})
         WHERE period_start BETWEEN {start_time} AND {end_time}
         """);
-private static StringFormat.To<SafeQuery> SLOT_MS_PER_PERIOD =
-    GoogleSql.template(
-        """
-        SELECT sum(period_slot_ms) as total_slot_ms FROM ({timeline})
-        GROUP BY period_start
-        """);
-
 // ...
   SafeQuery timelineInWindow = WINDOW_TIMELINE.with(timelineTable, startTime, endTime);
-  SafeQuery query = SLOT_MS_PER_PERIOD.with(timelineInWindow);
+  SafeQuery query = GoogleSql.from(
+      """
+      SELECT * FROM ({timeline_table})
+      WHERE period_start BETWEEN {start_time} AND {end_time}
+      """,
+      timelineInWindow);
 ```
 
 ### Encapsulate Trusted Input
