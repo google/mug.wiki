@@ -56,7 +56,7 @@ class BigQueryClient {
 ...
 
 // a caller that calls BigQuery
-private static final StringFormat.To<SafeQuery> JOBS_TIMELINE_BY_PROJECT_ID =
+private static final StringFormat.Template<SafeQuery> JOBS_TIMELINE_BY_PROJECT_ID =
     GoogleSql.template(
         """
           SELECT period_start, period_slot_ms
@@ -104,7 +104,7 @@ The above example parameterizes the query by table name, but sometimes you might
 For that, you can use a smaller `SafeQuery` object to interpolate the larger `SafeQuery`. Example:
 
 ```java
-private static StringFormat.To<SafeQuery> WINDOW_TIMELINE =
+private static StringFormat.Template<SafeQuery> WINDOW_TIMELINE =
     GoogleSql.template(
         """
         SELECT * FROM ({timeline_table})
