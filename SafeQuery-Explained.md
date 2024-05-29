@@ -17,11 +17,8 @@ If the `userIdInput` comes from untrusted sources, it can be used to steal infor
 Instead, consider using the [`com.google.mu.safesql`](https://google.github.io/mug/apidocs/com/google/mu/safesql/package-summary.html) package:
 
 ```java {.good}
-private static final StringFormat.To<SafeQuery> FIND_USER_BY_ID =
-    SafeQuery.template("SELECT * FROM Users WHERE user_id = '{user_id}'");
-
-...
-SafeQuery query = FIND_USER_BY_ID.with(userIdInput);
+SafeQuery query = SafeQuery.of(
+    "SELECT * FROM Users WHERE user_id = '{user_id}'", userIdInput);
 ```
 
 Benefits provided by the `safesql` package:
@@ -78,6 +75,8 @@ private final BigQueryClient bigQuery;
 ### Quote String Literals in the Template
 
 If the query expects a string literal, do quote the placeholder in the template, like the `'{project_id}'` in the above example. Failing to do so will not compile and even if you manage to fool the compile-time checks, `SafeQuery` will throw `IllegalArgumentException`.
+
+This makes the query template clearer in terms of what's expected to be string.
 
 ### Backtick-quote Identifiers in the Template
 
@@ -185,11 +184,8 @@ If you expect the list elements to be string values, you need to quote the place
 
 
 ```java
-private static final StringFormat.To<SafeQuery> GET_JOBS_BY_ID =
-    SafeQuery.template("SELECT * FROM Jobs WHERE job_id IN ('{ids}')");
-
-...
 List<String> ids = asList("foo", "bar's");
-SafeQuery query = GET_JOBS_BY_ID.with(ids);
+SafeQuery query =
+    SafeQuery.of("SELECT * FROM Jobs WHERE job_id IN ('{ids}')", ids);
 // produces "SELECT * FROM Jobs WHERE job_id IN ('foo', 'bar\'s')
 ```
