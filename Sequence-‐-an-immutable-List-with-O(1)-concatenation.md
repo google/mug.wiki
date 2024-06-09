@@ -1,47 +1,50 @@
 
 ## Once upon a time
 
-No, this week, I ran into an interesting discussion: let's say we have a `List<Project>` owned by a company, and the `Project` class has signature like:
+Agent Aragorn (Son of Arathorn), Albus Dumbledore and Ciri collaborated on a bunch of missions.
+
+The `Mission` class has signature like:
 
 ```java
-class Project {
+class Mission {
+  abstract MissionId id();
   abstract Range<LocalDate> timeWindow();
-  abstract ImmutableSet<Contributor> contributors();
+  abstract ImmutableSet<Agent> agents();
 }
 ```
 
-How do I create an `ImmutableRangeMap<LocalDate, Set<Contributor>>` to account for all the contributors during each time window? Note that projects can have overlapping time windows, and contributors could work on multiple projects at the same time.
+The goal is to create an `ImmutableRangeMap<LocalDate, Set<Agent>>` to account for all the agents during each time window. Note that missions can have overlapping time windows, and agents could work on multiple missions at the same time.
 
-So for projects like:
+So for missions like:
 
 ```
-projects = [{
+missions = [{
   timeWindow: [10/01..10/30]
-  contributors: [Aragon, Ciri]
+  heroes: [Aragorn, Ciri]
 },
-p2 {
+{
   timeWindow: [10/15..11/15]
-  contributors: [Albus, Aragon]
+  heroes: [Albus, Aragorn]
 }]
 ```
 
 I want the result to be:
 
 ```
-[10/01..10/15): [Aragon, Ciri]
-[10/15..10/30]: [Albus, Aragon, Ciri]
-(10/30..11/15]: [Albus, Aragon] 
+[10/01..10/15): [Aragorn, Ciri]
+[10/15..10/30]: [Albus, Aragorn, Ciri]
+(10/30..11/15]: [Albus, Aragorn] 
 ```
 
 At first I thought to use the [toImmutableRangeMap()](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ImmutableRangeMap.html#toImmutableRangeMap(java.util.function.Function,java.util.function.Function)) collector, as in:
 
 ```java
-projects.stream()
-    .collect(toImmutableRangeMap(Project::timeWindow, p -> Project::contributors));
+missions.stream()
+    .collect(toImmutableRangeMap(Mission::timeWindow, Mission::agents));
 ```
 Voila, done, right?
 
-But no, my colleague pointed out that `toImmutableRangeMap()` does _not_ allow overlapping ranges. It wants all input time windows to be disjoint.
+No. My colleague pointed out that `toImmutableRangeMap()` does _not_ allow overlapping ranges. It wants all input time windows to be disjoint.
 
 ## Guava `RangeMap` is your friend
 
@@ -49,21 +52,21 @@ Luckily, `TreeRangeMap` has a [merge()](https://guava.dev/releases/snapshot-jre/
 
 With some effort, I created a [toImmutableRangeMap(merger)](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toImmutableRangeMap(java.util.function.BinaryOperator)) `BiCollector` on top of the `merge()` function.
 
-So if what I needed is just to count the number of contributors, I could have done:
+So if what I needed is just to count the number of agents, I could have done:
 
 ```java
 import static ...BiStream.biStream;
 
-ImmutableRangeMap<LocalDate, Integer> contributorCounts =
-    biStream(projects)
-        .mapKeys(Project::timeWindow)
-        .mapValues(project -> project.contributors().size())
+ImmutableRangeMap<LocalDate, Integer> agentCounts =
+    biStream(missions)
+        .mapKeys(Mission::timeWindow)
+        .mapValues(mission -> mission.agents().size())
         .collect(toImmutableRangeMap(Integer::sum));
 ```
 
-(It'll double count the duplicate contributors though)
+(It'll double count the duplicate agents though)
 
-Anyhoo, here goes the interesting part: how do I merge the `Set<Contributor>`?
+Anyhoo, here goes the interesting part: how do I merge the `Set<Agent>`?
 
 ## Quadratic runtime
 
@@ -72,14 +75,14 @@ I could merge two `Set`s naively:
 ```java
 import com.google.common.collect.Sets;
 
-ImmutableRangeMap<LocalDate, ImmutableSet<Contributor>> contributorsTimeline =
-    biStream(projects)
-        .mapKeys(Project::timeWindow)
-        .mapValues(project -> project.contributors())
+ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
+    biStream(missions)
+        .mapKeys(Mission::timeWindow)
+        .mapValues(mission -> mission.agents())
         .collect(toImmutableRangeMap((set1, set2) -> Sets.union(set1, set2).immutableCopy()));
 ```
 
-The gotcha is that each time merging happens, merging two original sets into one is `O(n)` where n is the number of contributors from the two overlapping ranges. If we are unlucky, we can get into the situation where a time window is repetitively discovered to overlap with another time window, and we keep copying and copying over again. The time complexity is quadratic.
+The gotcha is that each time merging happens, merging two original sets into one is `O(n)` where n is the number of agents from the two overlapping ranges. If we are unlucky, we can get into the situation where a time window is repetitively discovered to overlap with another time window, and we keep copying and copying over again. The time complexity is quadratic.
 
 ## Stack overflow
 
@@ -97,9 +100,9 @@ Tl;dr, Haskell's List is like `LinkedList` except it's immutable. So given a lis
 
 If I can do this, each time merging happens, I only need to pay O(1) cost. The resulting object is probably less efficient for random access than `ArrayList` or Guava's `ImmutableList` because of all the pointers and indirections. But that's okay. When the whole split-merge process is done, I can perform a final copy into `ImmutableList`, which is O(n).
 
-The only problem? Haskell's `cons` only allows to add one element, while I have two `List<Contributor>`s to concatenate (I can't cons every element from one list, because then I'm getting back to quadratic).
+The only problem? Haskell's `cons` only allows to add one element, while I have two `List<Agent>`s to concatenate (I can't cons every element from one list, because then I'm getting back to quadratic).
 
-To support `concat(foos, bars)`, I decided to use a binary tree to represent the List's state:
+To support `concat(list1, list2)`, I decided to use a binary tree to represent the List's state:
 
 ```java
 class Tree<T> {
@@ -117,7 +120,7 @@ The key trick is to figure out how to concatenate two binary trees into one. Int
 
 Since the Tree is immutable, how do I *remove*?
 
-Luckily, there's a [law](https://en.wikipedia.org/wiki/Indirection#:~:text=A%20famous%20aphorism%20of%20Butler,for%20%22level%20of%20indirection%22.) in computer science:
+It turns out there's a [law](https://en.wikipedia.org/wiki/Indirection#:~:text=A%20famous%20aphorism%20of%20Butler,for%20%22level%20of%20indirection%22.) in computer science:
 
 > All problems in computer science can be solved by another level of indirection
 
@@ -190,34 +193,70 @@ A bit of googling shows that people have run into [similar needs](https://www.go
 
 ## Putting it together
 
-So to build the `RangeMap`, we can first wrap the `Set<Candidate>` in a `Sequence`, let the merge process run, and finally flatten the merged candidate sets:
+So to build the `RangeMap`, we can first wrap each `Mission` in a `Sequence`, let the merge process run, and finally flatten the merged mission sets:
 
 ```java
+import static com.google.mu.util.stream.BiStream.biStream;
 import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
 
-ImmutableRangeMap<LocalDate, ImmutableSet<Candidate>> candidatesTimeline =
-    biStream(projects)
-        .mapKeys(Project::timeWindow)
-        .mapValues(project -> Sequence.of(project.candidates()))
-        .collect(toDisjointRanges(Sequence::concat))  // BiStream<Range, Sequence<Set<Candidate>>>
-        .mapValues(sets -> sets.stream().flatMap(Set::stream).collect(toImmutableSet())
+ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
+    biStream(missions)
+        .mapKeys(Mission::timeWindow)
+        .mapValues(Sequence::of)
+        .collect(toDisjointRanges(Sequence::concat))  // BiStream<Range, Sequence<Mission>>
+        .mapValues(
+            seq -> seq.stream()
+                .flatMap(mission -> mission.agents().stream())
+                .collect(toImmutableSet())
         .collect(ImmutableRangeMap::toImmutableRangeMap);
 ```
-It still felt a bit verbose having to first wrapping each value in a `Sequence` and finally stream it, so I created another `toDisjointRanges()` overload that takes the downstream `Collector` directly. The above gets simplified to:
+
+It still feels a bit verbose having to first wrap each `Mission` in a `Sequence` and finally unwrap them. So I created another `toDisjointRanges()` overload to hide the `Sequence` wrapping and unwrapping as implementation details. The above code is then simplified to:
 
 ```java {.good}
 import static java.util.stream.Collectors.flatMapping;
+import static com.google.mu.util.stream.BiStream.biStream;
 import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
 
-ImmutableRangeMap<LocalDate, ImmutableSet<Candidate>> candidatesTimeline =
-    biStream(projects)
-        .mapKeys(Project::timeWindow)
-        .collect(toDisjointRanges(flatMapping(Set::stream, toImmutableSet())))
+ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
+    biStream(missions)
+        .mapKeys(Mission::timeWindow)
+        .collect(
+            toDisjointRanges(
+                flatMapping(mission -> mission.agents().stream(), toImmutableSet())))
         .collect(ImmutableRangeMap::toImmutableRangeMap);
 ```
 
+## How generic is this API?
 
-## Still quadratic?
+To be honest, I simplified the use case a bit to make it easier to explain. The original motivating use case also involves nested `Map`s.
+
+Assume instead of the `ImmutableRangeMap<LocalDate, Set<Agent>>` which gives no information about which mission(s) each agent worked on at that time, we want `ImmutableRangeMap<LocalDate, SetMultimap<Agent, MissionId>>` where for each time window, there're both the agents and the missions they worked on.
+
+We can change the above code to turn a `Mission` into a stream of mappings from `Agent` to `MissionId` (if you know the `BiStream` API):
+
+```java {.good}
+import static com.google.mu.util.stream.BiCollectors.flatMapping;
+import static com.google.mu.util.stream.BiStream.biStream;
+import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
+import static com.google.mu.util.stream.GuavaCollectors.toImmutableSetMultimap;
+
+ImmutableRangeMap<LocalDate, ImmutableSetMultimap<Agent, MissionId>> agentsTimeline =
+    biStream(missions)
+        .mapKeys(Mission::timeWindow)
+        .collect(
+            toDisjointRanges(
+                flatMapping(mission ->
+                    // map every agent in this mission to the mission id
+                    biStream(mission.agents()).mapValues(a -> mission.id()),
+                    // flatten the agent -> missionId mappings to a SetMultimap
+                    toImmutableSetMultimap())))
+        .collect(ImmutableRangeMap::toImmutableRangeMap);
+```
+
+The `flatMapping()` is a BiCollector-flavored method. It takes a lambda that convert a `Mission` to a `BiStream<Agent, MissionId>`, and then the `BiCollector<Agent, MissionId>` parameter to collect the `Agent -> MissionId` mappings. With the `BiCollector` being `toImmutableSetMultimap()`, the stream of input `Mission`s will be collected into `ImmutableSetMultimap<Agent, MissionId>`.
+
+## About that quadratic thing
 
 Before we conclude, there is another gotcha in the [`toDisjointRanges(Collector)`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges(java.util.stream.Collector)) BiCollector that I created on top of all this. That is, even with all that effort, you can still get into quadratic range merging.
 
