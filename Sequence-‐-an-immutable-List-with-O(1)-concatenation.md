@@ -211,7 +211,7 @@ ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
         .collect(ImmutableRangeMap::toImmutableRangeMap);
 ```
 
-It still feels a bit verbose having to first wrap each `Mission` in a `Sequence` and finally unwrap them. So I created another `toDisjointRanges()` overload to hide the `Sequence` wrapping and unwrapping as implementation details. The above code is then simplified to:
+It still feels a bit verbose having to first wrap each `Mission` in a `Sequence` and finally unwrap them. So I created another `toDisjointRanges()` overload to hide some of the implementation details. The above code is then simplified to:
 
 ```java {.good}
 import static com.google.mu.util.stream.BiStream.biStream;
