@@ -211,7 +211,7 @@ ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
         .collect(ImmutableRangeMap::toImmutableRangeMap);
 ```
 
-It still feels a bit verbose having to first wrap each `Mission` in a `Sequence` and finally unwrap them. So I created another `toDisjointRanges()` overload to hide some of the implementation details. The above code is then simplified to:
+It still feels a bit verbose having to first wrap each `Mission` in a `Sequence` and finally unwrap them. So I created another [`toDisjointRanges()`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges()) overload to hide some of the implementation details. The above code is then simplified to:
 
 ```java {.good}
 import static com.google.mu.util.stream.BiStream.biStream;
@@ -255,7 +255,7 @@ ImmutableRangeMap<LocalDate, ImmutableSetMultimap<Agent, MissionId>> agentsTimel
 
 ## About that quadratic thing
 
-Before we conclude, there is another gotcha for [`toDisjointRanges()`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges(java.util.stream.Collector)) BiCollector that I created on top of all this. That is, even with all that effort, you can still get into quadratic range merging.
+Before we conclude, there is another gotcha. That is, even with all that effort, you can still get into quadratic range merging.
 
 Consider this:
 
