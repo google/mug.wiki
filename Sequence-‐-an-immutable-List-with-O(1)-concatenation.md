@@ -220,7 +220,7 @@ import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
 ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
     biStream(missions)
         .mapKeys(Mission::timeWindow)
-        .collect(toDisjointRanges())
+        .collect(toDisjointRanges())  // BiStream<Range, Sequence<Mission>>
         .mapValues(missions ->
             missions.stream()
                .flatMap(mission -> mission.agents().stream())
@@ -244,7 +244,7 @@ import static com.google.mu.util.stream.GuavaCollectors.toImmutableSetMultimap;
 ImmutableRangeMap<LocalDate, ImmutableSetMultimap<Agent, MissionId>> agentsTimeline =
     biStream(missions)
         .mapKeys(Mission::timeWindow)
-        .collect(toDisjointRanges(toList())) // BiStream<Range, List<Mission>>
+        .collect(toDisjointRanges()) // BiStream<Range, Sequence<Mission>>
         .mapValues(missions ->
             biStream(missions)
                 .flatMapKeys(mission -> mission.agents().stream())
