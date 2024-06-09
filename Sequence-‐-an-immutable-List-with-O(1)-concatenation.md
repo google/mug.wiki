@@ -17,20 +17,20 @@ So for projects like:
 ```
 projects = [{
   timeWindow: [10/01..10/30]
-  contributors: [Aragon, Ciri, Sansa]
+  contributors: [Aragon, Ciri]
 },
 p2 {
   timeWindow: [10/15..11/15]
-  contributors: [Albus, Aragon, Dean]
+  contributors: [Albus, Aragon]
 }]
 ```
 
 I want the result to be:
 
 ```
-[10/01..10/15): [Aragon, Ciri, Sansa]
-[10/15..10/30]: [Albus, Aragon, Ciri, Dean, Sansa]
-(10/30..11/15]: [Albus, Aragon, Dean] 
+[10/01..10/15): [Aragon, Ciri]
+[10/15..10/30]: [Albus, Aragon, Ciri]
+(10/30..11/15]: [Albus, Aragon] 
 ```
 
 At first I thought to use the [toImmutableRangeMap()](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ImmutableRangeMap.html#toImmutableRangeMap(java.util.function.Function,java.util.function.Function)) collector, as in:
@@ -187,6 +187,35 @@ With that, it gives me O(n) time read access to the tree and I can easily `colle
 In the actual implementation, I also made `Sequence implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API makeup. The meat is all here.
 
 A bit of googling shows that people have run into [similar needs](https://www.google.com/search?q=java+merge+lists+in+constant+time&oq=java+merge&gs_lcrp=EgZjaHJvbWUqCAgAEEUYJxg7MggIABBFGCcYOzIMCAEQABhDGIAEGIoFMgwIAhAAGEMYgAQYigUyBwgDEAAYgAQyBggEEEUYPDIGCAUQRRg8MgYIBhBFGDwyBggHEEUYQNIBCDIxNjVqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8) but I didn't find a similar implementation that handles both the O(1) concatenation time and stack overflow concern.
+
+## Putting it together
+
+So to build the `RangeMap`, we can first wrap the `Set<Candidate>` in a `Sequence`, let the merge process run, and finally flatten the merged candidate sets:
+
+```java
+import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
+
+ImmutableRangeMap<LocalDate, ImmutableSet<Candidate>> candidatesTimeline =
+    biStream(projects)
+        .mapKeys(Project::timeWindow)
+        .mapValues(project -> Sequence.of(project.candidates()))
+        .collect(toDisjointRanges(Sequence::concat))  // BiStream<Range, Sequence<Set<Candidate>>>
+        .mapValues(sets -> sets.stream().flatMap(Set::stream).collect(toImmutableSet())
+        .collect(ImmutableRangeMap::toImmutableRangeMap);
+```
+It still felt a bit verbose having to first wrapping each value in a `Sequence` and finally stream it, so I created another `toDisjointRanges()` overload that takes the downstream `Collector` directly. The above gets simplified to:
+
+```java {.good}
+import static java.util.stream.Collectors.flatMapping;
+import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
+
+ImmutableRangeMap<LocalDate, ImmutableSet<Candidate>> candidatesTimeline =
+    biStream(projects)
+        .mapKeys(Project::timeWindow)
+        .collect(toDisjointRanges(flatMapping(Set::stream, toImmutableSet())))
+        .collect(ImmutableRangeMap::toImmutableRangeMap);
+```
+
 
 ## Still quadratic?
 
