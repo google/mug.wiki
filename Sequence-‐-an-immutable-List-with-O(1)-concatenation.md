@@ -105,7 +105,7 @@ The only problem? Haskell's `cons` only allows to add one element, while I have 
 To support `concat(list1, list2)`, I decided to use a binary tree to represent the List's state:
 
 ```java
-class Tree<T> {
+private static final class Tree<T> {
   final T mid;
   @Nullable final Tree<T> left;  // null means empty
   @Nullable final Tree<T> right;  // null means empty
@@ -129,7 +129,7 @@ In human language: if a problem can't be solved with one layer of indirection, a
 Here goes my second layer of indirection that handles the _remove first element from an immutable list_ task:
 
 ```java
-class Sequence<T> {
+public final class Sequence<T> {
   private final T head;
   @Nullable private final Tree<T> tail;
 
@@ -161,18 +161,25 @@ My secret weapon is [Walker.inBinaryTree()](https://google.github.io/mug/apidocs
 Using it is pretty simple. First we add a `stream()` method to the `Tree` class:
 
 ```java {.good}
+private static final class Tree<T> {
+  ...
+
   Stream<T> stream() {
     return Walker.<Tree<T>>inBinaryTree(t -> t.left, t -> t.right)
         .inOrderFrom(this)
         .map(t -> t.mid);
   }
+}
 ```
 
 The [`inOrderFrom()`](https://google.github.io/mug/apidocs/com/google/mu/util/graph/BinaryTreeWalker.html#inOrderFrom(java.lang.Iterable)) method returns a lazy stream, which will take at the worst case O(n) heap space and constant stack space.
 
-Then we wrap and polish it up in our wrapper class:
+Then we wrap and polish it up in our wrapper `Sequence` class:
 
 ```java {.good}
+public final class Sequence<T> {
+  ...
+
   /**
    * Returns a <em>lazy</em> stream of the elements in this list.
    * The returned stream is lazy in that concatenated sequences aren't consumed until the stream
@@ -183,6 +190,7 @@ Then we wrap and polish it up in our wrapper class:
         ? Stream.of(head)
         : Stream.concat(Stream.of(head), tail.stream());
   }
+}
 ```
 
 With that, it gives me O(n) time read access to the tree and I can easily `collect()` it into an `ImmutableList`.
