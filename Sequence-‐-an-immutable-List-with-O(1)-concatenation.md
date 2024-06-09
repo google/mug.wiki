@@ -214,16 +214,17 @@ ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
 It still feels a bit verbose having to first wrap each `Mission` in a `Sequence` and finally unwrap them. So I created another `toDisjointRanges()` overload to hide the `Sequence` wrapping and unwrapping as implementation details. The above code is then simplified to:
 
 ```java {.good}
-import static java.util.stream.Collectors.flatMapping;
 import static com.google.mu.util.stream.BiStream.biStream;
 import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
 
 ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
     biStream(missions)
         .mapKeys(Mission::timeWindow)
-        .collect(
-            toDisjointRanges(
-                flatMapping(mission -> mission.agents().stream(), toImmutableSet())))
+        .collect(toDisjointRanges())
+        .mapValues(missions ->
+            missions.stream()
+               .flatMap(mission -> mission.agents().stream())
+               .collect(toImmutableSet())))
         .collect(ImmutableRangeMap::toImmutableRangeMap);
 ```
 
