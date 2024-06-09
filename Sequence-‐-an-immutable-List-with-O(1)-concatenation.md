@@ -113,7 +113,7 @@ class Tree<T> {
 
 In the list, the elements in `left` show up first, followed by `mid`, then followed by the elements in `right`.
 
-The key trick is to figure out how to concatenate two binary trees into one. Intuitively, I need to find the new "mid point" value, which can be either the `left` tree's last element, or the `right` tree's first element. Say, if I take the `right` tree's first element, then the new tree's `left` remains the old `left`, while the new tree's `right` would need to be the old `right` after removing the first element.
+The key trick is to figure out how to concatenate two binary trees into one. Intuitively, I need to find the new "mid point" value, which can be either the `left` tree's last element, or the `right` tree's first element. Say, if I take the `right` tree's first element, then the new tree's `left` remains the old `left`, while the new tree's `right` would need to be the old `right` after **removing the first element**.
 
 Since the Tree is immutable, how do I *remove*?
 
