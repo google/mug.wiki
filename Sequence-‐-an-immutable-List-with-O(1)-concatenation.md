@@ -148,7 +148,7 @@ This solves the O(1) concatenation. And the good thing is that, no matter how de
 
 Now we just need to make sure when we access the `Sequence`, we take no more than O(n) time, and constant stack space.
 
-## Converting the tree to `List`
+## Converting tree to `List`
 
 Luckily, we already have [Walker.inBinaryTree()](https://google.github.io/mug/apidocs/com/google/mu/util/graph/Walker.html#inBinaryTree(java.util.function.UnaryOperator,java.util.function.UnaryOperator)) from Mug. It does exactly what we needed:
 
