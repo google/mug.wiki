@@ -153,7 +153,7 @@ Now we just need to make sure when we access the `Sequence`, we take no more tha
 
 ## Converting tree to `List`
 
-Luckily, we already have [Walker.inBinaryTree()](https://google.github.io/mug/apidocs/com/google/mu/util/graph/Walker.html#inBinaryTree(java.util.function.UnaryOperator,java.util.function.UnaryOperator)) from Mug. It does exactly what we needed:
+My secret weapon is [Walker.inBinaryTree()](https://google.github.io/mug/apidocs/com/google/mu/util/graph/Walker.html#inBinaryTree(java.util.function.UnaryOperator,java.util.function.UnaryOperator)) from Mug. It already does everything I needed:
 
 1. O(n) time in-order traversal.
 2. Constant stack space.
