@@ -1,7 +1,7 @@
 
 ## Once upon a time
 
-Agent Aragorn (Son of Arathorn), Albus Dumbledore and Ciri collaborated on a bunch of missions.
+Agent Aragorn (Son of Arathorn), Jonny English and Smith collaborated on a bunch of missions.
 
 The `Mission` class has signature like:
 
@@ -20,20 +20,20 @@ So for missions like:
 ```
 missions = [{
   timeWindow: [10/01..10/30]
-  heroes: [Aragorn, Ciri]
+  heroes: [Aragorn, English]
 },
 {
   timeWindow: [10/15..11/15]
-  heroes: [Albus, Aragorn]
+  heroes: [Aragorn, Smith]
 }]
 ```
 
 I want the result to be:
 
 ```
-[10/01..10/15): [Aragorn, Ciri]
-[10/15..10/30]: [Albus, Aragorn, Ciri]
-(10/30..11/15]: [Albus, Aragorn] 
+[10/01..10/15): [Aragorn, English]
+[10/15..10/30]: [Aragorn, English, Smith]
+(10/30..11/15]: [Aragorn, Smith] 
 ```
 
 At first I thought to use the [toImmutableRangeMap()](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ImmutableRangeMap.html#toImmutableRangeMap(java.util.function.Function,java.util.function.Function)) collector, as in:
