@@ -186,6 +186,8 @@ With that, it gives me O(n) time read access to the tree and I can easily collec
 
 In the actual implementation, I also made `Sequence implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API makeup. The meat is all here.
 
+A bit of googling shows that people have run into [similar needs](https://www.google.com/search?q=java+merge+lists+in+constant+time&oq=java+merge&gs_lcrp=EgZjaHJvbWUqCAgAEEUYJxg7MggIABBFGCcYOzIMCAEQABhDGIAEGIoFMgwIAhAAGEMYgAQYigUyBwgDEAAYgAQyBggEEEUYPDIGCAUQRRg8MgYIBhBFGDwyBggHEEUYQNIBCDIxNjVqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8) but I didn't find a similar implementation that handles both the O(1) runtime and stack overflow problem.
+
 ## Still quadratic?
 
 Before we conclude, there is another gotcha in the [`toDisjointRanges(Collector)`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges(java.util.stream.Collector)) BiCollector that I created on top of all this. That is, even with all that effort, you can still get into quadratic range merging.
