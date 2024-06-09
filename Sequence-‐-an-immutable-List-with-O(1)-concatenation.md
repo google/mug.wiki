@@ -203,6 +203,6 @@ Consider this:
 }
 ```
 
-When `TreeRangeMap` merges them in the given order, it'll end up merge ranges for `1 + 2 + 3 + 4 + 5 + ...` times. There is not much we can do in the `Sequence` class to help because it's in the `TreeRangeMap` class itself. 
+When `TreeRangeMap` merges them in the given order, the number of range merges will be `1 + 2 + 3 + 4 + ...` times. There is not much we can do in the `Sequence` class to help because it's in the `TreeRangeMap` class itself. 
 
-To avoid the quadratic merging problem, perhaps it's prudent to first sort the ranges by their length in descending order.
+To avoid the quadratic merging problem, perhaps it's prudent to first sort the ranges by their length in descending order. For the above example, merging in the descending order will cut the number of merges to 4, in other words, O(n).
