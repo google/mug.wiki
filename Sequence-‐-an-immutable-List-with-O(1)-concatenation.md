@@ -95,7 +95,7 @@ I slept on this problem for about two days for an idea to come to me: can we use
 
 Tl;dr, Haskell's List is like `LinkedList` except it's immutable. So given a list of `[2, 3]`, you can `cons` the number 1 onto the list to get a new instance of `[1, 2, 3]`. Under the hood it's as simple as creating a new object with the internal `tail` pointer pointing to the old `[2, 3]` list.
 
-If I can do this, each time range split happens, I only need to pay O(1) cost. The resulting object is probably less efficient to access than `ArrayList` or Guava's `ImmutableList` because of all the pointers and indirections. But that's okay. When all the range splits are done, I can perform a final copy into `ImmutableList`, which is O(n).
+If I can do this, each time merging happens, I only need to pay O(1) cost. The resulting object is probably less efficient to access than `ArrayList` or Guava's `ImmutableList` because of all the pointers and indirections. But that's okay. When the whole split-merge process is done, I can perform a final copy into `ImmutableList`, which is O(n).
 
 The only problem? Haskell's `cons` only allows to add one element. While when a range split happens, I have two `List<Contributor>` to concatenate. And I don't want to cons every element from one list, because then I'm getting back to quadratic.
 
