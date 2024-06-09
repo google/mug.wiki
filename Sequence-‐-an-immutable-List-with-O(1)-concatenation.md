@@ -182,7 +182,7 @@ Then we wrap and polish it up in our wrapper class:
   }
 ```
 
-With that, it gives me O(n) time read access to the tree and I can easily collect it into an `ImmutableList`.
+With that, it gives me O(n) time read access to the tree and I can easily `collect()` it into an `ImmutableList`.
 
 In the actual implementation, I also made `Sequence implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API makeup. The meat is all here.
 
