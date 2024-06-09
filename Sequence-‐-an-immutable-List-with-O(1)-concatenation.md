@@ -95,7 +95,7 @@ I slept on this problem for about two days for an idea to come to me: can we use
 
 Tl;dr, Haskell's List is like `LinkedList` except it's immutable. So given a list of `[2, 3]`, you can `cons` the number 1 onto the list to get a new instance of `[1, 2, 3]`. Under the hood it's as simple as creating a new object with the internal `tail` pointer pointing to the old `[2, 3]` list.
 
-If I can do this, each time merging happens, I only need to pay O(1) cost. The resulting object is probably less efficient to access than `ArrayList` or Guava's `ImmutableList` because of all the pointers and indirections. But that's okay. When the whole split-merge process is done, I can perform a final copy into `ImmutableList`, which is O(n).
+If I can do this, each time merging happens, I only need to pay O(1) cost. The resulting object is probably less efficient for random access than `ArrayList` or Guava's `ImmutableList` because of all the pointers and indirections. But that's okay. When the whole split-merge process is done, I can perform a final copy into `ImmutableList`, which is O(n).
 
 The only problem? Haskell's `cons` only allows to add one element, while I have two `List<Contributor>`s to concatenate (I can't cons every element from one list, because then I'm getting back to quadratic).
 
@@ -144,9 +144,9 @@ class Sequence<T> {
 
 It takes a bit of brain gymnastics. But if you sit down and think for a minute, it's actually pretty straight forward.
 
-This solves the O(1) concatenation. And the good thing is that, no matter how deep `concat()` is nested, the result is still just one layer of `Sequence` with a heap-allocated `Tree` object.
+This solves the O(1) concatenation. And the good thing is that, no matter how deep `concat()` is nested, the result is always one layer of `Sequence` with a heap-allocated `Tree` object.
 
-Now we just need to make sure when we access the `Sequence`, we take no more than O(n) time, and constant space from the stack.
+Now we just need to make sure when we access the `Sequence`, we take no more than O(n) time, and constant stack space.
 
 ## Traversing the tree
 
@@ -167,7 +167,7 @@ Using it is pretty simple. First we add a `stream()` method to the `Tree` class:
 
 The [`inOrderFrom()`](https://google.github.io/mug/apidocs/com/google/mu/util/graph/BinaryTreeWalker.html#inOrderFrom(java.lang.Iterable)) method returns a lazy stream, which will take at the worst case O(n) heap space and constant stack space.
 
-Then we wrap it up and polish it in our wrapper class:
+Then we wrap and polish it up in our wrapper class:
 
 ```java {.good}
   /**
@@ -184,7 +184,7 @@ Then we wrap it up and polish it in our wrapper class:
 
 With that, it gives me O(n) time read access to the tree and I can easily collect it into an `ImmutableList`.
 
-In the actual implementation, I also made `Sequence implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API polishing. The meat is all here.
+In the actual implementation, I also made `Sequence implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API makeup. The meat is all here.
 
 ## Still quadratic?
 
@@ -194,11 +194,11 @@ Consider this:
 
 ```
 {
-  [0, 1]: a,
-  [0, 2]: b,
-  [0, 3]: c,
-  [0, 4]: d,
-  [0, 5]: e,
+  [0..1]: a,
+  [0..2]: b,
+  [0..3]: c,
+  [0..4]: d,
+  [0..5]: e,
   ...
 }
 ```
