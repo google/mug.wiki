@@ -128,7 +128,7 @@ Here goes my second layer of indirection that handles the _remove first element 
 ```java
 class Sequence<T> {
   private final T head;
-  private final Tree<T> tail;
+  @Nullable private final Tree<T> tail;
 
   public static <T> Sequence<T> of(T value) {
     return new Sequence<>(value, null);
