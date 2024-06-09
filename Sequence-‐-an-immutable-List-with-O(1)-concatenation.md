@@ -205,7 +205,7 @@ ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
         .mapValues(Sequence::of)
         .collect(toDisjointRanges(Sequence::concat))  // BiStream<Range, Sequence<Mission>>
         .mapValues(
-            seq -> seq.stream()
+            missions -> missions.stream()
                 .flatMap(mission -> mission.agents().stream())
                 .collect(toImmutableSet())
         .collect(ImmutableRangeMap::toImmutableRangeMap);
@@ -221,8 +221,8 @@ ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
     biStream(missions)
         .mapKeys(Mission::timeWindow)
         .collect(toDisjointRanges())  // BiStream<Range, Sequence<Mission>>
-        .mapValues(missions ->
-            missions.stream()
+        .mapValues(
+            missions -> missions.stream()
                .flatMap(mission -> mission.agents().stream())
                .collect(toImmutableSet())))
         .collect(ImmutableRangeMap::toImmutableRangeMap);
@@ -245,8 +245,8 @@ ImmutableRangeMap<LocalDate, ImmutableSetMultimap<Agent, MissionId>> agentsTimel
     biStream(missions)
         .mapKeys(Mission::timeWindow)
         .collect(toDisjointRanges()) // BiStream<Range, Sequence<Mission>>
-        .mapValues(missions ->
-            biStream(missions)
+        .mapValues(
+            missions -> biStream(missions)
                 .flatMapKeys(mission -> mission.agents().stream())
                 .mapValues(Mission::id)
                 .collect(toImmutableSetMultimap())))
