@@ -129,27 +129,27 @@ In human language: if a problem can't be solved with one layer of indirection, a
 Here goes my second layer of indirection that handles the _remove first element from an immutable list_ task:
 
 ```java
-public final class Sequence<T> {
+public final class Chain<T> {
   private final T head;
   @Nullable private final Tree<T> tail;
 
-  public static <T> Sequence<T> of(T value) {
-    return new Sequence<>(value, null);
+  public static <T> Chain<T> of(T value) {
+    return new Chain<>(value, null);
   }
 
-  public static <T> Sequence<T> concat(Sequence<T> left, Sequence<T> right) {
+  public static <T> Chain<T> concat(Chain<T> left, Chain<T> right) {
     T newHead = left.head;
     Tree<T> newTail = new Tree<>(right.head, left.tail, right.tail);
-    return new Sequence<T>(newHead, newTail);
+    return new Chain<T>(newHead, newTail);
   }
 }
 ```
 
 It takes a bit of brain gymnastics. But if you sit down and think for a minute, it's actually pretty straight forward.
 
-This solves the O(1) concatenation. And the good thing is that, no matter how deep `concat()` is nested, the result is always one layer of `Sequence` with a heap-allocated `Tree` object.
+This solves the O(1) concatenation. And the good thing is that, no matter how deep `concat()` is nested, the result is always one layer of `Chain` with a heap-allocated `Tree` object.
 
-Now we just need to make sure when we access the `Sequence`, we take no more than O(n) time, and constant stack space.
+Now we just need to make sure when we access the `Chain`, we take no more than O(n) time, and constant stack space.
 
 ## Converting tree to `List`
 
@@ -174,15 +174,15 @@ private static final class Tree<T> {
 
 The [`inOrderFrom()`](https://google.github.io/mug/apidocs/com/google/mu/util/graph/BinaryTreeWalker.html#inOrderFrom(java.lang.Iterable)) method returns a lazy stream, which will take at the worst case O(n) heap space and constant stack space.
 
-Then we wrap and polish it up in our wrapper `Sequence` class:
+Then we wrap and polish it up in our wrapper `Chain` class:
 
 ```java {.good}
-public final class Sequence<T> {
+public final class Chain<T> {
   ...
 
   /**
    * Returns a <em>lazy</em> stream of the elements in this list.
-   * The returned stream is lazy in that concatenated sequences aren't consumed until the stream
+   * The returned stream is lazy in that concatenated chains aren't consumed until the stream
    * reaches their elements.
    */
   public Stream<T> stream() {
@@ -195,13 +195,13 @@ public final class Sequence<T> {
 
 With that, it gives me O(n) time read access to the tree and I can easily `collect()` it into an `ImmutableList`.
 
-In the actual implementation, I also made `Sequence implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API makeup. The meat is all here.
+In the actual implementation, I also made `Chain implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API makeup. The meat is all here.
 
 A bit of googling shows that people have run into [similar needs](https://www.google.com/search?q=java+merge+lists+in+constant+time&oq=java+merge&gs_lcrp=EgZjaHJvbWUqCAgAEEUYJxg7MggIABBFGCcYOzIMCAEQABhDGIAEGIoFMgwIAhAAGEMYgAQYigUyBwgDEAAYgAQyBggEEEUYPDIGCAUQRRg8MgYIBhBFGDwyBggHEEUYQNIBCDIxNjVqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8) but I didn't find a similar implementation that handles both the O(1) concatenation time and stack overflow concern.
 
 ## Putting it together
 
-So to build the `RangeMap`, we can first wrap each `Mission` in a `Sequence`, let the merge process run, and finally flatten the merged mission sequence:
+So to build the `RangeMap`, we can first wrap each `Mission` in a `Chain`, let the merge process run, and finally flatten the merged mission chain:
 
 ```java
 import static com.google.mu.util.stream.BiStream.biStream;
@@ -210,8 +210,8 @@ import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
 ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
     biStream(missions)
         .mapKeys(Mission::timeWindow)
-        .mapValues(Sequence::of)
-        .collect(toDisjointRanges(Sequence::concat))  // BiStream<Range, Sequence<Mission>>
+        .mapValues(Chain::of)
+        .collect(toDisjointRanges(Chain::concat))  // BiStream<Range, Chain<Mission>>
         .mapValues(
             missions -> missions.stream()
                 .flatMap(mission -> mission.agents().stream())
@@ -219,7 +219,7 @@ ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
         .collect(ImmutableRangeMap::toImmutableRangeMap);
 ```
 
-It still feels a bit verbose having to first wrap each `Mission` in a `Sequence` and finally unwrap them. So I created another [`toDisjointRanges()`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges()) overload to hide some of the implementation details. The above code is then simplified to:
+It still feels a bit verbose having to first wrap each `Mission` in a `Chain` and finally unwrap them. So I created another [`toDisjointRanges()`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges()) overload to hide some of the implementation details. The above code is then simplified to:
 
 ```java {.good}
 import static com.google.mu.util.stream.BiStream.biStream;
@@ -228,7 +228,7 @@ import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
 ImmutableRangeMap<LocalDate, ImmutableSet<Agent>> agentsTimeline =
     biStream(missions)
         .mapKeys(Mission::timeWindow)
-        .collect(toDisjointRanges())  // BiStream<Range, Sequence<Mission>>
+        .collect(toDisjointRanges())  // BiStream<Range, Chain<Mission>>
         .mapValues(
             missions -> missions.stream()
                .flatMap(mission -> mission.agents().stream())
@@ -252,7 +252,7 @@ import static com.google.mu.util.stream.GuavaCollectors.toImmutableSetMultimap;
 ImmutableRangeMap<LocalDate, ImmutableSetMultimap<Agent, MissionId>> agentsTimeline =
     biStream(missions)
         .mapKeys(Mission::timeWindow)
-        .collect(toDisjointRanges()) // BiStream<Range, Sequence<Mission>>
+        .collect(toDisjointRanges()) // BiStream<Range, Chain<Mission>>
         .mapValues(
             missions -> biStream(missions)
                 .flatMapKeys(mission -> mission.agents().stream())
@@ -278,6 +278,6 @@ Consider this:
 }
 ```
 
-When `TreeRangeMap` merges them in the given order, the number of range merges will be `1 + 2 + 3 + 4 + ...` times. There is not much we can do in the `Sequence` class to help because it's managed and triggered by the `TreeRangeMap` class itself. 
+When `TreeRangeMap` merges them in the given order, the number of range merges will be `1 + 2 + 3 + 4 + ...` times. There is not much we can do in the `Chain` class to help because it's managed and triggered by the `TreeRangeMap` class itself. 
 
 To avoid the quadratic merging problem, perhaps it's prudent to first sort the ranges by their length in descending order. For the above example, merging in the descending order will cut the number of merges to 4, in other words, O(n).
