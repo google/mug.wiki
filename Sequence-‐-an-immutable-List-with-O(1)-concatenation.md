@@ -89,7 +89,7 @@ Well, not really. We don't know how many times range split will happen, a `Set` 
 
 The same will happen if for example I use `Iterables.concat()`. The [Stream.concat()](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/stream/Stream.html#concat(java.util.stream.Stream,java.util.stream.Stream)) javadoc discusses this problem.
 
-## `Sequence`
+## Concatenatable `Sequence`
 
 I slept on this problem for about two days for an idea to come to me: can we use something like Haskell's `List`? 
 
@@ -99,11 +99,11 @@ If I can do this, each time range split happens, I only need to pay O(1) cost. T
 
 The only problem? Haskell's `cons` only allows to add one element. While when a range split happens, I have two `List<Contributor>` to concatenate. And I don't want to cons every element from one list, because then I'm getting back to quadratic.
 
-To support `concat(List, List)`, I decided to use a binary tree to represent the List's state:
+To support `concat(foos, bars)`, I decided to use a binary tree to represent the List's state:
 
 ```java
 class Tree<T> {
-  final T value;
+  final T mid;
   final Tree<T> left;
   final Tree<T> right;
 
@@ -111,4 +111,74 @@ class Tree<T> {
 }
 ```
 
+In the list, the elements in `left` show up first, then `mid`, followed the elements in `right` (`null` means empty).
+
+The key trick is to figure out how to concatenate two binary trees into one. Intuitively, I need to find the new "mid point" value, which can be either the `left` tree's last element, or the `right` tree's first element. Say, if I take the `right` tree's first element, then the new tree's `left` remains the old `left`, while the new tree's `right` would need to be the old `right` after removing the first element.
+
+Since the Tree is immutable, how do I *remove*?
+
+Luckily, there's a [law](https://en.wikipedia.org/wiki/Indirection#:~:text=A%20famous%20aphorism%20of%20Butler,for%20%22level%20of%20indirection%22.) in computer science:
+
+> All problems in computer science can be solved by another level of indirection
+
+In human language: if a problem can't be solved with one layer of indirection, add a second layer of indirection. :)
+
+Here goes my second layer of indirection that handles the _remove first element from an immutable list_ task:
+
+```java
+class Sequence<T> {
+  private final T head;
+  private final Tree<T> tail;
+
+  public static <T> Sequence<T> concat(Sequence<T> left, Sequence<T> right) {
+    T newHead = left.head;
+    Tree<T> newTail = new Tree<>(right.head, left.tail, right.tail);
+    return new Sequence<T>(newHead, newTail);
+  }
+}
+```
+
+It takes a bit of brain gymnastics. But if you sit down and think for a minute, it's actually pretty straight forward.
+
+This solves the O(1) concatenation. And the good thing is that, no matter how deep `concat()` is nested, the result is still just one layer of `Sequence` with a heap-allocated `Tree` object.
+
+Now we just need to make sure when we access the `Sequence`, we take no more than O(n) time, and constant space from the stack.
+
+## Traversing the tree
+
+Luckily, we already have [Walker.inBinaryTree()](https://google.github.io/mug/apidocs/com/google/mu/util/graph/Walker.html#inBinaryTree(java.util.function.UnaryOperator,java.util.function.UnaryOperator)) from Mug. It does exactly what we needed:
+
+1. O(n) time in-order traversal.
+2. Constant stack space.
+
+Using it is pretty simple. First we add a `stream()` method to the `Tree` class:
+
+```java {.good}
+  Stream<T> stream() {
+    return Walker.<Tree<T>>inBinaryTree(t -> t.left, t -> t.right)
+        .inOrderFrom(this)
+        .map(t -> t.mid);
+  }
+```
+
+The [`inOrderFrom()`](https://google.github.io/mug/apidocs/com/google/mu/util/graph/BinaryTreeWalker.html#inOrderFrom(java.lang.Iterable)) method returns a lazy stream, which will take at the worst case O(n) heap space and constant stack space.
+
+Then we wrap it up and polish it in our wrapper class:
+
+```java {.good}
+  /**
+   * Returns a <em>lazy</em> stream of the elements in this list.
+   * The returned stream is lazy in that concatenated sequences aren't consumed until the stream
+   * reaches their elements.
+   */
+  public Stream<T> stream() {
+    return tail == null
+        ? Stream.of(head)
+        : Stream.concat(Stream.of(head), tail.stream());
+  }
+```
+
+With that, it gives me O(n) time read access to the tree and I can easily collect it into an `ImmutableList`.
+
+In the actual implementation, I also made `Sequence implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API polishing. The meat is all here.
 
