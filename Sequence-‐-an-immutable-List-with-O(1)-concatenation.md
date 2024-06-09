@@ -130,6 +130,10 @@ class Sequence<T> {
   private final T head;
   private final Tree<T> tail;
 
+  public static <T> Sequence<T> of(T value) {
+    return new Sequence<>(value, null);
+  }
+
   public static <T> Sequence<T> concat(Sequence<T> left, Sequence<T> right) {
     T newHead = left.head;
     Tree<T> newTail = new Tree<>(right.head, left.tail, right.tail);
@@ -182,3 +186,23 @@ With that, it gives me O(n) time read access to the tree and I can easily collec
 
 In the actual implementation, I also made `Sequence implements List` to make it nicer to use, and used lazy initialization to pay the cost only once. But that's just some extra API polishing. The meat is all here.
 
+## Still quadratic?
+
+Before we conclude, there is another gotcha in the [`toDisjointRanges(Collector)`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges(java.util.stream.Collector)) BiCollector that I created on top of all this. That is, even with all that effort, you can still get into quadratic range merging.
+
+Consider this:
+
+```
+{
+  [0, 1]: a,
+  [0, 2]: b,
+  [0, 3]: c,
+  [0, 4]: d,
+  [0, 5]: e,
+  ...
+}
+```
+
+When `TreeRangeMap` merges them in the given order, it'll end up merge ranges for `1 + 2 + 3 + 4 + 5 + ...` times. There is not much we can do in the `Sequence` class to help because it's in the `TreeRangeMap` class itself. 
+
+To avoid the quadratic merging problem, perhaps it's prudent to first sort the ranges by their length in descending order.
