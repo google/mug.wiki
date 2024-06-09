@@ -236,7 +236,6 @@ Assume instead of the `ImmutableRangeMap<LocalDate, Set<Agent>>` which gives no 
 We can change the above code to turn a `Mission` into a stream of mappings from `Agent` to `MissionId` (if you know the `BiStream` API):
 
 ```java {.good}
-import static com.google.mu.util.stream.BiCollectors.flatMapping;
 import static com.google.mu.util.stream.BiStream.biStream;
 import static com.google.mu.util.stream.GuavaCollectors.toDisjointRanges;
 import static com.google.mu.util.stream.GuavaCollectors.toImmutableSetMultimap;
@@ -244,17 +243,14 @@ import static com.google.mu.util.stream.GuavaCollectors.toImmutableSetMultimap;
 ImmutableRangeMap<LocalDate, ImmutableSetMultimap<Agent, MissionId>> agentsTimeline =
     biStream(missions)
         .mapKeys(Mission::timeWindow)
-        .collect(
-            toDisjointRanges(
-                flatMapping(mission ->
-                    // map every agent in this mission to the mission id
-                    biStream(mission.agents()).mapValues(a -> mission.id()),
-                    // flatten the agent -> missionId mappings to a SetMultimap
-                    toImmutableSetMultimap())))
+        .collect(toDisjointRanges(toList())) // BiStream<Range, List<Mission>>
+        .mapValues(missions ->
+            biStream(missions)
+                .flatMapKeys(mission -> mission.agents().stream())
+                .mapValues(Mission::id)
+                .collect(toImmutableSetMultimap())))
         .collect(ImmutableRangeMap::toImmutableRangeMap);
 ```
-
-The `flatMapping()` is a BiCollector-flavored method. It takes a lambda that convert a `Mission` to a `BiStream<Agent, MissionId>`, and then the `BiCollector<Agent, MissionId>` parameter to collect the `Agent -> MissionId` mappings. With the `BiCollector` being `toImmutableSetMultimap()`, the stream of input `Mission`s will be collected into `ImmutableSetMultimap<Agent, MissionId>`.
 
 ## About that quadratic thing
 
