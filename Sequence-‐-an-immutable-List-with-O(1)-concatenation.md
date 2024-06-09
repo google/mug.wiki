@@ -79,7 +79,7 @@ ImmutableRangeMap<LocalDate, ImmutableSet<Contributor>> contributorsTimeline =
         .collect(toImmutableRangeMap((set1, set2) -> Sets.union(set1, set2).immutableCopy()));
 ```
 
-The gotcha is that each time a range is split, the overlapped range will need to merge the two original sets into one, which is `O(n)` where n is the number of contributors from the two overlapping ranges. If we are unlucky, we can get into the situation where a time window is repetitively discovered to overlap with another time window, and we keep copying and copying over again. The time complexity is quadratic.
+The gotcha is that each time merging happens, merging two original sets into one is `O(n)` where n is the number of contributors from the two overlapping ranges. If we are unlucky, we can get into the situation where a time window is repetitively discovered to overlap with another time window, and we keep copying and copying over again. The time complexity is quadratic.
 
 ## Stack overflow
 
