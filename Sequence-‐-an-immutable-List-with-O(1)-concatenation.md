@@ -255,7 +255,7 @@ ImmutableRangeMap<LocalDate, ImmutableSetMultimap<Agent, MissionId>> agentsTimel
 
 ## About that quadratic thing
 
-Before we conclude, there is another gotcha in the [`toDisjointRanges(Collector)`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges(java.util.stream.Collector)) BiCollector that I created on top of all this. That is, even with all that effort, you can still get into quadratic range merging.
+Before we conclude, there is another gotcha for [`toDisjointRanges()`](https://google.github.io/mug/apidocs/com/google/mu/util/stream/GuavaCollectors.html#toDisjointRanges(java.util.stream.Collector)) BiCollector that I created on top of all this. That is, even with all that effort, you can still get into quadratic range merging.
 
 Consider this:
 
