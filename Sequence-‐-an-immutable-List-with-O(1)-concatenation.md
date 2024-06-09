@@ -85,7 +85,7 @@ The gotcha is that each time merging happens, merging two original sets into one
 
 Could I remove the `.immutableCopy()`? `Sets.union()` returns a view that takes constant time so we should be good?
 
-Well, not really. We don't know how many times merging will happen, a `Set` can be unioned, then unioned again for unknown times. In the worst case, we'd create a union-of-union N levels deep. If N is a large number, we'll stack overflow when we try to access the final `SetView`!
+Well, not really. We don't know how many times merging will happen, a `Set` can be unioned, then unioned again for unknown times. In the worst case, we'd create a union-of-union-of-union N levels deep. If N is a large number, we'll stack overflow when we try to access the final `SetView`!
 
 The same will happen if for example I use `Iterables.concat()`. The [Stream.concat()](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/stream/Stream.html#concat(java.util.stream.Stream,java.util.stream.Stream)) javadoc discusses this problem.
 
