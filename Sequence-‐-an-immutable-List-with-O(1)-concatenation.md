@@ -89,7 +89,7 @@ Well, not really. We don't know how many times merging will happen, a `Set` can 
 
 The same will happen if for example I use `Iterables.concat()`. The [Stream.concat()](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/stream/Stream.html#concat(java.util.stream.Stream,java.util.stream.Stream)) javadoc discusses this problem.
 
-## `List` as an immutable _tree_
+## Put it in a _tree_
 
 I slept on this problem for about two days for an idea to come to me: can we use something like Haskell's `List`? 
 
