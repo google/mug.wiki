@@ -201,7 +201,7 @@ A bit of googling shows that people have run into [similar needs](https://www.go
 
 ## Putting it together
 
-So to build the `RangeMap`, we can first wrap each `Mission` in a `Sequence`, let the merge process run, and finally flatten the merged mission sets:
+So to build the `RangeMap`, we can first wrap each `Mission` in a `Sequence`, let the merge process run, and finally flatten the merged mission sequence:
 
 ```java
 import static com.google.mu.util.stream.BiStream.biStream;
