@@ -43,7 +43,7 @@ Voila, done, right?
 
 But no, my colleague pointed out that `toImmutableRangeMap()` does _not_ allow overlapping ranges. It wants all input time windows to be disjoint.
 
-## `RangeMap` is your friend
+## Guava `RangeMap` is your friend
 
 Luckily, `TreeRangeMap` has a [merge()](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/TreeRangeMap.html#merge(com.google.common.collect.Range,V,java.util.function.BiFunction)) method that already does the heavylifting: finds overlapping and splits the ranges, and then merge the values mapped to the overlapping subrange. 
 
