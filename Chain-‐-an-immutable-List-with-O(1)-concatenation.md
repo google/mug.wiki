@@ -70,7 +70,7 @@ Anyhoo, here goes the interesting part: how do I merge the `Set<Agent>`?
 
 ## Quadratic runtime
 
-I could merge two `Set`s naively:
+I could use Guava's `Sets.union()`:
 
 ```java
 import com.google.common.collect.Sets;
