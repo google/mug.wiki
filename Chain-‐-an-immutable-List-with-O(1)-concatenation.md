@@ -118,7 +118,7 @@ In the list, the elements in `left` show up first, followed by `mid`, then follo
 
 The key trick is to figure out how to concatenate two binary trees into one. Intuitively, I need to find the new "mid point" value, which can be either the `left` tree's last element, or the `right` tree's first element. Say, if I take the `right` tree's first element, then the new tree's `left` remains the old `left`, while the new tree's `right` would need to be the old `right` after **removing the first element**.
 
-Since the Tree is immutable, how do I *remove*?
+Since the Tree is immutable, how do I *remove*? And in a binary tree, finding the first element takes up to O(n) time (it's not balanced tree).
 
 It turns out there's a [law](https://en.wikipedia.org/wiki/Indirection#:~:text=A%20famous%20aphorism%20of%20Butler,for%20%22level%20of%20indirection%22.) in computer science:
 
