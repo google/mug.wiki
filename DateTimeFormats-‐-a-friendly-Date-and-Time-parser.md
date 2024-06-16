@@ -36,7 +36,7 @@ And golang only supports a limited number of formatting options. Java `DateTimeF
 
 Can we do better?
 
-But do we need to? My goal is to solve an everyday problem where the datetime strings are clear to human eyes. If in rare cases I run into this exotice cases, I deserve spending the time to find the right format.
+That's a tough challenge. But do we need to? My goal is to solve an everyday problem where the datetime strings are clear to human eyes. If in rare cases I run into this exotice cases, I deserve spending the time to find the right format.
 
 So ignore the exotic formats and the formats with localization. Let's just focus on common occurrences like `2024-01-20 12:30pm -08:00`, `Tue, 2021/10/30T08:12:30.000 America/Los_Angeles`.
 
