@@ -50,7 +50,7 @@ That's a very legit concern and we shouldn't try to parse by ourselves. So this 
 
 1. Infer the `DateTimeFormatter` that can be used to parse the datetime string.
 2. Be honest and strict. If something we can't infer, just fail.
-3. We don't blindly trust our inferred DateTimeFormatter. Instead, we shall use the inferred formatter to do a roundtrip parse-then-format. Only if we can successfully roundtrip to the same input string will we say that the format is correct.
+3. We don't blindly trust our inferred DateTimeFormatter. Instead, we shall use the inferred formatter to do a roundtrip parse-then-format. Only if we can successfully roundtrip to the same input string will we say that the inference succeeded.
 
 
 
