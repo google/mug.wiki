@@ -286,7 +286,7 @@ void showAllAssets(String userId) {
 }
 ```
 
-But we can do better! Let's wrap it up as a lazy `Stream<Asset>` so that the callers can have the liberty to consume any number of assets and short circuit when needed.
+But we can do better! Let's wrap it up as a lazy `Stream<Asset>`. It gives callers flexibility. For example they can consume any number of assets and stop when needed without over-fetching pages unnecessarily.
 
 ```java
 Stream<Asset> listAssets(String userId) {
