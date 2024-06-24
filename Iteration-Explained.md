@@ -280,7 +280,7 @@ void showAllAssets(String userId) {
       System.out.println(asset);
     }
     if (response.getNextPageToken().isEmpty()) {
-      return;
+      return;  // no more pages
     }
     request.setPageToken(response.getNextPageToken());
   }
