@@ -250,6 +250,8 @@ public Stream<T> iterate() {
 
 And with that, our little generic recursive stream generator is complete.
 
+## Use it for real
+
 Before we call it the day, let's see if we can use it to solve a more realistic problem. 
 
 Say, you are calling a `ListAssets` API that supports pagination. Request and response definitions are:
