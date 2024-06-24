@@ -291,7 +291,7 @@ But we can do better! Let's wrap it up as a lazy `Stream<Asset>` to give callers
 
 ```java
 Stream<Asset> listAssets(String userId) {
-  class Pagination extends Iteration<ListAssetResponse> {
+  class Pagination extends Iteration<ListAssetsResponse> {
     Pagination startFrom(String pageToken) {
       var response = assetsApi.listAssets(
           ListAssetsRequest.newBuilder()
