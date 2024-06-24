@@ -22,6 +22,15 @@ void traverseInOrder(Tree tree) {
 }
 ```
 
+```java
+void fibonacci(int a, int b) {
+  System.out.println(a);
+  fibonacci(b, a + b);
+}
+
+fibonacci(0, 1);
+```
+
 Except the hardcoding of `System.out.println()`, and never mind the stack overflow caused by the infinite recursion, at least it's easy, right?
 
 Why can't we have some meat - scratch that - why can't we keep the simplicity and just fix the hardcoding and the stack overflow?
