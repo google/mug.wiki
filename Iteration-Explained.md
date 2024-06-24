@@ -199,7 +199,6 @@ public class Iteration<T> {
     inbox.push(element);
   }
 
-
   public final void yield(Continuation continuation) {
     inbox.push(continuation);
   }
