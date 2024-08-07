@@ -30,7 +30,7 @@ int version = new StringFormat("{...},CrOS,{...}|{hardward}|{version}")
 * `{...}` is a wildcard placeholder _not captured_ by the lambda.
 * All other characters (`,` `|`) are literal.
 
-The code is intuitive to read. And `StringFormat` does *zero* backtracking.
+The code is intuitive to read. And `StringFormat` does **no backtracking**.
 
 ## More Examples
 
