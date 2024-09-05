@@ -11,11 +11,11 @@ It makes sense to do these IO-bound operations concurrently. [JEP 453](https://o
 For example if you need to concurrently read from db, and invoke a rpc to fetch some data:
 
 ```java {.good}
-private static final StructuredConcurrency fanout = new StructuredConcurrency();
+import static com.google.mu.util.concurrent.Fanout.concurrently;
 
 ...
 Result calculateBilling() throws InterruptedException {
-  return fanout.concurrently(
+  return concurrently(
       () -> readJobTimelineFromDb(...),
       () -> callServiceForLatestAccountInfo(...),
       (timeline, accountInfo) -> ...);
@@ -33,4 +33,6 @@ What you get:
 * If any of the concurrent operations fails, the other concurrent operation(s) are canceled, and the exception is propagated to the main thread so you can catch and handle it.
 * If the main thread is interrupted while waiting for the concurrent operations, the currently ongoing concurrent operations will be canceled.
 
-If your organization uses a customized `ExecutorService` (for example to apply global thread naming conventions, or to apply other executor decorators), you can explicitly pass it to `StructuredConcurrency` as in `new StructuredConcurrency(executor)`. It's still a good idea to use an executor based on virtual threads (by using `Thread.ofVirtual()`) to avoid blocking platform threads.
+By default, the library uses `Executors.newVirtualThreadPerTaskExecutor()` to run the concurrent tasks in virtual threads. But sometimes your org may want to enforce extra context propagation, monitoring or profiling that require a special `Executor`. For these cases, you can create a subclass of `StructuredConcurrencyExecutorPlugin` and implement the `createExecutor()` method. Then put the class name in the `META-INF/services/com.google.mu.util.concurrent.StructuredConcurrencyExecutorPlugin` file for it to be accessible through `java.util.ServiceLoader`.
+
+Optionally you can use Google [`@AutoService`](http://github.com/google/auto/tree/main/service) to automate the `META-INF` part.
