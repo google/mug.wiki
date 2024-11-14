@@ -243,3 +243,25 @@ SafeSql.of(
     /* email */ "me@whatever.com", address)
 ```
 
+
+## Convenient JDBC Wrapper
+
+Besides dynamically building the SQL, the `SafeSql` API is a more convenient wrapper. For example, if you are trying to select the user ids, you can use the `query()` convenience method to return a list:
+
+```java {.good}
+SafeSql sql = SafeSql.of("SELECT id FROM Users WHERE name LIKE '%{name}%'", name);
+try {Connection connection = DriverManager.getConnection(...)) {
+  List<Long> userIds = sql.query(connection, row -> row.getLong("id"));
+}
+```
+
+Or if you are trying to insert some rows, you can use the `update()` method:
+
+```java {.good}
+SafeSql sql = SafeSql.of("INSERT INTO Users(id, name) VALUES ({id}, '{name}')", id, name);
+try {Connection connection = DriverManager.getConnection(...)) {
+  sql.update(connection);
+}
+```
+
+
