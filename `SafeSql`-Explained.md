@@ -1,0 +1,90 @@
+## Safe? Isn't `PreparedStatement` already safe from injection?
+
+Yes (at least mostly, we'll get to where it's not entirely safe). 
+
+If you always write the SQL with literal string, and only parameterize the values, like for `WHERE name = ?`, or `time BETWEEN ? and ?`, then you are almost always safe. For example:
+
+```java
+try (PreparedStatement statment =
+    connection.prepareStatement("SELECT name FROM Users WHERE id = ?")) {
+  statement.setLong(1, id);
+  try (ResultSet resultSet = statement.executeQuery()) {
+    while (resultSet.next()) {
+      String name = resultSet.getString("name");
+      ...
+    }
+  }
+}
+```
+
+## When would I _not_ use literal SQL strings?
+
+If you have a list of ids to query, you can't just pass the list as a `PreparedStatement`, see https://stackoverflow.com/questions/3107044/preparedstatement-with-list-of-parameters-in-a-in-clause.
+
+You can still try to be safe by adding one `?` character for each list element. But here starts the slippery slope: at some point someone can make a mistake and start building the string directly, because it's so much easier to just do this:
+
+```java {.bad}
+String query =
+    "SELECT name FROM Users WHERE id IN " + ids.collect(joining(", ", "(", ")");
+```
+
+Or, say you have a `UserCriteria` class with a bunch of optional criteria that respresents the application input:
+
+```java
+class UserCriteria {
+  Optional<String> firstName();
+  Optional<String> lastName();
+  Optional<String> address();
+  Optional<String> email();
+}
+```
+
+And you want to generate the query that selects from the `User` table based on any combination of these criteria. That is, if `address` is specified, then `address = ?`; if `email` is specified, then `email = ?` etc.
+
+This is also beyond what `PreparedStatement` can provide. You'll be forced to create the query with a dynamic string.
+
+One last example is in SQL Server, you may want to use the `TOP n` operator to limit the page size, but unfortunately the SQL Server JDBC driver doesn't support `TOP ?`.
+
+None of these can't be done safely. Heck, if you are always careful, you can always avoid injection. But who never makes mistakes?
+
+In a large team, a large company with large code base, you are only responsible for one piece of the code base. How do you know that for example the `UserCriteria` object you received from the caller didn't go through some unsafe dynamic SQL construction?
+
+## So how does `SafeSql` make it safe?
+
+Tnere is no rocket science. Any software can be safe by doing the simplest thing with the most basic functionality, like `printf("hello world")`. An offline USB drive holds the data safer than a server on the internet with the most expensive security software.
+
+But of course being uselessly safe is useless. `SafeSql` uses the Java type system and a bit of ErrorProne compile-time plugin to help with dynamic SQL.
+
+The basis of all is the ErrorProne `@CompileTimeConstant` annotation. It requires that you can't just use any `String` as the SQL. It has to be a compile-time constant. That is, `SafeSql.of("SELECT 1")` compiles, but `SafeSql.of(userProvideString)` does not.
+
+On top of that, it uses a templating syntax to allow subqueries to be embedded in, for example:
+
+```java
+SafeSql subquery = SafeSql.of("SELECT 1");
+SafeSql query = SafeSql.of("SELECT * FROM ({subquery})", subquery);
+```
+will translate to:
+
+```sql
+SELECT * FROM (SELECT 1)
+```
+
+What happens if you pass in non-subquery, like a `String`?
+
+```java
+String userName = ...;
+SafeSql query = SafeSql.of("SELECT * FROM Users WHERE name = {name}", userName);
+```
+
+If it isn't itself a `SafeSql`, it's considered a parameter, and `SafeSql` uses the `PreparedStatement` and translates it to the `?` placeholder:
+
+```sql
+SELECT * FROM Users WHERE name = ?
+```
+
+And then when you call `query()` or `prepareStatement()` on the `SafeSql` object, it will call:
+
+```java
+preparedStatement.setObject(1, userName);
+```
+
