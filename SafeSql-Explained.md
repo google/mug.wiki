@@ -113,11 +113,11 @@ The backticks in the query template tells `SafeSql` that the placeholder value i
 
 Now assume the `Users` table have many columns, some of which are pretty large (say, "biography" column).
 
-Your application needs to read the table at different places, but to read different properties of the users.
+Your application needs to read the table at different places, but to read different fields of the users.
 
 You can use `SELECT *`. But you are trying to optimize the application and would really want to read only the columns you need.
 
-This would require to also parameter the query by column names, so that you can call `usersQuery(tableName, BASIC_COLUMNS)`, `usersQuery(tableName, BIO_COLUMNS)` etc.
+This would require to also parameterize the query by column names, so that you can call `usersQuery(tableName, BASIC_COLUMNS)`, `usersQuery(tableName, BIO_COLUMNS)` etc.
 
 Similarly, you can use backticks to quote the `{columns}` placeholder:
 
@@ -221,7 +221,7 @@ SafeSql sql = SafeSql.of(
     clauses.stream().collect(SafeSql.and());
 ```
 
-## Apple to apple
+## Apple to Apple
 
 The `SafeSql.of()` method accepts an varargs for all the placeholders in the SQL template. Sometimes the SQL can be quite complex with many placeholders. 
 
