@@ -88,3 +88,11 @@ And then when you call `query()` or `prepareStatement()` on the `SafeSql` object
 preparedStatement.setObject(1, userName);
 ```
 
+## Parameter by identifiers
+
+Sometimes you may need to parameterize by column names. For example you have a complex query that reads the `Users` table. At different places you will use the query to read rows but these places need to use different column values.
+
+You can use `SELECT *`. But you are trying to optimize the application and would really want to read only the columns you need (imagine some columns are large).
+
+
+
