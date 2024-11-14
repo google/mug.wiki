@@ -90,9 +90,52 @@ preparedStatement.setObject(1, userName);
 
 ## Parameter by identifiers
 
-Sometimes you may need to parameterize by column names. For example you have a complex query that reads the `Users` table. At different places you will use the query to read rows but these places need to use different column values.
+Sometimes you may need to parameterize by table name. Say, you have a `BetterUsers` table with some experimental indexing that you want to gradually roll out, so you can't just change the application to all the sudden switch to the new table.
 
-You can use `SELECT *`. But you are trying to optimize the application and would really want to read only the columns you need (imagine some columns are large).
+Instead, you have a feature flag to control about x% of requests to hit both the new table and the old table (for AvB darklaunch purpose), while the majority traffic still hit the old table. The new table have backward compatible schema so that your existing queries work on both tables (but with different table name).
 
+How do you go about that? `PreparedStatement` doesn't support parameterizing by table names. And you can't just use `SafeQuery.of(featureFlag.getUsersTableName())` because it's not a compile-time constant and will fail to compile.
+
+Using `SafeSql`, you can parameterize the table name by backtick-quoting the placeholder for the table name:
+
+```java {.good}
+SafeSql usersQuery(String usersTableName, String userName) {
+  return SafeSql.of(
+      "SELECT * FROM `{users_table}` WHERE name = {name}",
+      usersTablename, userName);
+}
+
+SafeSql usersQuery = usersQuery(featureFlag.getUsersTableName());
+```
+
+The backticks in the query template tells `SafeSql` that the placeholder value is meant to be an identifier so it will check that the string contains only valid identifier characters (when backtick-quoted). That is, no backtick characters, no backslashes, no ISO control characters etc.
+
+
+Now assume the `Users` table have many columns, some of which are pretty large (say, "biography" column).
+
+Your application needs to read the table at different places, but to read different properties of the users.
+
+You can use `SELECT *`. But you are trying to optimize the application and would really want to read only the columns you need.
+
+This would require to also parameter the query by column names, so that you can call `usersQuery(tableName, BASIC_COLUMNS)`, `usersQuery(tableName, BIO_COLUMNS)` etc.
+
+Similarly, you can use backticks to quote the `{columns}` placeholder:
+
+
+```java {.good}
+SafeSql usersQuery(String usersTableName, List<String> columns, String userName) {
+  return SafeSql.of(
+      "SELECT `{columns}` FROM `{users_table}` WHERE name = {name}",
+      usersTablename, userName);
+}
+```
+
+If the `columns` list contains `[age, name, bio]`, then the SQL will look like:
+
+```sql
+SELECT `age`, `name`, `bio` FROM ...
+```
+
+That is, all the identifiers in the list will be backtick quoted and then joined by `, `.
 
 
