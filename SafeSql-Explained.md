@@ -88,7 +88,7 @@ And then when you call `query()` or `prepareStatement()` on the `SafeSql` object
 preparedStatement.setObject(1, userName);
 ```
 
-## Parameter by identifiers
+## Parameterize by identifiers
 
 Sometimes you may need to parameterize by table name. Say, you have a `BetterUsers` table with some experimental indexing that you want to gradually roll out, so you can't just change the application to all the sudden switch to the new table.
 
@@ -137,5 +137,46 @@ SELECT `age`, `name`, `bio` FROM ...
 ```
 
 That is, all the identifiers in the list will be backtick quoted and then joined by `, `.
+
+
+## To support the `LIKE` operator
+
+At the beginning I said using `PreparedStatement` is "mostly" safe from injection. What I meant is if you don't use the `LIKE` operator with a parameter. 
+
+Consider the following most native `PreparedStatement` example:
+
+```java {.bad}
+String searchBy = ...
+try (PreparedStatement stmt =
+    connection.prepareStatement("SELECT * FROM Users WHERE bio LIKE '%?%'")) {
+  stmt.setString(1, searchBy);
+}
+```
+
+It won't work, because the JDBC driver will treat the quoted percent sign `%` as a literal character. And then the `setString()` call will fail.
+
+After seeing the failure, you may then correctly realize that the percent sign has to be passed through the `setString()` call:
+
+```java {.bad}
+String searchBy = ...
+try (PreparedStatement stmt =
+    connection.prepareStatement("SELECT * FROM Users WHERE bio LIKE ?")) {
+  stmt.setString(1, "%" + searchBy + "%");
+}
+```
+
+Unfortunately that subjects you to a type of injection: what if the `searchBy` string is `100%`? You may think you are search for "100 percent" but what really happens is that it looks for all strings with 100 in it, such as `100000`.
+
+Or perhaps the string itself includes the backslash character.
+
+It's unlikely any of this will cause disastrous security risk. But nonetheless it's not the expected behavior.
+
+Using `SafeSql`, the most intutive code does the right thing:
+
+```java {.good}
+SafeSql.of("SELECT * FROM Users WHERE bio LIKE '%{search_by}%'", searchBy)
+```
+
+It translates to the correct `PreparedStatement` call, with special characters in `searchBy` properly escaped.
 
 
