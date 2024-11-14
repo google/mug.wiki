@@ -281,6 +281,8 @@ try {Connection connection = DriverManager.getConnection(...)) {
 
 Every time `with(id, name)` is called, it reuses the same `PreparedStatement` and just resets the parameters.
 
+The same compile-time check is there to make sure the varargs to the `with()` method are in the right order.
+
 Similarly, consider using the [`prepareToQuery()`](https://google.github.io/mug/apidocs/com/google/mu/safesql/SafeSql.html#prepareToQuery(java.sql.Connection,java.lang.String,com.google.mu.safesql.SqlFunction)) convenience method to reuse the same `PreparedStatement` for multiple query executions.
 
 
