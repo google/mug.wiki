@@ -180,3 +180,66 @@ SafeSql.of("SELECT * FROM Users WHERE bio LIKE '%{search_by}%'", searchBy)
 It translates to the correct `PreparedStatement` call, with special characters in `searchBy` properly escaped.
 
 
+## Preventing Programming Error
+
+Usually, "SQL Injection" refers to using unsafe string received from the user that could unexpectedly change the semantics of your SQL string.
+
+This is not the only type of errors though. Imagine if you have a list of comparison expressions and you want to use all of them in the `WHERE` clause, you may be tempted to do:
+
+```java {.bad}
+List<String> clauses = ...;
+String sql = "SELECT * FROM Users WHERE " + clauses.stream().collect(joining(" AND "));
+```
+
+So if `clauses` is `["name = 'Emma'", "age < 20"]`, you'll get:
+
+```sql
+SELECT * FROM Users WHERE name = 'Emma' AND age < 20
+```
+
+Right? (sure, let's ignore the SQL injection risk for now)
+
+No. If the list happens to be empty, you'll get an invalid SQL with `WHERE` but nothing after it.
+
+That's not the worst: you'll get an error at least.
+
+What if one of the `clauses` is `"name = 'Emma' OR name = 'Jim'"`? The SQL will become:
+
+```sql
+SELECT * FROM Users WHERE name = 'Emma' OR name = 'Jim' AND age < 20
+```
+
+The operator `AND` binds more tightly than `OR`, so the result SQL is actually looking for either `Emma` or `Jim` who is under 20. This is not someone trying to attack you. Just that you shot youself in the foot with complex dynamic SQL.
+
+`SafeSql` provides built-in `and()` and `or()` methods that handles this by adding necessary parenthesis so the code will do what it looks like it does:
+
+
+```java {.good}
+List<SafeSql> clauses = ...;
+SafeSql sql = SafeSql.of(
+    "SELECT * FROM Users WHERE {clauses}",
+    clauses.stream().collect(SafeSql.and());
+```
+
+## Apple to apple
+
+The `SafeSql.of()` method accepts an varargs for all the placeholders in the SQL template. Sometimes the SQL can be quite complex with many placeholders. 
+
+It would have been easy to make mistake and either not pass in the correct number of parameters, or pass them in the wrong order, which may cause all kinds of problems.
+
+`SafeSql` guards against such human error by checking at compile-time that your parameters must match the placeholders by name. So for example  the following code won't compile because it's passed the two parameters in the wrong order:
+
+```java
+SafeSql.of("SELECT * FROM Users WHERE email = {email} OR address = {address}", address, email)
+```
+
+This check is relatively flexible. So for example you can use `user.getId()` to match `{user_id}`, or `{user}` or `{id}`.
+
+Sometimes if any placeholder name and the parameter can't be made match, you can always use an inline comment to tell the compile-time check (and code readers) that "it's indeed that". Like:
+
+```java
+SafeSql.of(
+    "SELECT * FROM Users WHERE email = {email} OR address = {address}",
+    /* email */ "me@whatever.com", address)
+```
+
