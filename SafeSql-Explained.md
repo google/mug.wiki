@@ -76,7 +76,7 @@ String userName = ...;
 SafeSql query = SafeSql.of("SELECT * FROM Users WHERE name = {name}", userName);
 ```
 
-If it isn't itself a `SafeSql`, it's considered a parameter, and `SafeSql` uses the `PreparedStatement` and translates it to the `?` placeholder:
+If it isn't itself a `SafeSql`, it's considered a parameter, and `SafeSql` translates it to the `?` placeholder:
 
 ```sql
 SELECT * FROM Users WHERE name = ?
