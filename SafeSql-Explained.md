@@ -264,4 +264,23 @@ try {Connection connection = DriverManager.getConnection(...)) {
 }
 ```
 
+What if you want to insert multiple rows? You can certainly create a new `SafeSql` object each time and then call `update()`, which will create a new `PreparedStatement` each time.
+
+But in JDBC it's usually more efficient to reuse the same `PreparedStatement` object. This can be achived by using the `prepareToUpdate()` method:
+
+```java {.good}
+try {Connection connection = DriverManager.getConnection(...)) {
+  var insertUser = SafeSql.prepareToUpdate("INSERT INTO Users(id, name) VALUES ({id}, '{name}')");
+  for (...) {
+    long id = ...;
+    String name = ...;
+    insertUser.with(id, name);
+  }
+}
+```
+
+Every time `with(id, name)` is called, it reuses the same `PreparedStatement` and just resets the parameters.
+
+Similarly, consider using the [`prepareToQuery()`](https://google.github.io/mug/apidocs/com/google/mu/safesql/SafeSql.html#prepareToQuery(java.sql.Connection,java.lang.String,com.google.mu.safesql.SqlFunction)) convenience method to reuse the same `PreparedStatement` for multiple query executions.
+
 
