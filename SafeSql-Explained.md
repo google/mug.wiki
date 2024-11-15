@@ -88,6 +88,21 @@ And then when you call `query()` or `prepareStatement()` on the `SafeSql` object
 preparedStatement.setObject(1, userName);
 ```
 
+## To support `IN` operator
+
+Just write the most intuitive template:
+
+```java {.good}
+SafeSql query = SafeSql.of("SELECT name FROM Users WHERE id IN ({ids})", ids);
+```
+
+If the `ids` list has 3 elements, it will translate to:
+
+```sql
+SELECT name FROM Users WHERE id IN (?, ?, ?)
+```
+
+
 ## Parameterize by identifiers
 
 Sometimes you may need to parameterize by table name. Say, you have a `BetterUsers` table with some experimental indexing that you want to gradually roll out, so you can't just change the application to all the sudden switch to the new table.
