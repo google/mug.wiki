@@ -31,7 +31,7 @@ But the power comes with the **manipulation** once a pattern of substring is fou
 * extract all (occurrences) - `between("{", "}").repeatedly().from(snippet)`
 * remove all - `between("/*", "*/").repeatedly().removeAllFrom(code)`
 * replace all - `snappingInOrder("{", "}").repeatedly().replaceAllFrom(template, placeholder -> ...)`
-* split around all - `List<String> items = first(',').repeatedly().split(text).collect(toList())`
+* split around all - `List<String> items = all(',').split(text).collect(toList())`
 * and more...
 
 ## Show and Tell
@@ -319,7 +319,7 @@ Optional<UserWithDomain> userId =
 Both `Substring.Pattern` and Guava Splitter support splitting strings. `Substring.Pattern` doesn't have methods like `limit()`, `omitEmptyResults()` because in Java 8, they are already provided by `Stream`, for example:
 
 ```java
-first(',').repeatedly()
+all(',')
     .split(input)
     .filter(m -> m.length() > 0)
     .limit(10);  // First 10 non-empty
@@ -339,7 +339,7 @@ Lastly, `repeatedly().split()` and `repeatedly().splitThenTrim()` return `Stream
 
 ```java
 List<String> names =
-    first(',').repeatedly()
+    all(',')  // shorthand for first(',').repeatedly()
         .splitThenTrim("name=foo,age=10,name=bar,location=SFO")
         .filter(prefix("name=")::isIn)
         .map(Match::toString)
@@ -370,9 +370,8 @@ For example:
 ```java {.no-copy}
 import static com.google.mu.util.stream.GuavaCollectors.toImmutableSetMultimap;
 
-Substring.RepeatingPattern delimiter = first(',').repeatedly();
 ImmutableSetMultimap<String, String> multimap =
-    delimiter
+    Substring.all(',')
         .split("k1=v1,k2=v2,k2=v3")  // => ["k1=v1", "k2=v2", "k2=v3"]
         .collect(
             toImmutableSetMultimap(
