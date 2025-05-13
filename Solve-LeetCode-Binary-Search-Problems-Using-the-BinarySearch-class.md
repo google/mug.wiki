@@ -6,7 +6,7 @@ Binary search is a classic algorithm—but writing it correctly is surprisingly 
 - Edge cases are messy  
 - Loop termination and insertion logic are easy to get wrong (**infinite loop!**)
 
-This post shows how to solve **three representative LeetCode problems** using the expressive and safe abstraction `BinarySearch.Table`. With it, you can write binary search declaratively—with no manual loop logic, and no risk of infinite loops.
+This post shows how to solve **three representative LeetCode problems** using the safe and declarativce `BinarySearch` class — with no manual loop logic, and no risk of infinite loops.
 
 ---
 
