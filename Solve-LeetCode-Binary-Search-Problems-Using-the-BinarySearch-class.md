@@ -10,7 +10,7 @@ This post shows how to solve **three representative LeetCode problems** using th
 
 ---
 
-## 🔍 Understanding [`insertionPointFor(...)`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.Table.html#insertionPointFor(K)) and How It Works
+## 🔍 Understanding [`insertionPointFor(...)`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.Table.html#insertionPointFor(K)) and How It Works (there are simpler methods like `find()` and `rangeOf()` for everyday use, but LeetCode problems are more complex)
 
 At the core of `BinarySearch.Table` is this method:
 
