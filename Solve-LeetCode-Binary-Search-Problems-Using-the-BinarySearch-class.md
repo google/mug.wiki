@@ -2,9 +2,10 @@
 
 Binary search is a classic algorithm—but writing it correctly is surprisingly hard:
 
-- Off-by-one errors are common  
+- Off-by-one errors are common
 - Edge cases are messy  
 - Loop termination and insertion logic are easy to get wrong (**infinite loop!**)
+- Be careful with overflow
 
 This post shows how to solve **three representative LeetCode problems** using the safe and declarative `BinarySearch` class — with no manual loop logic, and no risk of infinite loops.
 
