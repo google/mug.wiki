@@ -163,7 +163,7 @@ Each `BinarySearch.Table` variant should match the nature of the problem:
 
 ## Final Thoughts
 
-Mastering the thinking model of binary search is absolutely worthwhile.
+Mastering the **thinking model of binary search** is absolutely worthwhile.
 The ability to structure a search around monotonicity and directional reasoning
 is a form of higher-order abstraction that's fun and useful.
 
