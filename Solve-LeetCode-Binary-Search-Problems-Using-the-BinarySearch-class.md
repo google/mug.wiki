@@ -79,7 +79,9 @@ No need to return `0` in this style—you only care about direction, not equalit
 ```java
 int minSpeed(List<Integer> piles, int h) {
   return BinarySearch.forInts(Range.closed(1, max(piles)))
+      // if Koko can finish, eat slower, else eat faster
       .insertionPointFor((lo, speed, hi) -> canFinish(piles, speed, h) ? -1 : 1)
+      // the lowest speed for canFinish(piles, speed, h) to hold
       .floor();
 }
 
@@ -92,8 +94,6 @@ boolean canFinish(List<Integer> piles, int speed, int h) {
 }
 ```
 
-We use `.floor()` to find the **maximum speed that still works**.
-
 ---
 
 ## 🧮 Example 2: 69. Integer Square Root
@@ -103,7 +103,9 @@ We use `.floor()` to find the **maximum speed that still works**.
 ```java
 int mySqrt(int x) {
   return BinarySearch.forInts(Range.closed(0, x))
+      // if square is larger, try smaller sqrt
       .insertionPointFor((lo, mid, hi) -> Long.compare(x, (long) mid * mid))
+      // the smallest number x such that x >= n*n
       .floor();
 }
 ```
@@ -121,7 +123,9 @@ int splitArray(int[] nums, int k) {
   int total = Arrays.stream(nums).sum();
   int max = Arrays.stream(nums).max().getAsInt();
   return BinarySearch.forInts(Range.closed(max, total))
+      // if canSplit, try smaller sum, else try larger sum
       .insertionPointFor((lo, maxSum, hi) -> canSplit(nums, maxSum, k) ? -1 : 1)
+      // the largest sum for canSplit(nums, sum, k) to hold
       .ceiling();
 }
 
