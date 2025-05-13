@@ -158,7 +158,7 @@ Each `BinarySearch.Table` variant should match the nature of the problem:
 
 ### Notes:
 - `forInts()` when the domain is naturally integer-bounded. There are also `forLongs()` and `forDoubles()`.
-- [`forDoubles()`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.html#forDoubles()) can be used to search the entire double value space, with guaranteed up to 64 rounds of invocation. Your usual `low + (high - low) / 2` won't work for doubles.
+- [`forDoubles()`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.html#forDoubles()) can be used to search the entire double value space. IEEE 754 guarantees convergence within 64 iterations without needing an epsilon.
 - For more LeetCode binary search solutions, see [`LeetCodeTest`](https://github.com/google/mug/blob/master/mug-guava/src/test/java/com/google/mu/collect/LeetCodeTest.java).
 
 ---
