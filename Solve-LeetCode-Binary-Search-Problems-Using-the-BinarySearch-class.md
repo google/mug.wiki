@@ -153,8 +153,7 @@ Each `BinarySearch.Table` variant should match the nature of the problem:
 | Split Array Largest Sum       | `forInts`   | `canSplit(maxSum) ? -1 : 1`                  | `.ceiling()` | Find the smallest feasible max sum  |
 
 ### Notes:
-- Prefer `forInts` when the domain is naturally integer-bounded.
-- Use `Long.compare(...)` only when intermediate values may overflow `int`.
+- `forInts()` when the domain is naturally integer-bounded. There are also `forLongs()` and `forDoubles()`.
 - `.floor()` means “last value satisfying the condition”; `.ceiling()` means “first value satisfying the condition”.
 - For more LeetCode binary search solutions, see [`LeetCodeTest`](https://github.com/google/mug/blob/master/mug-guava/src/test/java/com/google/mu/collect/LeetCodeTest.java).
 
