@@ -156,5 +156,6 @@ Each `BinarySearch.Table` variant should match the nature of the problem:
 - Prefer `forInts` when the domain is naturally integer-bounded.
 - Use `Long.compare(...)` only when intermediate values may overflow `int`.
 - `.floor()` means “last value satisfying the condition”; `.ceiling()` means “first value satisfying the condition”.
+- For more LeetCode binary search solutions, see [`LeetCodeTest`](https://github.com/google/mug/blob/master/mug-guava/src/test/java/com/google/mu/collect/LeetCodeTest.java).
 
 ---
