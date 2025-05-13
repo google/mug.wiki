@@ -1,4 +1,4 @@
-# 🧭 Write Binary Search Once and For All: Solving LeetCode with [`BinarySearch`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.html)
+# 🧭 Solving LeetCode with [`BinarySearch`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.html)
 
 Binary search is a classic algorithm—but writing it correctly is surprisingly hard:
 
