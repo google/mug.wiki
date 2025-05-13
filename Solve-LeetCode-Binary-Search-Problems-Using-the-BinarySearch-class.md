@@ -1,4 +1,4 @@
-# 🧭 Write Binary Search Once and For All: Solving LeetCode with `BinarySearch.Table`
+# 🧭 Write Binary Search Once and For All: Solving LeetCode with [`BinarySearch`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.html)
 
 Binary search is a classic algorithm—but writing it correctly is surprisingly hard:
 
@@ -10,7 +10,7 @@ This post shows how to solve **three representative LeetCode problems** using th
 
 ---
 
-## 🔍 Understanding `insertionPointFor(...)` and How It Works
+## 🔍 Understanding [`insertionPointFor(...)`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.Table.html#insertionPointFor(K)) and How It Works
 
 At the core of `BinarySearch.Table` is this method:
 
