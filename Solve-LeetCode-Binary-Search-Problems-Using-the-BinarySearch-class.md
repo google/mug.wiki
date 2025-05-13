@@ -170,7 +170,7 @@ Obviously you can't directly use it on leetcode (there's no Maven to pull in thi
 
 Explore your binary search idea quickly, make sure the logic is sound, *then* convert to a manual loop. It also helps you think in isolation.
 
-For interviewers: are you evaluating the candidate's abstraction ability? If so, being able to express the algorithm in terms of `BinarySearch` already proves that. If you rarely have to deal with this level of nuances and edge cases at work (such code would require extensive reviews), why should the candicate have to?
+For interviewers: are you evaluating the candidate's abstraction ability? If so, being able to express the algorithm clearly (in terms of `BinarySearch`) already proves that. If you rarely have to deal with this level of nuances and edge cases at work (such code would require extensive reviews), why should the candicate?
 
 ## Final Thoughts
 
