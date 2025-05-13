@@ -161,4 +161,15 @@ Each `BinarySearch.Table` variant should match the nature of the problem:
 - [`forDoubles()`](https://google.github.io/mug/apidocs/com/google/mu/collect/BinarySearch.html#forDoubles()) can be used to search the entire double value space. IEEE 754 guarantees convergence within 64 iterations without needing an epsilon.
 - For more LeetCode binary search solutions, see [`LeetCodeTest`](https://github.com/google/mug/blob/master/mug-guava/src/test/java/com/google/mu/collect/LeetCodeTest.java).
 
+Mastering the thinking model of binary search is absolutely worthwhile.
+The ability to structure a search around monotonicity and directional reasoning
+is a form of higher-order abstraction that's fun and useful.
+
+But you shouldn't have to spend your time wrestling with
+off-by-one bugs, loop bounds, or whether to return lo or hi - 1.
+Those are tedious, error prone and anything but fun (or useful in reality).
+And these are the details that slow you down into the mud of mind-numbing, imperative twiddling.
+
+The BinarySearch class aims to get those details done once and for all, so we can focus on the fun and valuable part of binary search.
+
 ---
