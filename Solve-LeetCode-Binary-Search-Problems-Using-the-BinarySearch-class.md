@@ -44,7 +44,7 @@ Returning `0` indicates a match, `< 0` means go left, and `> 0` means go right.
 #### 2. **Condition-based extremum search**
 
 ```java
-insertionPointFor(x -> condition(x) ? -1 : 1);
+insertionPointFor((lo, mid, hi) -> condition(mid) ? -1 : 1);
 ```
 
 In this form, you're **not searching for a specific value**, but for the **minimum or maximum value for a condition to still hold**.
@@ -59,7 +59,7 @@ This works best when:
 For example:
 
 ```java
-insertionPointFor(x -> canShipWithinDays(x) ? -1 : 1);
+insertionPointFor((lo, mid, hi) -> canShipWithinDays(mid) ? -1 : 1);
 ```
 
 This guides the search toward the **smallest `x` where the condition holds**, i.e., the minimum required capacity.
@@ -79,7 +79,7 @@ No need to return `0` in this style—you only care about direction, not equalit
 ```java
 int minSpeed(List<Integer> piles, int h) {
   return BinarySearch.forInts(Range.closed(1, max(piles)))
-      .insertionPointFor(speed -> canFinish(piles, speed, h) ? -1 : 1)
+      .insertionPointFor((lo, speed, hi) -> canFinish(piles, speed, h) ? -1 : 1)
       .floor();
 }
 
@@ -121,7 +121,7 @@ int splitArray(int[] nums, int k) {
   int total = Arrays.stream(nums).sum();
   int max = Arrays.stream(nums).max().getAsInt();
   return BinarySearch.forInts(Range.closed(max, total))
-      .insertionPointFor(maxSum -> canSplit(nums, maxSum, k) ? -1 : 1)
+      .insertionPointFor((lo, maxSum, hi) -> canSplit(nums, maxSum, k) ? -1 : 1)
       .ceiling();
 }
 
