@@ -168,7 +168,7 @@ The ability to structure a search around monotonicity and directional reasoning
 is a form of higher-order abstraction that's fun and useful.
 
 But you shouldn't have to spend your time wrestling with
-off-by-one bugs, loop bounds, or whether to return lo or hi - 1.
+off-by-one bugs, loop bounds, or whether to do `high = mid` or `low = mid + 1`.
 Those are tedious, error prone and anything but fun (or useful in reality).
 They drag you down into the mud of mind-numbing, imperative twiddling.
 
