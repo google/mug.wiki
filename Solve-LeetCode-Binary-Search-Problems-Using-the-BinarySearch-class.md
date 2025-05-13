@@ -168,7 +168,7 @@ Each `BinarySearch.Table` variant should match the nature of the problem:
 
 Obviously you can't directly use it on leetcode (there's no Maven to pull in third-party libs). But you could still use it locally as a prototyping tool.
 
-Explore your binary search idea quickly, nail the logic first, *then* convert to a manual loop. It also helps you think in isolation.
+Explore your binary search idea quickly, make sure the logic is sound, *then* convert to a manual loop. It also helps you think in isolation.
 
 ## Final Thoughts
 
