@@ -170,7 +170,7 @@ is a form of higher-order abstraction that's fun and useful.
 But you shouldn't have to spend your time wrestling with
 off-by-one bugs, loop bounds, or whether to return lo or hi - 1.
 Those are tedious, error prone and anything but fun (or useful in reality).
-And these are the details that slow you down into the mud of mind-numbing, imperative twiddling.
+They drag you down into the mud of mind-numbing, imperative twiddling.
 
 The BinarySearch class aims to get those details done once and for all, so we can focus on the fun and valuable part of binary search.
 
