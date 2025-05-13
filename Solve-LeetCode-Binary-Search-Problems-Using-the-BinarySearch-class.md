@@ -81,8 +81,8 @@ int minSpeed(List<Integer> piles, int h) {
   return BinarySearch.forInts(Range.closed(1, max(piles)))
       // if Koko can finish, eat slower, else eat faster
       .insertionPointFor((lo, speed, hi) -> canFinish(piles, speed, h) ? -1 : 1)
-      // the lowest speed for canFinish(piles, speed, h) to hold
-      .floor();
+      // floor() is the max speed that can't finish; ceiling() is the min that can
+      .ceiling();
 }
 
 boolean canFinish(List<Integer> piles, int speed, int h) {
@@ -105,7 +105,7 @@ int mySqrt(int x) {
   return BinarySearch.forInts(Range.closed(0, x))
       // if square is larger, try smaller sqrt
       .insertionPointFor((lo, mid, hi) -> Long.compare(x, (long) mid * mid))
-      // the smallest number x such that x >= n*n
+      // floor() is the max whose square <= x
       .floor();
 }
 ```
@@ -125,7 +125,7 @@ int splitArray(int[] nums, int k) {
   return BinarySearch.forInts(Range.closed(max, total))
       // if canSplit, try smaller sum, else try larger sum
       .insertionPointFor((lo, maxSum, hi) -> canSplit(nums, maxSum, k) ? -1 : 1)
-      // the largest sum for canSplit(nums, sum, k) to hold
+      // floor is the largest that can't split, ceiling is the min that can
       .ceiling();
 }
 
@@ -152,9 +152,9 @@ Each `BinarySearch.Table` variant should match the nature of the problem:
 
 | Problem                        | Domain Type | Comparison Strategy                          | Return       | Reason                              |
 |-------------------------------|-------------|----------------------------------------------|--------------|-------------------------------------|
-| Koko Eating Bananas           | `forInts`   | `canFinish(speed) ? -1 : 1`                  | `.floor()`   | Find the largest valid speed        |
-| Integer Square Root           | `forInts`   | `Long.compare(x, (long) mid * mid)`          | `.floor()`   | Find the largest r such that `r² ≤ x` |
-| Split Array Largest Sum       | `forInts`   | `canSplit(maxSum) ? -1 : 1`                  | `.ceiling()` | Find the smallest feasible max sum  |
+| Koko Eating Bananas           | `forInts`   | `canFinish(speed) ? -1 : 1`                  | `.ceiling()` | smallest speed that canFinish()       |
+| Integer Square Root           | `forInts`   | `Long.compare(x, (long) mid * mid)`          | `.floor()`   | largest number n where n*n <= x |
+| Split Array Largest Sum       | `forInts`   | `canSplit(maxSum) ? -1 : 1`                  | `.ceiling()` | smallest sum that canSplit()  |
 
 ### Notes:
 - `forInts()` when the domain is naturally integer-bounded. There are also `forLongs()` and `forDoubles()`.
