@@ -154,7 +154,6 @@ Each `BinarySearch.Table` variant should match the nature of the problem:
 
 ### Notes:
 - `forInts()` when the domain is naturally integer-bounded. There are also `forLongs()` and `forDoubles()`.
-- `.floor()` means “last value satisfying the condition”; `.ceiling()` means “first value satisfying the condition”.
 - For more LeetCode binary search solutions, see [`LeetCodeTest`](https://github.com/google/mug/blob/master/mug-guava/src/test/java/com/google/mu/collect/LeetCodeTest.java).
 
 ---
