@@ -44,7 +44,7 @@ Returning `0` indicates a match, `< 0` means go left, and `> 0` means go right.
 
 ---
 
-#### 2. **Condition-based extremum search**
+#### 2. **Condition-based optimization search**
 
 ```java
 insertionPointFor((lo, mid, hi) -> condition(mid) ? -1 : 1);
