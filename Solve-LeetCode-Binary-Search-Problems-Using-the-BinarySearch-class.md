@@ -172,7 +172,7 @@ Explore your binary search idea quickly, make sure the logic is sound, *then* co
 
 For interviewers: are you evaluating the candidate's thinking process and abstraction capability? If so, being able to express the algorithm clearly (in terms of `BinarySearch`) already proves that. If you rarely have to deal with this level of nuances and edge cases at work (such code would require extensive reviews), why should the candicate?
 
-## Final Thoughts
+## Closing Thoughts
 
 Mastering the **thinking model of binary search** is absolutely worthwhile.
 The ability to structure a search around monotonicity and directional reasoning
