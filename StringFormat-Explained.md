@@ -44,6 +44,8 @@ List<Breakpoint> breakpoints =
         .collect(toList());
 ``` 
 
+---
+
 ## Compile-time Safety
 
 If you use bazel as your build tool, compile-time check is provided out of box.
@@ -83,6 +85,48 @@ This plugin checks against common programming errors including:
 
 With the compile-time checks, you can safely define `StringFormat` as _private_ class constants and reference them many lines away.
 
+---
+
+## Why not Regex?
+
+Regex engines in Java (and many other platforms) use [**NFA-based backtracking**](https://swtch.com/%7Ersc/regexp/regexp1.html), which means certain patterns (especially involving nested repetitions or ambiguous alternations) can cause *catastrophic slowdowns*.
+
+Even realistic-looking regexes like:
+
+```regex
+href="([^"]*)"
+```
+
+or:
+
+```regex
+((a|b|c)+)+
+```
+
+can trigger catastrophic backtracking when matched against malicious input like nested quotes or repeated characters. These aren’t toy examples—real-world systems have gone down because of them:
+
+- **Stack Overflow 2016**: a regex used to extract comment anchors caused a global outage due to backtracking explosion ([postmortem](https://stackstatus.tumblr.com/post/147710624694/outage-postmortem-july-20-2016)).
+- **Cloudflare 2019**: a single WAF rule with a pathological regex caused CPU saturation and took down large parts of the network ([incident report](https://blog.cloudflare.com/cloudflare-outage/)).
+
+RE2, Google's safe regex engine, avoids this with DFA-based guarantees—but at the cost of expressive power (e.g., no backreferences or lookaround) and often **slower constant-time matching** than hand-written substring logic.
+
+---
+
+## StringFormat uses `indexOf()` calls
+
+`StringFormat` avoids regex entirely. It splits the template into static fragments and uses a **left-to-right scan** driven by `String.indexOf(...)` to find placeholders.
+
+This gives several benefits:
+
+- ✅ **Deterministic** linear scanning
+- ✅ **No backtracking**
+- ✅ **No regex syntax or escaping**
+- ✅ **Fast constant-time fragment matching** (in practice, `indexOf(...)` is extremely fast for short needles)
+- ✅ **Safe under adversarial input** (no regex ReDoS risk)
+
+In real workloads, where fragments are small (`/`, `:`, `@`, etc.) and inputs are well-structured, `indexOf()` **outperforms regex** by a wide margin—often many times faster per match.
+
+---
 
 ## Formatting
 
@@ -101,6 +145,8 @@ Compared to `String.format()`, the benefits are:
 * The `StringFormat` can be defined as class constant and safely reused throughout the file, because the compile-time check ensures that the format arguments match the placeholder names. You can't pass the wrong number or pass them in the wrong order!
 
 Combining the parsing and formatting capability, you can round-trip between pojo and string formats. 
+
+---
 
 ## Templating
 
