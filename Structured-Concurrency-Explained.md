@@ -14,7 +14,7 @@ For example if you need to concurrently read from db, and invoke a rpc to fetch 
 import static com.google.mu.util.concurrent.Fanout.concurrently;
 
 ...
-Result calculateBilling() throws InterruptedException {
+Result calculateBilling() {
   return concurrently(
       () -> readJobTimelineFromDb(...),
       () -> callServiceForLatestAccountInfo(...),
@@ -23,8 +23,6 @@ Result calculateBilling() throws InterruptedException {
 ```
 
 Up to 5 concurrent fanout operations are supported.
-
-You can also use the `uninterruptibly()` methods if you don't want to allow interruption (or don't want to deal with `InterruptedException`).
 
 What you get:
 
