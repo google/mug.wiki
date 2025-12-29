@@ -44,21 +44,21 @@ Let's see... I don't want the hardcoding, so maybe this?
 ```java
 void traverseInOrder(Tree tree) {
   if (tree.left != null) traverseInOrder(tree.left);
-  generate(tree.value);
+  emit(tree.value);
   if (tree.right != null) traverseInOrder(tree.right);
 }
 ```
 
 ```java
 void fibonacci(int a, int b) {
-  generate(a);
+  emit(a);
   fibonacci(b, a + b);
 }
 
 fibonacci(0, 1);
 ```
 
-The imagined `generate()` call will put the elements in the final stream.
+The imagined `emit()` call will put the elements in the final stream.
 
 It doesn't solve the stack overflow though.
 
@@ -72,30 +72,28 @@ interface Continuation {
 }
 ```
 
-And then I need a method similar to the `generate()` call but accepts a `Continuation`. The syntax should look like:
+And then I need a method similar to the `emit()` call but accepts a `Continuation`. The syntax should look like:
 
 ```java
 void traverseInOrder(Tree tree) {
   if (tree.left != null) {
-    yield(() -> traverseInOrder(tree.left));
+    lazily(() -> traverseInOrder(tree.left));
   }
-  generate(tree.value);
+  emit(tree.value);
   if (tree.right != null) {
-    yield(() -> traverseInOrder(tree.right));
+    lazily(() -> traverseInOrder(tree.right));
   }
 }
 ```
 
-I stole the `yield` keyword from other languages like C# with native generator support (it means to yield control to the runtime and also yield the evaluation result into the stream). Recent Java versions have made it a reserved word so you'll likely need to call it using `this.yield()` instead.
-
-By wrapping the recursive call in a lambda passed to `yield()`, I should get the effect of lazy evaluation. The implementation's job will be to ensure the right order between the directly generated elements and the lazily generated ones.
+By wrapping the recursive call in a lambda passed to `lazily()`, I should get the effect of lazy evaluation. The implementation's job will be to ensure the right order between the directly generated elements and the lazily generated ones.
 
 In summary, the draft API we have come up with so far:
 
 ```java
 class Iteration<T> {
-  void generate(T element);
-  void yield(Continuation continuation);
+  void emit(T element);
+  void lazily(Continuation continuation);
 
   /** Turns the Iteration into a stream */
   Stream<T> iterate();
@@ -110,11 +108,11 @@ The final syntax we want:
 class InOrderTraversal<T> extends Iteration<T> {
   InOrderTraversal<T> traverseInOrder(Tree tree) {
     if (tree.left != null) {
-      this.yield(() -> traverseInOrder(tree.left));
+      this.lazily(() -> traverseInOrder(tree.left));
     }
-    generate(tree.value);
+    emit(tree.value);
     if (tree.right != null) {
-      this.yield(() -> traverseInOrder(tree.right));
+      this.lazily(() -> traverseInOrder(tree.right));
     }
     return this;
   }
@@ -127,8 +125,8 @@ Stream<T> stream =
 ```java
 class Fibonacci extends Iteration<Integer> {
   Fibonacci startFrom(int a, int b) {
-    generate(a);
-    this.yield(() -> startFrom(b, a + b));
+    emit(a);
+    this.lazily(() -> startFrom(b, a + b));
     return this;
   }
 }
@@ -144,18 +142,18 @@ It's nice to have a dream once in a while. We'll be able to use such API to turn
 
 But aside from polishing up an API _surface_ I like, there is nothing in concrete. How do I make it actually work?
 
-First of all, if the thing only needs to handle `generate()`, it'd be a pointlessly trivial wrapper around a `Queue<T>`.
+First of all, if the thing only needs to handle `emit()`, it'd be a pointlessly trivial wrapper around a `Queue<T>`.
 
-But we need to handle `yield()` with its lazy evaluation. Imagine we are effectively running this sequence:
+But we need to handle `lazily()` with its lazy evaluation. Imagine we are effectively running this sequence:
 
 ```java
-generate(1);
-generate(2);
-yield(() -> {  // line 3
-  generate(3);
-  generate(4);
+emit(1);
+emit(2);
+lazily(() -> {  // line 3
+  emit(3);
+  emit(4);
 });
-generate(5); // line 7
+emit(5); // line 7
 ```
 
 At line 3, can we enqueue the Continuation into the same queue before moving on to line 7?
@@ -178,7 +176,7 @@ The downside is that you might end up creating and discarding many instances of 
 
 With some micro-optimization in mind, another approach is to use the [two-stacks-as-a-queue](https://stackoverflow.com/questions/69192/how-to-implement-a-queue-using-two-stacks) trick. 
 
-The are two stacks: the `inbox` for writing and `outbox` for reading. When either `generate()` or `yield()` is called, we push into the 
+The are two stacks: the `inbox` for writing and `outbox` for reading. When either `emit()` or `lazily()` is called, we push into the 
 `inbox` stack; when the stream tries to consume, it flushes everything out of `inbox` into the `outbox` and then consumes one-by-one from the `outbox`.
 
 To put it in context, upon seeing `[Continuation, 5]` in the `outbox`, the `Continuation` is evaluated, which puts `[4, 3]` in the `inbox` stack.
@@ -192,14 +190,14 @@ public class Iteration<T> {
   private final Deque<Object> outbox = new ArrayDeque<>();
   private final Deque<Object> inbox = new ArrayDeque<>(8);
 
-  public final <T> void generate(T element) {
+  public final <T> void emit(T element) {
     if (element instanceof Continuation) {
       throw new IllegalArgumentException("Do not stream Continuation objects");
     }
     inbox.push(element);
   }
 
-  public final void yield(Continuation continuation) {
+  public final void lazily(Continuation continuation) {
     inbox.push(continuation);
   }
 
@@ -299,9 +297,9 @@ Stream<Asset> listAssets(String userId) {
               .setPageSize(100)
               .setPageToken(pageToken)
               .build());
-      generate(response);
+      emit(response);
       if (!response.getNextPageToken().isEmpty()) {
-        this.yield(() -> startFrom(response.getNextPageToken()));
+        lazily(() -> startFrom(response.getNextPageToken()));
       }
       return this;
     }
